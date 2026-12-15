@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FluxOn · Gestão de restaurante com precisão de grande rede</title>
-  <meta name="description" content="Pedidos do WhatsApp, do salão e do delivery numa tela só. Cozinha organizada, entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.">
+  <meta name="description" content="Delivery, mesas, balcão, cozinha e caixa num sistema só. Entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.">
   <meta name="theme-color" content="#0B0A0B">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +91,6 @@
       text-decoration:none;color:var(--ink);margin-right:auto;
       display:inline-flex;align-items:center;gap:8px;
     }
-    .logo-mark{width:22px;height:12px;flex:none}
     .logo b{color:var(--red);font-weight:700}
     .nav-links{display:flex;gap:30px;list-style:none}
     .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:color .2s}
@@ -116,30 +115,27 @@
     /* ───────── Hero ───────── */
     .hero{
       position:relative;
-      padding-top:calc(var(--nav-h) + clamp(40px,7vh,88px));
-      padding-bottom:clamp(64px,10vh,120px);
-      overflow:hidden;
+      padding-top:calc(var(--nav-h) + clamp(48px,9vh,104px));
+      text-align:center;
+      isolation:isolate;
     }
-    .hero .wrap{
-      display:grid;
-      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-      align-items:center;
-      gap:clamp(24px,4vw,64px);
-      min-height:min(720px,calc(100vh - var(--nav-h) - 120px));
+    .hero::before{
+      /* brilho vermelho saindo de baixo, como na chamada final */
+      content:"";position:absolute;left:50%;bottom:-10%;width:min(1400px,160vw);height:75%;transform:translateX(-50%);
+      background:radial-gradient(closest-side,rgba(229,72,77,.32),rgba(229,72,77,.08) 55%,transparent);z-index:-1;pointer-events:none;
     }
-    h1{font-size:clamp(40px,4.5vw,68px);line-height:1.04;font-variation-settings:"wdth" 106 !important}
-    .lede{font-size:clamp(17px,1.35vw,19px);color:var(--ink-2);margin-top:28px;max-width:31em;text-wrap:pretty}
-    .actions{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
-    .hero-note{margin-top:22px;font-size:14px;color:var(--muted)}
+    .hero-copy{max-width:980px;margin:0 auto}
+    h1{font-size:clamp(40px,5.6vw,84px);line-height:1.02;font-variation-settings:"wdth" 108 !important;max-width:13em;margin:0 auto}
+    .lede{font-size:clamp(17px,1.35vw,19.5px);color:var(--ink-2);margin:28px auto 0;max-width:36em;text-wrap:pretty}
+    .actions{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap;justify-content:center}
+    .hero-note{margin-top:20px;font-size:14px;color:var(--muted)}
+    /* lugar onde a fita aparece no topo (ela é desenhada no fundo fixo e depois acompanha a rolagem) */
+    .hero-slot{height:clamp(220px,27vw,380px);max-width:980px;margin:clamp(8px,2vw,24px) auto 0}
 
-    .stage{position:relative;aspect-ratio:1/0.92;width:100%}
-    .stage canvas{position:absolute;inset:-8% -12% -8% -6%;width:118%;height:116%}
-    .stage::after{
-      /* brilho vermelho sob o objeto */
-      content:"";position:absolute;left:4%;right:4%;top:18%;bottom:6%;
-      background:radial-gradient(closest-side,rgba(229,72,77,.20),transparent);
-      filter:blur(20px);z-index:-1;
-    }
+    /* fundo fixo: linhas e fita em three.js, atrás de todo o conteúdo */
+    .bg-3d{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+    .bg-3d.ready{opacity:1}
+    main,footer{position:relative;z-index:1}
 
     .js .hero-copy > *{opacity:0;transform:translateY(12px);animation:rise 1s var(--ease) forwards}
     .js .hero-copy > :nth-child(1){animation-delay:.15s}
@@ -150,12 +146,13 @@
 
     /* ───────── Seções ───────── */
     section{position:relative}
+    section[id]{scroll-margin-top:var(--nav-h)}
     .sec{padding:clamp(96px,12vw,160px) 0}
     h2{font-size:clamp(34px,4vw,56px);line-height:1.06}
     .sec-lede{font-size:18px;color:var(--ink-2);margin-top:20px;max-width:34em;text-wrap:pretty}
 
     /* ───────── Produto: painel em destaque ───────── */
-    .product{background:var(--paper-2);color:#fff;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .product{color:#fff;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,14,15,.55),rgba(17,14,15,.35))}
     .product h2{color:#fff}
     .product .sec-lede{color:#B9B9C2}
     .product-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
@@ -185,6 +182,7 @@
     .app-bar{display:flex;align-items:center;gap:22px;padding:14px 20px;border-bottom:1px solid var(--app-line);background:var(--app-1)}
     .app-logo{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:700;font-size:15px;letter-spacing:-.01em}
     .app-logo b{color:#F05454;font-weight:700}
+    .app-title{font-size:13.5px;font-weight:700;color:var(--app-text);margin-left:-8px;padding-left:14px;border-left:1px solid var(--app-line)}
     .app-tabs{display:flex;gap:4px}
     .app-tabs span{font-size:13px;color:var(--app-muted);padding:6px 12px;border-radius:8px}
     .app-tabs span.on{background:var(--app-2);color:var(--app-text);font-weight:600}
@@ -282,7 +280,7 @@
     .fact span{color:var(--ink-2)}
 
     /* ───────── Recursos ───────── */
-    .features{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .features{background:linear-gradient(180deg,rgba(17,14,15,.55),rgba(17,14,15,.35));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .feat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,72px)}
     .feat h3{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:19px;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--red)}
     .feat ul{list-style:none;margin-top:6px}
@@ -308,7 +306,7 @@
     .plan .btn{margin-top:22px;width:100%}
 
     /* ───────── Chamada final ───────── */
-    .final{background:var(--paper);border-top:1px solid var(--line);color:#fff;text-align:center;overflow:hidden;isolation:isolate}
+    .final{background:transparent;border-top:1px solid var(--line);color:#fff;text-align:center;overflow:hidden;isolation:isolate}
     .final::before{
       content:"";position:absolute;left:50%;top:100%;width:1200px;height:800px;margin:-420px 0 0 -600px;
       background:radial-gradient(closest-side,rgba(214,40,40,.35),transparent);z-index:-1;
@@ -338,8 +336,21 @@
       transform-origin:50% 100%;
       opacity:calc(var(--p) * var(--p));
     }
-    .final-stage{position:relative;height:clamp(200px,30vw,400px);margin:clamp(24px,4vw,48px) auto 0;max-width:1100px}
-    .final-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+    /* calendário (Cal.com) */
+    .cal-box{
+      position:relative;max-width:1000px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;
+      border:1px solid var(--line-2);border-radius:20px;overflow:hidden;
+      background:rgba(17,14,15,.82);
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 30px 120px -50px rgba(229,72,77,.4);
+    }
+    .cal-inline{width:100%;min-height:0}
+    .cal-box.on .cal-inline{min-height:640px}
+    .cal-box.on .cal-wait{display:none}
+    .cal-wait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:48px 24px}
+    .cal-wait strong{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:22px;font-weight:600;letter-spacing:-.015em}
+    .cal-wait span{color:var(--ink-2);font-size:15.5px}
+    .cal-wait .btn{margin-top:18px}
 
     /* ───────── Pedido que acompanha a rolagem ───────── */
     .tracker{
@@ -387,13 +398,12 @@
     }
     @media (max-width:860px){
       body{font-size:16px}
-      .hero .wrap{grid-template-columns:1fr;min-height:0}
-      .stage{max-width:460px;margin:-12px auto 0;width:100%;order:-1;aspect-ratio:1/0.66}
-      .hero{padding-top:calc(var(--nav-h) + 8px)}
+      .hero{padding-top:calc(var(--nav-h) + 40px)}
+      .hero-slot{height:56vw;max-height:380px}
       .owner-grid{grid-template-columns:1fr}
       .owner-grid .phone-wrap{order:2}
       .product-points{grid-template-columns:1fr;gap:28px}
-      .app-tabs span:not(.on){display:none}
+      .app-tabs{display:none}
       .app-status span{display:none}
       /* card do pedido vira uma barra compacta no pé da tela */
       .tracker{left:12px;right:12px;bottom:12px;width:auto;max-width:520px;margin:0 auto;padding:10px 14px 11px;border-radius:14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
@@ -414,7 +424,8 @@
       .sec{padding:84px 0}
       .sec-lede{font-size:16.5px}
       .phone{width:min(84%,320px)}
-      .final-stage{height:46vw;min-height:170px}
+      .cal-box{border-radius:16px}
+      .cal-box.on .cal-inline{min-height:560px}
       .actions .btn{width:100%}
       .feat-grid{grid-template-columns:1fr 1fr}
       .plans-grid{grid-template-columns:1fr}
@@ -441,10 +452,11 @@
 </head>
 <body>
 
+<canvas class="bg-3d" aria-hidden="true"></canvas>
+
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="FluxOn, início">
-      <svg class="logo-mark" viewBox="0 0 44 24" aria-hidden="true"><path d="M22 12c-4.5-6-8-9-12.5-9C5.2 3 2 6.9 2 12s3.2 9 7.5 9c4.5 0 8-3 12.5-9 4.5-6 8-9 12.5-9C38.8 3 42 6.9 42 12s-3.2 9-7.5 9c-4.5 0-8-3-12.5-9z" fill="none" stroke="#D62828" stroke-width="4" stroke-linecap="round"/></svg>
       <span>Flux<b>On</b></span>
     </a>
     <ul class="nav-links">
@@ -453,7 +465,7 @@
       <li><a href="#recursos">Recursos</a></li>
       <li><a href="#planos">Planos</a></li>
     </ul>
-    <a class="btn btn-ink btn-sm" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
+    <a class="btn btn-ink btn-sm" href="#agendar">Agendar demonstração</a>
   </div>
 </header>
 
@@ -464,14 +476,14 @@
     <div class="wrap">
       <div class="hero-copy">
         <h1 class="display">Gestão de restaurante com precisão de grande rede.</h1>
-        <p class="lede">Pedidos do WhatsApp, do salão e do delivery numa tela só. Cozinha organizada, entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.</p>
+        <p class="lede">Delivery, mesas, balcão, cozinha e caixa num sistema só. Entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.</p>
         <div class="actions">
-          <a class="btn btn-red" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
+          <a class="btn btn-red" href="#agendar">Agendar demonstração</a>
           <a class="btn btn-line" href="#produto">Ver o sistema</a>
         </div>
-        <p class="hero-note">Demonstração de 30 minutos, com o sistema completo funcionando.</p>
+        <p class="hero-note">Apresentação com o sistema completo funcionando, do pedido ao caixa.</p>
       </div>
-      <div class="stage" aria-hidden="true"><canvas></canvas></div>
+      <div class="hero-slot" id="hero-slot" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -480,47 +492,48 @@
     <div class="wrap">
       <div class="product-head">
         <div>
-          <h2 class="display">Uma tela para a operação inteira.</h2>
-          <p class="sec-lede">Todo pedido entra no mesmo painel, venha de onde vier, e anda de etapa em etapa até chegar ao cliente. A equipe inteira vê a mesma coisa, ao mesmo tempo.</p>
+          <h2 class="display">Um sistema. Tudo o que você precisa.</h2>
+          <p class="sec-lede">Delivery, mesas, balcão, cozinha e caixa no mesmo sistema. Cada área tem a sua tela, e todas conversam entre si: o pedido que entra numa aparece na cozinha, no caixa e nos números do dia.</p>
         </div>
       </div>
 
       <div class="screen-wrap">
-        <div class="screen" id="screen" role="img" aria-label="Painel de pedidos do FluxOn com pedidos recebidos, em preparo, prontos e a caminho">
+        <div class="screen" id="screen" role="img" aria-label="Tela de Gestão de Delivery do FluxOn com pedidos recebidos, em preparo, prontos e a caminho">
           <div class="app-bar">
             <span class="app-logo">Flux<b>On</b></span>
-            <div class="app-tabs"><span class="on">Pedidos</span><span>Salão</span><span>Entregas</span><span>Caixa</span></div>
+            <span class="app-title">Gestão de Delivery</span>
+            <div class="app-tabs"><span class="on">Ativos</span><span>Finalizados</span><span>Cancelados</span></div>
             <div class="app-status"><i></i><span>Caixa aberto, turno da noite</span></div>
             <span class="app-clock">20:14</span>
           </div>
           <div class="app-filters">
             <span class="chip on">Todos <b>11</b></span>
-            <span class="chip">Delivery <b>5</b></span>
-            <span class="chip">Salão <b>4</b></span>
-            <span class="chip">Balcão <b>2</b></span>
+            <span class="chip">WhatsApp <b>6</b></span>
+            <span class="chip">Cardápio online <b>4</b></span>
+            <span class="chip">Retirada <b>1</b></span>
           </div>
           <div class="board">
             <div style="--c:var(--st-recebido)">
               <div class="col-h"><i></i>Recebidos<b>3</b></div>
               <div class="card"><div class="card-top"><strong>1051</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">2 Smash duplo, 1 Batata rústica</div><div class="card-foot"><span>agora</span><b>R$ 86,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1050</strong><span class="badge">Mesa 7</span></div><div class="card-items">1 Costela no pão, 2 Chopp</div><div class="card-foot"><span>1 min</span><b>R$ 74,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1049</strong><span class="badge">Balcão</span></div><div class="card-items">3 Pastel de carne</div><div class="card-foot"><span>2 min</span><b>R$ 36,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1050</strong><span class="badge">Cardápio</span></div><div class="card-items">1 Costela no pão, 2 Refrigerante</div><div class="card-foot"><span>1 min</span><b>R$ 74,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1049</strong><span class="badge">Retirada</span></div><div class="card-items">3 Pastel de carne</div><div class="card-foot"><span>2 min</span><b>R$ 36,00</b></div></div>
             </div>
             <div style="--c:var(--st-preparo)">
               <div class="col-h"><i></i>Em preparo<b>4</b></div>
-              <div class="card"><div class="card-top"><strong>1048</strong><span class="badge">Mesa 3</span></div><div class="card-items">2 Pizza margherita</div><div class="card-foot"><span>6 min</span><b>R$ 118,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1048</strong><span class="badge">Cardápio</span></div><div class="card-items">2 Pizza margherita</div><div class="card-foot"><span>6 min</span><b>R$ 118,00</b></div></div>
               <div class="card"><div class="card-top"><strong>1046</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">1 Combo família</div><div class="card-foot"><span class="late">14 min</span><b>R$ 139,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1045</strong><span class="badge">Delivery</span></div><div class="card-items">2 Smash duplo, 2 Refrigerante</div><div class="card-foot"><span>9 min</span><b>R$ 84,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1045</strong><span class="badge">Cardápio</span></div><div class="card-items">2 Smash duplo, 2 Refrigerante</div><div class="card-foot"><span>9 min</span><b>R$ 84,00</b></div></div>
             </div>
             <div style="--c:var(--st-pronto)">
               <div class="col-h"><i></i>Prontos<b>2</b></div>
-              <div class="card"><div class="card-top"><strong>1044</strong><span class="badge">Mesa 12</span></div><div class="card-items">1 Salada caesar, 1 Suco</div><div class="card-foot"><span>chamar garçom</span><b>R$ 52,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1043</strong><span class="badge">Delivery</span></div><div class="card-items">1 Batata rústica</div><div class="card-foot"><span>aguardando entregador</span><b>R$ 22,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1044</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">1 Salada caesar, 1 Suco</div><div class="card-foot"><span>aguardando entregador</span><b>R$ 52,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1043</strong><span class="badge">Retirada</span></div><div class="card-items">1 Batata rústica</div><div class="card-foot"><span>cliente a caminho</span><b>R$ 22,00</b></div></div>
             </div>
             <div style="--c:var(--st-caminho)">
               <div class="col-h"><i></i>A caminho<b>2</b></div>
               <div class="card"><div class="card-top"><strong>1041</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">Rafael, chega em 6 min</div><div class="card-foot"><span>Pix pago</span><b>R$ 96,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1040</strong><span class="badge">Delivery</span></div><div class="card-items">Bruna, chega em 11 min</div><div class="card-foot"><span>pagar na entrega</span><b>R$ 64,00</b></div></div>
+              <div class="card"><div class="card-top"><strong>1040</strong><span class="badge">Cardápio</span></div><div class="card-items">Bruna, chega em 11 min</div><div class="card-foot"><span>pagar na entrega</span><b>R$ 64,00</b></div></div>
             </div>
           </div>
         </div>
@@ -528,16 +541,16 @@
 
       <div class="product-points">
         <div>
-          <h3>Todos os canais, um painel</h3>
-          <p>No WhatsApp, uma IA atende, monta o pedido e confirma. Na mesa, o cliente pede pelo QR Code. No balcão, o pedido entra pelo PDV.</p>
+          <h3>Delivery com tela própria</h3>
+          <p>Os pedidos do WhatsApp, atendidos pela IA, e do cardápio online entram na Gestão de Delivery e andam de etapa em etapa até a entrega.</p>
         </div>
         <div>
-          <h3>Cozinha por estação</h3>
-          <p>Cada item sai impresso na estação certa. A chapa recebe o lanche, a fritadeira recebe a batata, e ninguém precisa gritar pedido.</p>
+          <h3>Mesas e balcão juntos</h3>
+          <p>Na área Mesas ficam o salão e o balcão. O cliente pede pelo QR Code na mesa, chama o garçom pelo celular e a comanda fecha no caixa.</p>
         </div>
         <div>
-          <h3>Entrega até o fim</h3>
-          <p>O entregador pega o pedido no app dele e o cliente acompanha por um link. O pagamento fecha no caixa do turno, com NFC-e.</p>
+          <h3>Cozinha e caixa no centro</h3>
+          <p>Venha de onde vier, cada item sai impresso na estação certa da cozinha, e toda venda fecha no caixa do turno, com NFC-e.</p>
         </div>
       </div>
     </div>
@@ -629,7 +642,7 @@
             <li>Caixa por turno e NFC-e</li>
             <li>App do entregador</li>
           </ul>
-          <a class="btn btn-line" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
+          <a class="btn btn-line" href="#agendar">Agendar demonstração</a>
         </div>
         <div class="plan" data-3d>
           <h3>Advanced</h3>
@@ -641,7 +654,7 @@
             <li>Recuperação de carrinho</li>
             <li>Estoque</li>
           </ul>
-          <a class="btn btn-line" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
+          <a class="btn btn-line" href="#agendar">Agendar demonstração</a>
         </div>
         <div class="plan dark" data-3d>
           <h3>Executive</h3>
@@ -653,7 +666,7 @@
             <li>Relatórios e campanhas</li>
             <li>Chat com IA sobre o negócio</li>
           </ul>
-          <a class="btn btn-red" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
+          <a class="btn btn-red" href="#agendar">Agendar demonstração</a>
         </div>
         <div class="plan" data-3d>
           <h3>Custom</h3>
@@ -662,7 +675,7 @@
             <li class="base">Tudo do Executive</li>
             <li>Todas as unidades num painel</li>
           </ul>
-          <a class="btn btn-line" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Falar com a gente</a>
+          <a class="btn btn-line" href="#agendar">Falar com a gente</a>
         </div>
       </div>
     </div>
@@ -672,12 +685,15 @@
   <section class="final sec" id="agendar">
     <div class="wrap">
       <h2 class="display">Opere como uma grande rede, desde o primeiro dia.</h2>
-      <p>Em 30 minutos você vê o FluxOn completo, do pedido ao caixa, e tira todas as dúvidas.</p>
-      <div class="actions">
-        <a class="btn btn-red" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Agendar demonstração</a>
-        <a class="btn btn-line" href="#produto">Ver o sistema</a>
+      <p>Numa apresentação rápida, você vê o fluxo completo, do pedido ao caixa, e tira todas as dúvidas.</p>
+      <div class="cal-box" id="cal-box">
+        <div class="cal-inline" id="cal-inline"></div>
+        <div class="cal-wait" id="cal-wait">
+          <strong>Escolha o melhor horário</strong>
+          <span>O calendário de agendamento aparece aqui.</span>
+          <a class="btn btn-red" href="https://instagram.com/evoriseai" target="_blank" rel="noopener">Falar com a gente</a>
+        </div>
       </div>
-      <div class="final-stage" aria-hidden="true"><canvas></canvas></div>
     </div>
   </section>
 
@@ -809,142 +825,246 @@
   })();
 </script>
 
+<script>
+  // Calendário de agendamento (Cal.com), embutido no fim da página.
+  // Para ativar, coloque em CAL_LINK o link do evento, por exemplo 'evorise/demonstracao'
+  // (o que vem depois de cal.com/). Vazio, a página mostra o botão de contato no lugar.
+  // O script do Cal.com só é carregado quando a pessoa chega perto do calendário.
+  (function () {
+    var CAL_LINK = '';
+    var box = document.getElementById('cal-box');
+    var link = CAL_LINK.replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
+    if (!box || !link) return;
+
+    function carregar() {
+      (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+      Cal('init', 'demo', { origin: 'https://app.cal.com' });
+      Cal.ns.demo('inline', { elementOrSelector: '#cal-inline', calLink: link, config: { layout: 'month_view', theme: 'dark' } });
+      Cal.ns.demo('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#E5484D' } } });
+      box.classList.add('on');
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); carregar(); } }, { rootMargin: '900px 0px' });
+      io.observe(box);
+    } else carregar();
+    // quem clica em "Agendar demonstração" já encontra o calendário carregando
+    document.querySelectorAll('a[href="#agendar"]').forEach(function (a) { a.addEventListener('click', function () { if (io) io.disconnect(); if (!box.classList.contains('on')) carregar(); }); });
+  })();
+</script>
+
 <script type="module">
-  // Fita (three.js): uma faixa contínua em forma de infinito, em duas cenas: no topo e no fim da página.
-  // A curva-guia é uma CatmullRomCurve3 fechada (centrípeta); a fita é gerada sobre os quadros de Frenet
-  // com 900 segmentos, e a torção corre ao longo dela a cada quadro: um fluxo que nunca para.
-  // Material físico com verniz e reflexos de um estúdio de luz gerado no próprio navegador.
-  // Cada cena só desenha enquanto aparece na tela. Se o WebGL ou o CDN falharem, a página segue normal.
-  const heroStage = document.querySelector('.stage');
-  const endStage = document.querySelector('.final-stage');
-  const canvases = [heroStage, endStage].map((el) => el && el.querySelector('canvas'));
+  // Fundo fixo em three.js, atrás de todo o conteúdo:
+  // 1) Linhas: dois feixes de fios (CatmullRomCurve3 centrípeta em tubos finos, brilho aditivo), um de
+  //    cada lado. Os pulsos de luz andam na direção da rolagem: desce a página, eles descem; sobe, eles sobem.
+  // 2) Fita: faixa contínua em forma de infinito, gerada sobre os quadros de Frenet (900 segmentos) com a
+  //    torção correndo ao longo dela. No topo ela fica embaixo do título; ao rolar, desce junto com a
+  //    página, girando, e se recolhe para a lateral. Some quando chega o calendário.
+  // Se o WebGL ou o CDN falharem, a página segue normal, só sem o fundo.
+  const canvas = document.querySelector('.bg-3d');
+  const slot = document.getElementById('hero-slot');
+  const finalSec = document.getElementById('agendar');
 
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm');
 
-    // Curva-guia: infinito em 3D (os dois laços passam em profundidades diferentes)
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const FOV = 30;
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+    camera.position.set(0, 0, 10.5);
+    const tanHalf = Math.tan((FOV / 2) * Math.PI / 180);
+
+    // Estúdio de luz para os reflexos da fita
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studio = new THREE.Scene();
+    studio.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x5c5c62, side: THREE.BackSide })));
+    const panel = (w, h, x, y, z, k) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
+    };
+    panel(14, 5, 0, 12, 2, 6);
+    panel(5, 12, -13, 2, 4, 3.2);
+    panel(4, 10, 13, -1, 2, 2.2);
+    panel(10, 3, 0, -4, 13, 1.4);
+    scene.environment = pmrem.fromScene(studio, 0.035).texture;
+    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    key.position.set(3, 5, 6);
+    scene.add(key);
+
+    // ───────── Linhas ─────────
+    const shared = {
+      uTime: { value: 0 },   // ondulação
+      uFlow: { value: 0 },   // posição dos pulsos: cresce ao descer, diminui ao subir
+      uDraw: { value: 0 },   // fios se desenhando de cima para baixo na entrada
+      uFade: { value: 1 },
+    };
+    const strandVS = /* glsl */`
+      uniform float uTime;
+      uniform float uPhase;
+      uniform float uAmp;
+      varying vec2 vUv;
+      varying float vFacing;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        p.x += sin(p.y * 0.5 + uTime * 0.45 + uPhase) * uAmp;
+        p.z += cos(p.y * 0.37 + uTime * 0.32 + uPhase * 1.3) * uAmp * 0.9;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vec3 n = normalize(normalMatrix * normal);
+        vFacing = abs(dot(n, normalize(-mv.xyz)));
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+    const strandFS = /* glsl */`
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uFlow;
+      uniform float uSpeed;
+      uniform float uOffset;
+      uniform float uOpacity;
+      uniform float uDraw;
+      uniform float uFade;
+      varying vec2 vUv;
+      varying float vFacing;
+      void main() {
+        float ends = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.88, vUv.x);
+        float draw = smoothstep(uDraw, uDraw - 0.12, vUv.x);
+        // dois pulsos por fio; vUv.x vai de cima (0) para baixo (1)
+        float d = abs(fract(vUv.x * 2.0 - uFlow * uSpeed + uOffset) - 0.5);
+        float pulse = smoothstep(0.075, 0.0, d);
+        vec3 col = mix(uColorA, uColorB, vUv.x);
+        col += vec3(0.75, 0.42, 0.38) * pulse;
+        float body = 0.35 + 0.65 * vFacing;
+        float alpha = (0.22 + 0.78 * pulse) * body * ends * draw * uOpacity * uFade;
+        gl_FragColor = vec4(col * body, alpha);
+      }
+    `;
+    const deep = new THREE.Color('#5A0E12'), red = new THREE.Color('#D62828'), light = new THREE.Color('#FF8A7A');
+    const STRANDS = 9;
+    function makeBundle(mirror) {
+      const g = new THREE.Group();
+      for (let k = 0; k < STRANDS; k++) {
+        const s = k / (STRANDS - 1);
+        const pts = [];
+        const N = 14;
+        for (let i = 0; i <= N; i++) {
+          const t = i / N * 2 - 1;
+          pts.push(new THREE.Vector3(
+            Math.sin(t * 2.2 + s * 0.8) * 1.0 - t * 0.9 + (s - 0.5) * 0.9,
+            -t * 4.8,
+            Math.cos(t * 1.7 + s * 1.4) * 1.2 + (s - 0.5) * 0.6
+          ));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+        const radius = 0.010 + 0.018 * Math.sin(s * Math.PI);
+        const geometry = new THREE.TubeGeometry(curve, 360, radius, 10, false);
+        const material = new THREE.ShaderMaterial({
+          vertexShader: strandVS, fragmentShader: strandFS,
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+          uniforms: {
+            ...shared,
+            uPhase: { value: s * 1.8 + (mirror ? 2.1 : 0) },
+            uAmp: { value: 0.2 + 0.12 * Math.sin(s * Math.PI) },
+            uColorA: { value: deep.clone().lerp(red, 0.35 + 0.55 * s) },
+            uColorB: { value: red.clone().lerp(light, 0.25 + 0.45 * Math.sin(s * Math.PI)) },
+            uSpeed: { value: 0.16 + 0.1 * ((k * 7) % 5) / 4 },
+            uOffset: { value: ((k * 0.37) + (mirror ? 0.5 : 0)) % 1 },
+            uOpacity: { value: 0.5 + 0.5 * Math.sin(s * Math.PI) },
+          },
+        });
+        g.add(new THREE.Mesh(geometry, material));
+      }
+      if (mirror) g.scale.x = -1;
+      scene.add(g);
+      return g;
+    }
+    const bundleR = makeBundle(false);
+    const bundleL = makeBundle(true);
+
+    // ───────── Fita ─────────
     const guide = [];
-    const P = 24;
-    for (let i = 0; i < P; i++) {
-      const t = i / P * Math.PI * 2;
+    for (let i = 0; i < 24; i++) {
+      const t = i / 24 * Math.PI * 2;
       guide.push(new THREE.Vector3(2.35 * Math.sin(t), 1.05 * Math.sin(2 * t), 1.15 * Math.cos(t)));
     }
     const curve = new THREE.CatmullRomCurve3(guide, true, 'centripetal');
     const SEG = 900;
     const frames = curve.computeFrenetFrames(SEG, true);
-    const pts = curve.getSpacedPoints(SEG);
-    const index = [];
-    for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; index.push(a, c, b, b, c, d); }
-
-    function makeRibbon() {
-      const geo = new THREE.BufferGeometry();
-      const pos = new Float32Array((SEG + 1) * 6);
-      const nor = new Float32Array((SEG + 1) * 6);
-      const uv = new Float32Array((SEG + 1) * 4);
-      for (let i = 0; i <= SEG; i++) { uv[i * 4] = i / SEG; uv[i * 4 + 1] = 0; uv[i * 4 + 2] = i / SEG; uv[i * 4 + 3] = 1; }
-      geo.setIndex(index);
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      const dir = new THREE.Vector3(), n = new THREE.Vector3(), T = new THREE.Vector3();
-      function build(time) {
-        for (let i = 0; i <= SEG; i++) {
-          const k = i % SEG;
-          const u = i / SEG;
-          const N = frames.normals[k], B = frames.binormals[k];
-          T.copy(frames.tangents[k]);
-          // duas voltas completas de torção ao longo da fita, deslizando com o tempo
-          const ang = u * Math.PI * 4 + time * 0.55;
-          const w = 0.3 + 0.08 * Math.sin(u * Math.PI * 6 - time * 0.8);
-          dir.copy(N).multiplyScalar(Math.cos(ang)).addScaledVector(B, Math.sin(ang));
-          n.copy(T).cross(dir).normalize();
-          const p = pts[k];
-          const o = i * 6;
-          pos[o] = p.x - dir.x * w; pos[o + 1] = p.y - dir.y * w; pos[o + 2] = p.z - dir.z * w;
-          pos[o + 3] = p.x + dir.x * w; pos[o + 4] = p.y + dir.y * w; pos[o + 5] = p.z + dir.z * w;
-          nor[o] = nor[o + 3] = n.x; nor[o + 1] = nor[o + 4] = n.y; nor[o + 2] = nor[o + 5] = n.z;
-        }
-        geo.attributes.position.needsUpdate = true;
-        geo.attributes.normal.needsUpdate = true;
-        geo.computeBoundingSphere();
+    const rpts = curve.getSpacedPoints(SEG);
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array((SEG + 1) * 6), nor = new Float32Array((SEG + 1) * 6), uv = new Float32Array((SEG + 1) * 4);
+    const idx = [];
+    for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, c, b, b, c, d); }
+    for (let i = 0; i <= SEG; i++) { uv[i * 4] = i / SEG; uv[i * 4 + 2] = i / SEG; uv[i * 4 + 3] = 1; }
+    geo.setIndex(idx);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    const dir = new THREE.Vector3(), nrm = new THREE.Vector3(), T = new THREE.Vector3();
+    function buildRibbon(time) {
+      for (let i = 0; i <= SEG; i++) {
+        const k = i % SEG, u = i / SEG;
+        const N = frames.normals[k], B = frames.binormals[k];
+        T.copy(frames.tangents[k]);
+        const ang = u * Math.PI * 4 + time * 0.55;
+        const w = 0.3 + 0.08 * Math.sin(u * Math.PI * 6 - time * 0.8);
+        dir.copy(N).multiplyScalar(Math.cos(ang)).addScaledVector(B, Math.sin(ang));
+        nrm.copy(T).cross(dir).normalize();
+        const p = rpts[k], o = i * 6;
+        pos[o] = p.x - dir.x * w; pos[o + 1] = p.y - dir.y * w; pos[o + 2] = p.z - dir.z * w;
+        pos[o + 3] = p.x + dir.x * w; pos[o + 4] = p.y + dir.y * w; pos[o + 5] = p.z + dir.z * w;
+        nor[o] = nor[o + 3] = nrm.x; nor[o + 1] = nor[o + 4] = nrm.y; nor[o + 2] = nor[o + 5] = nrm.z;
       }
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color('#D62828'),
-        roughness: 0.32, metalness: 0.0,
-        clearcoat: 1.0, clearcoatRoughness: 0.12,
-        sheen: 0.6, sheenColor: new THREE.Color('#FF8A7A'), sheenRoughness: 0.4,
-        side: THREE.DoubleSide, envMapIntensity: 1.1,
-      });
-      return { mesh: new THREE.Mesh(geo, mat), build };
+      geo.attributes.position.needsUpdate = true;
+      geo.attributes.normal.needsUpdate = true;
+      geo.computeBoundingSphere();
     }
+    const ribbonMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#D62828'), roughness: 0.32, metalness: 0,
+      clearcoat: 1, clearcoatRoughness: 0.12,
+      sheen: 0.6, sheenColor: new THREE.Color('#FF8A7A'), sheenRoughness: 0.4,
+      side: THREE.DoubleSide, envMapIntensity: 1.1, transparent: true,
+    });
+    const ribbon = new THREE.Group();
+    ribbon.add(new THREE.Mesh(geo, ribbonMat));
+    scene.add(ribbon);
+    buildRibbon(0);
 
-    function makeView(canvas, fit) {
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setClearColor(0x000000, 0);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-      camera.position.set(0, 0.2, 10.5);
-      // Estúdio de luz para os reflexos (painéis luminosos)
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const studio = new THREE.Scene();
-      studio.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x5c5c62, side: THREE.BackSide })));
-      const panel = (w, h, x, y, z, k) => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
-        m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
-      };
-      panel(14, 5, 0, 12, 2, 6);     // luz de cima
-      panel(5, 12, -13, 2, 4, 3.2);  // lateral esquerda
-      panel(4, 10, 13, -1, 2, 2.2);  // lateral direita
-      panel(10, 3, 0, -4, 13, 1.4);  // frente baixa
-      scene.environment = pmrem.fromScene(studio, 0.035).texture;
-      const key = new THREE.DirectionalLight(0xffffff, 1.4);
-      key.position.set(3, 5, 6);
-      scene.add(key);
-      const ribbon = makeRibbon();
-      const group = new THREE.Group();
-      group.add(ribbon.mesh);
-      scene.add(group);
-      ribbon.build(0);
-      const view = { canvas, renderer, scene, camera, group, ribbon, visible: false };
-      view.layout = () => {
-        const w = canvas.clientWidth, h = canvas.clientHeight;
-        if (!w || !h) return;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.position.z = fit(w / h);
-        camera.updateProjectionMatrix();
-      };
-      new ResizeObserver(() => { view.layout(); if (reduce.matches) still(); }).observe(canvas);
-      view.layout();
-      return view;
+    // ───────── Medidas ─────────
+    let W = 1, H = 1, hh = 1, hw = 1, mobile = false;
+    let slotDocY = 0, slotX = 0, slotW = 1, slotH = 1;
+    function measure() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W || !H) return;
+      mobile = W < 768;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+      hh = camera.position.z * tanHalf;      // meia altura visível no plano z = 0
+      hw = hh * camera.aspect;
+      const r = slot.getBoundingClientRect();
+      slotDocY = r.top + window.scrollY + r.height / 2;
+      slotX = r.left + r.width / 2; slotW = r.width; slotH = r.height;
+      bundleR.position.x = hw * (mobile ? 1.02 : 0.74);
+      bundleL.position.x = -hw * (mobile ? 1.02 : 0.74);
+      const bs = mobile ? 0.55 : 1;
+      bundleR.scale.set(bs, 1, bs); bundleL.scale.set(-bs, 1, bs);
     }
+    new ResizeObserver(measure).observe(canvas);
+    window.addEventListener('load', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+    measure();
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const tan15 = Math.tan(Math.PI / 12);
-    const hero = makeView(canvases[0], (a) => (a < 1 ? 12.5 : 10.5));
-    // no fim, a câmera se ajusta para a fita inteira caber na faixa, larga ou estreita
-    const end = canvases[1] ? makeView(canvases[1], (a) => Math.max(1.75, 3.3 / a) / tan15) : null;
-    const views = [hero, end].filter(Boolean);
-
-    // Rolagem e mouse
-    const heroSec = document.querySelector('.hero');
-    const finalSec = document.getElementById('agendar');
-    let scrollP = 0, endP = 0;
-    const readScroll = () => {
-      scrollP = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroSec.offsetHeight)));
-      if (end) {
-        // a fita do fim se abre enquanto a faixa dela sobe do pé da tela até o meio
-        const r = endStage.getBoundingClientRect(), vh = window.innerHeight;
-        endP = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6 + r.height * 0.3)));
-      }
-    };
-    window.addEventListener('scroll', readScroll, { passive: true });
-    window.addEventListener('resize', readScroll);
-    readScroll();
+    // ───────── Rolagem e mouse ─────────
+    let y = window.scrollY, lastY = y, vel = 0;
+    window.addEventListener('scroll', () => { y = window.scrollY; if (reduce.matches) still(); }, { passive: true });
     const mouse = { x: 0, y: 0 };
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
@@ -952,65 +1072,83 @@
       mouse.y = e.clientY / window.innerHeight - 0.5;
     }, { passive: true });
 
+    const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const lerp = (a, b, t) => a + (b - a) * t;
-    const ease = (x) => 1 - Math.pow(1 - x, 3);
-    const timer = new THREE.Timer();
-    let running = false, elapsed = 0, intro = 0, sp = scrollP, ep = endP, lastP = scrollP, boost = 0;
+    const ease = (x) => x * x * (3 - 2 * x);
+    const toWorld = (px, py) => [(px / W * 2 - 1) * hw, -(py / H * 2 - 1) * hh];
 
-    function poseHero(t, s) {
+    let sy = y, elapsed = 0, intro = 0, drawT = 0, flow = 0;
+    function pose(t) {
+      const max = Math.max(1, document.documentElement.scrollHeight - H);
+      const pageP = clamp(sy / max);
+      // 0 no topo → 1 depois de rolar ~85% da tela: a fita sai de baixo do título e vai para a lateral
+      const k = ease(clamp(sy / (H * 0.85)));
+      // perto do calendário, a fita se recolhe
+      const fr = finalSec.getBoundingClientRect();
+      const endK = ease(clamp((H * 0.95 - fr.top) / (H * 0.55)));
+
+      // posição no topo: o centro do espaço reservado embaixo do título (posição da página parada no topo)
+      const [ax, ay] = toWorld(slotX, slotDocY);
+      const fit = Math.min((slotW / W * 2 * hw) / 6.6, (slotH / H * 2 * hh) / 4.0);
+      // posição de acompanhante: na lateral direita, à meia altura
+      const cx = hw * (mobile ? 0.78 : 0.86), cy = -hh * (mobile ? 0.12 : 0.04);
+      const cs = fit * (mobile ? 0.6 : 0.55);
+
       const e = 1 - Math.pow(1 - intro, 4);
-      const g = hero.group;
-      g.scale.setScalar(0.82 + 0.18 * e);
-      g.rotation.y = -0.9 * (1 - e) + t * 0.12 + mouse.x * 0.35 + s * 1.1;
-      g.rotation.x = 0.32 + mouse.y * 0.2 - s * 0.35;
-      g.rotation.z = -0.12 + Math.sin(t * 0.3) * 0.04;
-      g.position.y = Math.sin(t * 0.6) * 0.06 + s * 0.6;
-    }
-    function poseEnd(t, p) {
-      // começa de lado (uma linha fina) e gira até abrir o infinito de frente
-      const e = ease(p);
-      const g = end.group;
-      g.rotation.x = lerp(1.5, 0.3, e) + mouse.y * 0.12;
-      g.rotation.y = lerp(-1.1, 0, e) + Math.sin(t * 0.25) * 0.12 + mouse.x * 0.25;
-      g.rotation.z = lerp(0.35, -0.06, e);
-      g.scale.setScalar(lerp(0.78, 1, e));
-      g.position.y = lerp(-0.5, 0, e);
+      ribbon.position.set(lerp(ax, cx, k), lerp(ay, cy, k) + Math.sin(t * 0.6) * 0.05, 0);
+      ribbon.scale.setScalar(lerp(fit, cs, k) * (0.82 + 0.18 * e) * (1 - endK * 0.35));
+      ribbon.rotation.x = 0.32 + mouse.y * 0.18 + k * 0.25;
+      ribbon.rotation.y = -0.9 * (1 - e) + t * 0.12 + mouse.x * 0.3 + pageP * Math.PI * 2.2;
+      ribbon.rotation.z = -0.12 + Math.sin(t * 0.3) * 0.04 - k * 0.35;
+      ribbonMat.opacity = lerp(1, mobile ? 0.24 : 0.42, k) * (1 - endK);
+      ribbon.visible = ribbonMat.opacity > 0.01;
+
+      // linhas: um pouco mais discretas depois do topo, para não disputar com o texto
+      shared.uFade.value = lerp(mobile ? 0.75 : 1, mobile ? 0.4 : 0.55, k);
+      bundleR.rotation.y = 0.25 + pageP * 0.6 + mouse.x * 0.1;
+      bundleL.rotation.y = -0.25 - pageP * 0.6 + mouse.x * 0.1;
+      bundleR.rotation.x = bundleL.rotation.x = mouse.y * 0.06;
     }
 
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = new THREE.Timer();
+    let running = false;
     function frame(ts) {
       if (!running) return;
       timer.update(ts);
       const dt = Math.min(timer.getDelta(), 0.05);
-      sp = lerp(sp, scrollP, 0.08);
-      ep = lerp(ep, endP, 0.1);
-      const vel = Math.abs(scrollP - lastP) / Math.max(dt, 0.001);
-      lastP = scrollP;
-      boost = lerp(boost, Math.min(vel * 1.6, 2.5), 0.08);
-      elapsed += dt * (1 + boost);
+      const dy = y - lastY; lastY = y;
+      sy = lerp(sy, y, 0.12);
+      // pulsos: deriva lenta para baixo + o movimento da rolagem (com sinal: subir a página faz subir)
+      vel = lerp(vel, dy / Math.max(dt, 0.001), 0.12);
+      flow += dt * 0.35 + (vel * dt) / Math.max(H, 1) * 2.4;
+      shared.uFlow.value = flow;
+      elapsed += dt * (1 + Math.min(Math.abs(vel) / 900, 2));
+      shared.uTime.value = elapsed;
       intro = Math.min(1, intro + dt / 1.8);
-      if (hero.visible) { hero.ribbon.build(elapsed); poseHero(elapsed, sp); hero.renderer.render(hero.scene, hero.camera); }
-      if (end && end.visible) { end.ribbon.build(elapsed + 2.0); poseEnd(elapsed, ep); end.renderer.render(end.scene, end.camera); }
+      drawT = Math.min(1, drawT + dt / 1.8);
+      shared.uDraw.value = 1.15 * (1 - Math.pow(1 - drawT, 3));
+      if (ribbon.visible || intro < 1) buildRibbon(elapsed);
+      pose(elapsed);
+      renderer.render(scene, camera);
       requestAnimationFrame(frame);
     }
-
     function still() {
-      intro = 1;
-      hero.ribbon.build(1.2); poseHero(1.2, 0); hero.renderer.render(hero.scene, hero.camera);
-      if (end) { end.ribbon.build(3.2); poseEnd(1.2, 1); end.renderer.render(end.scene, end.camera); }
+      intro = 1; sy = y; shared.uDraw.value = 1.15; shared.uTime.value = 4; shared.uFlow.value = 1;
+      buildRibbon(1.2); pose(1.2);
+      renderer.render(scene, camera);
     }
-
     function update() {
       if (reduce.matches) { running = false; still(); return; }
-      const go = views.some((v) => v.visible) && !document.hidden;
-      if (go && !running) { running = true; timer.reset(); requestAnimationFrame(frame); }
-      else if (!go) running = false;
+      if (!document.hidden && !running) { running = true; timer.reset(); requestAnimationFrame(frame); }
+      else if (document.hidden) running = false;
     }
-    views.forEach((v) => new IntersectionObserver(([e]) => { v.visible = e.isIntersecting; update(); }).observe(v.canvas.parentElement));
     document.addEventListener('visibilitychange', update);
     reduce.addEventListener('change', update);
     update();
+    requestAnimationFrame(() => canvas.classList.add('ready'));
   } catch (err) {
-    canvases.forEach((c) => c && c.remove());
+    canvas.remove();
   }
 </script>
 </body>
