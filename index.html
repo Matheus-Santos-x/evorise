@@ -28,7 +28,26 @@
     nav{display:flex;justify-content:center;align-items:center;padding:22px 48px;border-bottom:0.5px solid rgba(255,255,255,0.07)}
     .nav-logo{font-family:'DM Sans',sans-serif;font-weight:600;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#7B4FA6}
 
-    .hero{padding:100px 48px 80px;max-width:680px}
+    /* Hero com as curvas 3D ao fundo */
+    .hero-wrap{position:relative;overflow:hidden}
+    .hero-3d{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      display:block;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity 1.2s ease;
+      /* Esmaece as bordas para as curvas se fundirem ao fundo e não brigarem com o texto */
+      -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(90deg,transparent 30%,#000 62%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);
+      mask-composite:intersect;
+    }
+    .hero-3d.ready{opacity:1}
+
+    .hero{position:relative;z-index:1;padding:100px 48px 80px;max-width:680px}
     .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#7B4FA6;margin-bottom:24px;font-weight:500}
     .hero-head{font-family:'DM Sans',sans-serif;font-weight:300;font-size:52px;line-height:1.04;letter-spacing:-1.5px;color:#F0EEE6;margin-bottom:28px}
     .hero-head em{font-style:normal;color:rgba(240,238,230,0.4)}
@@ -40,7 +59,6 @@
 
     .products-section{padding:72px 48px}
     .section-header{margin-bottom:52px}
-    .section-kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#7B4FA6;font-weight:500;margin-bottom:10px}
     .section-title{font-family:'DM Sans',sans-serif;font-weight:300;font-size:36px;letter-spacing:-1px;color:#F0EEE6;line-height:1.1}
 
     .pcard{border-top:0.5px solid rgba(255,255,255,0.07);padding:36px 0;display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
@@ -50,16 +68,11 @@
     .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
 
     .t-fluxon{color:#EF4444}.t-fluxon .dot{background:#EF4444}
-    .t-flowex{color:rgba(59,130,246,0.6)}.t-flowex .dot{background:rgba(59,130,246,0.5)}
-    .t-veraxy{color:rgba(6,182,212,0.6)}.t-veraxy .dot{background:rgba(6,182,212,0.5)}
-    .t-verizy{color:rgba(234,179,8,0.6)}.t-verizy .dot{background:rgba(234,179,8,0.5)}
 
     .pname{font-family:'DM Sans',sans-serif;font-weight:500;font-size:24px;letter-spacing:-0.3px;margin-bottom:4px}
     .pname-active{color:#F0EEE6}
-    .pname-soon{color:rgba(240,238,230,0.35)}
     .pniche{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:400}
     .pniche-active{color:rgba(240,238,230,0.28)}
-    .pniche-soon{color:rgba(240,238,230,0.18)}
 
     .ppain{font-size:13px;font-style:italic;color:rgba(240,238,230,0.3);margin-bottom:14px;line-height:1.6;border-left:2px solid rgba(123,79,166,0.4);padding-left:12px}
     .pdesc{font-size:14px;font-weight:400;color:rgba(240,238,230,0.52);line-height:1.8;margin-bottom:22px}
@@ -68,7 +81,7 @@
     .pcta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:filter 0.15s;background:#DC2626;color:#fff;text-decoration:none}
     .pcta:hover{filter:brightness(1.1)}
 
-    .soon-row{display:flex;justify-content:flex-end;align-items:center;height:100%}
+    .pcard-soon{display:flex;padding:28px 0}
     .soon-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(240,238,230,0.22);font-weight:400}
     .soon-dot{width:4px;height:4px;border-radius:50%;background:rgba(240,238,230,0.18)}
 
@@ -86,6 +99,12 @@
       nav{padding:18px 24px}
       .nav-logo{font-size:22px;letter-spacing:4px}
 
+      .hero-3d{
+        -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+        mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+      }
+      .hero-3d.ready{opacity:0.32}
+
       .hero{padding:64px 24px 56px;max-width:100%}
       .hero-head{font-size:36px;letter-spacing:-1px}
       .hero-sub{font-size:14px;max-width:100%}
@@ -99,7 +118,7 @@
       .ptag{margin-bottom:10px}
       .pname{font-size:20px}
 
-      .soon-row{justify-content:flex-start;margin-top:4px}
+      .pcard-soon{padding:24px 0}
 
       footer{padding:40px 24px 28px}
       .footer-top{flex-direction:column;gap:28px}
@@ -117,26 +136,28 @@
     <div class="nav-logo">Evorise</div>
   </nav>
 
-  <div class="hero">
-    <div class="eyebrow">Grupo Evorise · Software especializado</div>
-    <div class="hero-head">Tecnologia que entende<br><em>de verdade</em> o seu negócio.</div>
-    <p class="hero-sub">Software genérico resolve problema genérico. Cada produto da Evorise foi construído para um setor específico — com as dores, o fluxo e o vocabulário do seu negócio.</p>
-    <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver os produtos</button>
+  <div class="hero-wrap">
+    <canvas class="hero-3d" aria-hidden="true"></canvas>
+    <div class="hero">
+      <div class="eyebrow">Grupo Evorise · Software especializado</div>
+      <div class="hero-head">Tecnologia que entende<br><em>de verdade</em> o seu negócio.</div>
+      <p class="hero-sub">Software genérico resolve problema genérico. A Evorise cria sistemas para setores específicos, começando pelo alimentício.</p>
+      <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver os produtos</button>
+    </div>
   </div>
 
   <div class="divider"></div>
 
   <div class="products-section" id="produtos">
     <div class="section-header">
-      <div class="section-kicker"> </div>
-      <div class="section-title">Soluções por setor</div>
+      <div class="section-title">Nossas soluções</div>
     </div>
 
     <div class="pcard">
       <div>
         <div class="ptag t-fluxon"><span class="dot"></span>Food & Delivery</div>
         <div class="pname pname-active">FluxOn</div>
-        <div class="pniche pniche-active">Setor alimenticio</div>
+        <div class="pniche pniche-active">Setor alimentício</div>
       </div>
       <div>
         <p class="ppain">"Pedido entrou, saiu errado, cliente foi embora."</p>
@@ -151,31 +172,8 @@
       </div>
     </div>
 
-    <div class="pcard">
-      <div>
-        <div class="ptag t-flowex"><span class="dot"></span>Gestão de Eventos</div>
-        <div class="pname pname-soon">Flowex</div>
-        <div class="pniche pniche-soon">Produtoras · Eventos corporativos</div>
-      </div>
-      <div class="soon-row"><div class="soon-badge"><span class="soon-dot"></span>Em breve</div></div>
-    </div>
-
-    <div class="pcard">
-      <div>
-        <div class="ptag t-veraxy"><span class="dot"></span>Estética & Saúde</div>
-        <div class="pname pname-soon">Veraxy</div>
-        <div class="pniche pniche-soon">Clínicas · Espaços de estética</div>
-      </div>
-      <div class="soon-row"><div class="soon-badge"><span class="soon-dot"></span>Em breve</div></div>
-    </div>
-
-    <div class="pcard">
-      <div>
-        <div class="ptag t-verizy"><span class="dot"></span>Profissionais B2B</div>
-        <div class="pname pname-soon">Verizy</div>
-        <div class="pniche pniche-soon">Consultores · Autônomos · Contadores</div>
-      </div>
-      <div class="soon-row"><div class="soon-badge"><span class="soon-dot"></span>Em breve</div></div>
+    <div class="pcard pcard-soon">
+      <div class="soon-badge"><span class="soon-dot"></span>Mais soluções em breve</div>
     </div>
 
   </div>
@@ -198,7 +196,187 @@
   </footer>
 
 </div>
+
+<script type="module">
+  // Curvas 3D do hero (three.js).
+  // Suavidade: cada fio é uma CatmullRomCurve3 centrípeta transformada em tubo com muitos
+  // segmentos, com antialiasing e pixel ratio alto. A ondulação acontece na GPU (vertex shader),
+  // então a geometria não é recriada a cada quadro e o movimento não engasga.
+  // Se o WebGL ou o CDN falharem, a página continua normal, só sem as curvas.
+  const canvas = document.querySelector('.hero-3d');
+  const wrap = document.querySelector('.hero-wrap');
+
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm');
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 10);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const vertexShader = /* glsl */`
+      uniform float uTime;
+      uniform float uPhase;
+      uniform float uAmp;
+      varying vec2 vUv;
+      varying float vFacing;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        // Ondulação lenta e contínua, função suave de x: o fio inteiro "respira" sem quebrar
+        p.y += sin(p.x * 0.55 + uTime * 0.45 + uPhase) * uAmp;
+        p.z += cos(p.x * 0.38 + uTime * 0.32 + uPhase * 1.3) * uAmp * 0.9;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vec3 n = normalize(normalMatrix * normal);
+        vFacing = abs(dot(n, normalize(-mv.xyz)));
+        gl_Position = projectionMatrix * mv;
+      }
+    `;
+
+    const fragmentShader = /* glsl */`
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uTime;
+      uniform float uSpeed;
+      uniform float uOffset;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      varying float vFacing;
+      void main() {
+        // Pontas somem aos poucos
+        float ends = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x);
+        // Pulso de luz que percorre o fio
+        float d = abs(fract(vUv.x - uTime * uSpeed + uOffset) - 0.5);
+        float pulse = smoothstep(0.09, 0.0, d);
+        vec3 col = mix(uColorA, uColorB, vUv.x);
+        col += vec3(0.55, 0.45, 0.7) * pulse;
+        // Centro do tubo mais claro que as bordas: dá volume ao fio
+        float body = 0.35 + 0.65 * vFacing;
+        float alpha = (0.28 + 0.72 * pulse) * body * ends * uOpacity;
+        gl_FragColor = vec4(col * body, alpha);
+      }
+    `;
+
+    const purple = new THREE.Color('#7B4FA6');
+    const lavender = new THREE.Color('#C9B2EC');
+    const deep = new THREE.Color('#4B2A72');
+
+    const STRANDS = 9;
+    const materials = [];
+
+    for (let k = 0; k < STRANDS; k++) {
+      const s = k / (STRANDS - 1); // 0..1 ao longo do feixe
+      const pts = [];
+      const N = 14;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N * 2 - 1; // -1..1
+        pts.push(new THREE.Vector3(
+          t * 7.5,
+          Math.sin(t * 2.1 + s * 0.9) * 1.0 + t * 1.1 + (s - 0.5) * 0.9,
+          Math.cos(t * 1.6 + s * 1.4) * 1.3 + (s - 0.5) * 0.6
+        ));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+      const radius = 0.012 + 0.022 * Math.sin(s * Math.PI);
+      const geometry = new THREE.TubeGeometry(curve, 600, radius, 16, false);
+
+      const material = new THREE.ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uPhase: { value: s * 1.8 },
+          uAmp: { value: 0.22 + 0.12 * Math.sin(s * Math.PI) },
+          uColorA: { value: deep.clone().lerp(purple, 0.4 + 0.6 * s) },
+          uColorB: { value: purple.clone().lerp(lavender, 0.3 + 0.5 * Math.sin(s * Math.PI)) },
+          uSpeed: { value: 0.045 + 0.03 * ((k * 7) % 5) / 4 },
+          uOffset: { value: (k * 0.37) % 1 },
+          uOpacity: { value: 0.55 + 0.45 * Math.sin(s * Math.PI) },
+        },
+      });
+      materials.push(material);
+      group.add(new THREE.Mesh(geometry, material));
+    }
+
+    group.rotation.set(0.18, -0.35, 0.08);
+
+    // Tamanho e enquadramento
+    let isMobile = false;
+    function resize() {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (!w || !h) return;
+      isMobile = w < 768;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.position.z = isMobile ? 13 : 10;
+      camera.updateProjectionMatrix();
+      group.position.x = isMobile ? 0 : 3.2;
+      group.position.y = isMobile ? -0.6 : 0.3;
+    }
+    new ResizeObserver(resize).observe(wrap);
+    resize();
+
+    // Parallax leve com o mouse
+    const target = { x: 0, y: 0 };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      target.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      target.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const clock = new THREE.Timer();
+    let visible = true;
+    let running = false;
+    let elapsed = 0;
+
+    function frame(ts) {
+      if (!running) return;
+      clock.update(ts);
+      elapsed += Math.min(clock.getDelta(), 0.05);
+      for (const m of materials) m.uniforms.uTime.value = elapsed;
+      group.rotation.y += ((-0.35 + target.x * 0.12) - group.rotation.y) * 0.04;
+      group.rotation.x += ((0.18 + target.y * 0.08) - group.rotation.x) * 0.04;
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+
+    function update() {
+      const shouldRun = visible && !document.hidden && !reduceMotion.matches;
+      if (shouldRun && !running) {
+        running = true;
+        clock.reset();
+        requestAnimationFrame(frame);
+      } else if (!shouldRun) {
+        running = false;
+        if (reduceMotion.matches) {
+          // Movimento reduzido: desenha um quadro parado
+          for (const m of materials) m.uniforms.uTime.value = 4;
+          renderer.render(scene, camera);
+        }
+      }
+    }
+
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(wrap);
+    document.addEventListener('visibilitychange', update);
+    reduceMotion.addEventListener('change', update);
+
+    renderer.render(scene, camera);
+    update();
+    requestAnimationFrame(() => canvas.classList.add('ready'));
+  } catch (err) {
+    canvas.remove();
+  }
+</script>
 </body>
 </html>
-
-
