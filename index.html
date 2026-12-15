@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Evorise</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,18 +24,15 @@
         radial-gradient(ellipse 50% 40% at 100% 100%, rgba(123,79,166,0.10) 0%, transparent 70%);
     }
 
-    .ev{position:relative;z-index:1;font-family:'DM Sans',sans-serif;color:#F0EEE6;max-width:1200px;margin:0 auto}
-
-    nav{display:flex;justify-content:center;align-items:center;padding:22px 48px;border-bottom:0.5px solid rgba(255,255,255,0.07)}
-    .nav-logo{font-family:'DM Sans',sans-serif;font-weight:600;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#7B4FA6}
-
-    /* Hero com as curvas 3D ao fundo */
-    .hero-wrap{position:relative;overflow:hidden}
-    .hero-3d{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
+    /* Curvas 3D fixas no fundo: acompanham a rolagem da página inteira */
+    .bg-3d{
+      position:fixed;
+      top:0;
+      left:50%;
+      width:min(100vw,1200px);
+      height:100vh;
+      transform:translateX(-50%);
+      z-index:0;
       display:block;
       pointer-events:none;
       opacity:0;
@@ -45,9 +43,14 @@
       mask-image:linear-gradient(90deg,transparent 30%,#000 62%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);
       mask-composite:intersect;
     }
-    .hero-3d.ready{opacity:1}
+    .bg-3d.ready{opacity:1}
 
-    .hero{position:relative;z-index:1;padding:100px 48px 80px;max-width:680px}
+    .ev{position:relative;z-index:1;font-family:'DM Sans',sans-serif;color:#F0EEE6;max-width:1200px;margin:0 auto}
+
+    nav{display:flex;justify-content:center;align-items:center;padding:22px 48px;border-bottom:0.5px solid rgba(255,255,255,0.07)}
+    .nav-logo{font-family:'DM Sans',sans-serif;font-weight:600;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:#7B4FA6}
+
+    .hero{position:relative;padding:100px 48px 80px;max-width:680px;will-change:transform,opacity}
     .eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#7B4FA6;margin-bottom:24px;font-weight:500}
     .hero-head{font-family:'DM Sans',sans-serif;font-weight:300;font-size:52px;line-height:1.04;letter-spacing:-1.5px;color:#F0EEE6;margin-bottom:28px}
     .hero-head em{font-style:normal;color:rgba(240,238,230,0.4)}
@@ -77,7 +80,7 @@
     .ppain{font-size:13px;font-style:italic;color:rgba(240,238,230,0.3);margin-bottom:14px;line-height:1.6;border-left:2px solid rgba(123,79,166,0.4);padding-left:12px}
     .pdesc{font-size:14px;font-weight:400;color:rgba(240,238,230,0.52);line-height:1.8;margin-bottom:22px}
     .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
-    .pill{font-size:11px;padding:3px 10px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.1);color:rgba(240,238,230,0.35);font-weight:400}
+    .pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.1);color:rgba(240,238,230,0.35);font-weight:400}
     .pcta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:filter 0.15s;background:#DC2626;color:#fff;text-decoration:none}
     .pcta:hover{filter:brightness(1.1)}
 
@@ -95,15 +98,31 @@
     .footer-bottom{border-top:0.5px solid rgba(255,255,255,0.05);padding-top:24px;text-align:center}
     .foot-copy{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,238,230,0.12);font-weight:400}
 
+    /* Animações de rolagem: o conteúdo surge quando entra na tela.
+       Só ativa com JavaScript (classe .js), então sem JS a página aparece normal. */
+    .js .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms);
+    }
+    .js .reveal.in{opacity:1;transform:none}
+    .js .divider{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+    .js .divider.in{transform:scaleX(1)}
+
+    @media(prefers-reduced-motion:reduce){
+      .js .reveal,.js .divider{opacity:1;transform:none;transition:none}
+    }
+
     @media(max-width:768px){
       nav{padding:18px 24px}
       .nav-logo{font-size:22px;letter-spacing:4px}
 
-      .hero-3d{
+      .bg-3d{
+        width:100vw;
         -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
         mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
       }
-      .hero-3d.ready{opacity:0.32}
+      .bg-3d.ready{opacity:0.32}
 
       .hero{padding:64px 24px 56px;max-width:100%}
       .hero-head{font-size:36px;letter-spacing:-1px}
@@ -129,6 +148,7 @@
 <body>
 
 <div class="bg-gradient"></div>
+<canvas class="bg-3d" aria-hidden="true"></canvas>
 
 <div class="ev">
 
@@ -136,55 +156,52 @@
     <div class="nav-logo">Evorise</div>
   </nav>
 
-  <div class="hero-wrap">
-    <canvas class="hero-3d" aria-hidden="true"></canvas>
-    <div class="hero">
-      <div class="eyebrow">Grupo Evorise · Software especializado</div>
-      <div class="hero-head">Tecnologia que entende<br><em>de verdade</em> o seu negócio.</div>
-      <p class="hero-sub">Software genérico resolve problema genérico. A Evorise cria sistemas para setores específicos, começando pelo alimentício.</p>
-      <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver os produtos</button>
-    </div>
+  <div class="hero">
+    <div class="eyebrow reveal">Grupo Evorise · Software especializado</div>
+    <div class="hero-head reveal" style="--d:120ms">Tecnologia que entende<br><em>de verdade</em> o seu negócio.</div>
+    <p class="hero-sub reveal" style="--d:260ms">Software genérico resolve problema genérico. A Evorise cria sistemas para setores específicos, começando pelo alimentício.</p>
+    <button class="btn-primary reveal" style="--d:380ms" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver os produtos</button>
   </div>
 
   <div class="divider"></div>
 
   <div class="products-section" id="produtos">
     <div class="section-header">
-      <div class="section-title">Nossas soluções</div>
+      <div class="section-title reveal">Nossas soluções</div>
     </div>
 
     <div class="pcard">
-      <div>
+      <div class="reveal">
         <div class="ptag t-fluxon"><span class="dot"></span>Food & Delivery</div>
         <div class="pname pname-active">FluxOn</div>
         <div class="pniche pniche-active">Setor alimentício</div>
       </div>
       <div>
-        <p class="ppain">"Pedido entrou, saiu errado, cliente foi embora."</p>
-        <p class="pdesc">Gestão completa de pedidos. Do recebimento até a satisfação do cliente sem margem pra erro.</p>
+        <p class="ppain reveal" style="--d:100ms">"Pedido entrou, saiu errado, cliente foi embora."</p>
+        <p class="pdesc reveal" style="--d:180ms">Gestão completa de pedidos. Do recebimento até a satisfação do cliente sem margem pra erro.</p>
         <div class="pills">
-          <span class="pill">Auto Atendimento</span>
-          <span class="pill">Recuperação de clientes</span>
-          <span class="pill">Integração delivery</span>
-          <span class="pill">Relatórios de venda</span>
+          <span class="pill reveal" style="--d:260ms">Auto Atendimento</span>
+          <span class="pill reveal" style="--d:320ms">Recuperação de clientes</span>
+          <span class="pill reveal" style="--d:380ms">Integração delivery</span>
+          <span class="pill reveal" style="--d:440ms">Relatórios de venda</span>
         </div>
-        <a href="/fluxon" class="pcta">Ver o FluxOn <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a href="/fluxon" class="pcta reveal" style="--d:520ms">Ver o FluxOn <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
 
     <div class="pcard pcard-soon">
-      <div class="soon-badge"><span class="soon-dot"></span>Mais soluções em breve</div>
+      <div class="soon-badge reveal"><span class="soon-dot"></span>Mais soluções em breve</div>
     </div>
 
   </div>
 
   <footer>
     <div class="footer-top">
-      <div class="footer-brand">
+      <div class="footer-brand reveal">
         <div class="foot-logo">Evorise</div>
         <p class="foot-tagline">Criamos automações e <span>softwares</span> simples com precisão tecnológica.</p>
       </div>
-      <div class="foot-social">
+      <div class="foot-social reveal" style="--d:120ms">
         <a href="https://instagram.com/evoriseai" target="_blank" rel="noopener" aria-label="Instagram">
           <i class="ti ti-brand-instagram"></i>
         </a>
@@ -197,14 +214,51 @@
 
 </div>
 
+<script>
+  // Animações de rolagem do conteúdo (independem do 3D: funcionam mesmo se o three.js falhar)
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Conteúdo surge ao entrar na tela
+    var items = document.querySelectorAll('.reveal, .divider');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // Texto do topo sobe mais devagar que a página e vai sumindo
+    var hero = document.querySelector('.hero');
+    var ticking = false;
+    function heroParallax() {
+      ticking = false;
+      if (reduce.matches) { hero.style.transform = ''; hero.style.opacity = ''; return; }
+      var y = window.scrollY;
+      if (y > window.innerHeight * 1.2) return;
+      hero.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0)';
+      hero.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.5)).toFixed(3);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(heroParallax); }
+    }, { passive: true });
+    heroParallax();
+  })();
+</script>
+
 <script type="module">
-  // Curvas 3D do hero (three.js).
+  // Curvas 3D de fundo (three.js).
   // Suavidade: cada fio é uma CatmullRomCurve3 centrípeta transformada em tubo com muitos
   // segmentos, com antialiasing e pixel ratio alto. A ondulação acontece na GPU (vertex shader),
   // então a geometria não é recriada a cada quadro e o movimento não engasga.
+  // Rolagem: conforme a página desce, o feixe gira, desce e fica mais discreto; enquanto você
+  // rola, os pulsos de luz aceleram. Tudo passa por interpolação, então nada dá tranco.
   // Se o WebGL ou o CDN falharem, a página continua normal, só sem as curvas.
-  const canvas = document.querySelector('.hero-3d');
-  const wrap = document.querySelector('.hero-wrap');
+  const canvas = document.querySelector('.bg-3d');
 
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm');
@@ -219,18 +273,28 @@
     const group = new THREE.Group();
     scene.add(group);
 
+    // Uniforms compartilhados por todos os fios
+    const shared = {
+      uTime: { value: 0 },
+      uDraw: { value: 0 },      // 0..1.15: fios se desenhando na entrada
+      uFade: { value: 1 },      // intensidade geral, cai com a rolagem
+      uAmpScale: { value: 1 },  // ondulação cresce com a rolagem
+    };
+
     const vertexShader = /* glsl */`
       uniform float uTime;
       uniform float uPhase;
       uniform float uAmp;
+      uniform float uAmpScale;
       varying vec2 vUv;
       varying float vFacing;
       void main() {
         vUv = uv;
         vec3 p = position;
+        float a = uAmp * uAmpScale;
         // Ondulação lenta e contínua, função suave de x: o fio inteiro "respira" sem quebrar
-        p.y += sin(p.x * 0.55 + uTime * 0.45 + uPhase) * uAmp;
-        p.z += cos(p.x * 0.38 + uTime * 0.32 + uPhase * 1.3) * uAmp * 0.9;
+        p.y += sin(p.x * 0.55 + uTime * 0.45 + uPhase) * a;
+        p.z += cos(p.x * 0.38 + uTime * 0.32 + uPhase * 1.3) * a * 0.9;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         vec3 n = normalize(normalMatrix * normal);
         vFacing = abs(dot(n, normalize(-mv.xyz)));
@@ -245,11 +309,15 @@
       uniform float uSpeed;
       uniform float uOffset;
       uniform float uOpacity;
+      uniform float uDraw;
+      uniform float uFade;
       varying vec2 vUv;
       varying float vFacing;
       void main() {
         // Pontas somem aos poucos
         float ends = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x);
+        // Fio se desenhando da esquerda para a direita na entrada
+        float draw = smoothstep(uDraw, uDraw - 0.12, vUv.x);
         // Pulso de luz que percorre o fio
         float d = abs(fract(vUv.x - uTime * uSpeed + uOffset) - 0.5);
         float pulse = smoothstep(0.09, 0.0, d);
@@ -257,7 +325,7 @@
         col += vec3(0.55, 0.45, 0.7) * pulse;
         // Centro do tubo mais claro que as bordas: dá volume ao fio
         float body = 0.35 + 0.65 * vFacing;
-        float alpha = (0.28 + 0.72 * pulse) * body * ends * uOpacity;
+        float alpha = (0.28 + 0.72 * pulse) * body * ends * draw * uOpacity * uFade;
         gl_FragColor = vec4(col * body, alpha);
       }
     `;
@@ -267,7 +335,6 @@
     const deep = new THREE.Color('#4B2A72');
 
     const STRANDS = 9;
-    const materials = [];
 
     for (let k = 0; k < STRANDS; k++) {
       const s = k / (STRANDS - 1); // 0..1 ao longo do feixe
@@ -292,7 +359,7 @@
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
-          uTime: { value: 0 },
+          ...shared,
           uPhase: { value: s * 1.8 },
           uAmp: { value: 0.22 + 0.12 * Math.sin(s * Math.PI) },
           uColorA: { value: deep.clone().lerp(purple, 0.4 + 0.6 * s) },
@@ -302,17 +369,15 @@
           uOpacity: { value: 0.55 + 0.45 * Math.sin(s * Math.PI) },
         },
       });
-      materials.push(material);
       group.add(new THREE.Mesh(geometry, material));
     }
 
-    group.rotation.set(0.18, -0.35, 0.08);
-
     // Tamanho e enquadramento
     let isMobile = false;
+    let baseX = 3.2, baseY = 0.3;
     function resize() {
-      const w = wrap.clientWidth;
-      const h = wrap.clientHeight;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
       if (!w || !h) return;
       isMobile = w < 768;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -320,11 +385,21 @@
       camera.aspect = w / h;
       camera.position.z = isMobile ? 13 : 10;
       camera.updateProjectionMatrix();
-      group.position.x = isMobile ? 0 : 3.2;
-      group.position.y = isMobile ? -0.6 : 0.3;
+      baseX = isMobile ? 0 : 3.2;
+      baseY = isMobile ? -0.6 : 0.3;
     }
-    new ResizeObserver(resize).observe(wrap);
+    new ResizeObserver(resize).observe(canvas);
     resize();
+
+    // Rolagem: progresso de 0 (topo) a 1 (fim da página)
+    let scrollP = 0;
+    function readScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollP = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    }
+    window.addEventListener('scroll', readScroll, { passive: true });
+    window.addEventListener('resize', readScroll);
+    readScroll();
 
     // Parallax leve com o mouse
     const target = { x: 0, y: 0 };
@@ -334,43 +409,85 @@
       target.y = (e.clientY / window.innerHeight - 0.5) * 2;
     }, { passive: true });
 
+    const lerp = (a, b, t) => a + (b - a) * t;
+    let smoothP = scrollP, lastP = scrollP, boost = 0, elapsed = 0, drawT = 0;
+
+    function place(p) {
+      group.rotation.x = 0.18 - p * 0.25 + target.y * 0.08;
+      group.rotation.y = -0.35 + p * 0.9 + target.x * 0.12;
+      group.rotation.z = 0.08 - p * 0.3;
+      group.position.x = baseX + p * (isMobile ? 0 : 1.1);
+      group.position.y = baseY + p * 1.2;
+      shared.uFade.value = 1 - p * 0.65;
+      shared.uAmpScale.value = 1 + p * 0.9;
+    }
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const clock = new THREE.Timer();
-    let visible = true;
     let running = false;
-    let elapsed = 0;
 
     function frame(ts) {
       if (!running) return;
       clock.update(ts);
-      elapsed += Math.min(clock.getDelta(), 0.05);
-      for (const m of materials) m.uniforms.uTime.value = elapsed;
-      group.rotation.y += ((-0.35 + target.x * 0.12) - group.rotation.y) * 0.04;
-      group.rotation.x += ((0.18 + target.y * 0.08) - group.rotation.x) * 0.04;
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      // Rolagem suavizada (sem trancos) e aceleração enquanto rola
+      smoothP = lerp(smoothP, scrollP, 0.06);
+      const vel = Math.abs(scrollP - lastP) / Math.max(dt, 0.001);
+      lastP = scrollP;
+      boost = lerp(boost, Math.min(vel * 1.2, 2.5), 0.08);
+
+      elapsed += dt * (1 + boost);
+      shared.uTime.value = elapsed;
+
+      // Entrada: fios se desenham em ~1,8 s
+      drawT = Math.min(1, drawT + dt / 1.8);
+      shared.uDraw.value = 1.15 * (1 - Math.pow(1 - drawT, 3));
+
+      const p = smoothP;
+      const rx = 0.18 - p * 0.25 + target.y * 0.08;
+      const ry = -0.35 + p * 0.9 + target.x * 0.12;
+      group.rotation.x = lerp(group.rotation.x, rx, 0.05);
+      group.rotation.y = lerp(group.rotation.y, ry, 0.05);
+      group.rotation.z = 0.08 - p * 0.3;
+      group.position.x = baseX + p * (isMobile ? 0 : 1.1);
+      group.position.y = baseY + p * 1.2;
+      shared.uFade.value = 1 - p * 0.65;
+      shared.uAmpScale.value = 1 + p * 0.9;
+
       renderer.render(scene, camera);
       requestAnimationFrame(frame);
     }
 
+    function renderStill() {
+      // Movimento reduzido: quadro parado, só reposicionado conforme a rolagem
+      shared.uDraw.value = 1.15;
+      shared.uTime.value = 4;
+      place(scrollP);
+      renderer.render(scene, camera);
+    }
+
     function update() {
-      const shouldRun = visible && !document.hidden && !reduceMotion.matches;
+      if (reduceMotion.matches) {
+        running = false;
+        renderStill();
+        return;
+      }
+      const shouldRun = !document.hidden;
       if (shouldRun && !running) {
         running = true;
         clock.reset();
         requestAnimationFrame(frame);
       } else if (!shouldRun) {
         running = false;
-        if (reduceMotion.matches) {
-          // Movimento reduzido: desenha um quadro parado
-          for (const m of materials) m.uniforms.uTime.value = 4;
-          renderer.render(scene, camera);
-        }
       }
     }
 
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(wrap);
+    window.addEventListener('scroll', () => { if (reduceMotion.matches) renderStill(); }, { passive: true });
     document.addEventListener('visibilitychange', update);
     reduceMotion.addEventListener('change', update);
 
+    place(smoothP);
     renderer.render(scene, camera);
     update();
     requestAnimationFrame(() => canvas.classList.add('ready'));
