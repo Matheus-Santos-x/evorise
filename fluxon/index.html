@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FluxOn · Gestão de restaurante com precisão de grande rede</title>
-  <meta name="description" content="Delivery, mesas, balcão, cozinha e caixa num sistema só. Entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.">
+  <title>FluxOn · Opere como uma grande rede, desde o primeiro dia</title>
+  <meta name="description" content="Sistema de gestão para restaurantes: delivery, mesas, balcão, cozinha, caixa e inteligência artificial num sistema só.">
   <meta name="theme-color" content="#0B0A0B">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // js: o JavaScript rodou. fx: efeitos de rolagem ligados (desligados para quem pediu menos movimento)
+    (function (d) { d.classList.add('js'); if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('fx'); })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,16 +17,16 @@
     :root{
       --paper:#0B0A0B;
       --paper-2:#110E0F;
-      --card:#161213;
+      --card:#151112;
+      --card-2:#1B1617;
       --ink:#F5F1F1;
       --ink-2:#BDB3B4;
       --muted:#8A7F80;
       --line:#262022;
       --line-2:#3A3133;
       --red:#E5484D;
-      --red-deep:#A51D1D;
+      --red-btn:#D62828;
 
-      /* painel do produto (tema escuro do sistema) */
       --app-bg:#0C0A0B;
       --app-1:#151112;
       --app-2:#1D1718;
@@ -46,11 +49,8 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
     body{
-      background:var(--paper);
-      color:var(--ink);
-      font-family:var(--body);
-      font-size:17px;
-      line-height:1.65;
+      background:var(--paper);color:var(--ink);
+      font-family:var(--body);font-size:17px;line-height:1.6;
       -webkit-font-smoothing:antialiased;
       overflow-x:hidden;overflow-x:clip;
     }
@@ -58,39 +58,26 @@
     svg{display:block}
     :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
     .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+    .display{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+    .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(229,72,77,.18)}
+    h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04;margin-top:16px}
+    .sec-lede{font-size:clamp(16.5px,1.3vw,18.5px);color:var(--ink-2);margin-top:18px;max-width:36em;text-wrap:pretty}
+    section{position:relative}
+    section[id]{scroll-margin-top:var(--nav-h)}
+    .fx #topo,.fx #fluxo,.fx #produto,.fx #ia,.fx #gestao{scroll-margin-top:0}
 
-    .display{
-      font-family:var(--display);
-      font-variation-settings:"wdth" 112;
-      font-weight:600;
-      letter-spacing:-.025em;
-      text-wrap:balance;
-    }
+    /* fundo fixo: linhas em three.js atrás de todo o conteúdo */
+    .bg-3d{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+    .bg-3d.ready{opacity:1}
+    main,footer{position:relative;z-index:1}
 
     /* ───────── Navegação ───────── */
-    .nav{
-      position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;
-      border-bottom:1px solid transparent;
-      transition:background .35s var(--ease),border-color .35s var(--ease);
-    }
-    .nav.scrolled{
-      background:rgba(11,10,11,.78);
-      -webkit-backdrop-filter:saturate(160%) blur(16px);
-      backdrop-filter:saturate(160%) blur(16px);
-      border-bottom-color:var(--line);
-    }
-    .nav.dark{background:rgba(11,10,11,.78);border-bottom-color:var(--line)}
-    .nav.dark .logo,.nav.dark .nav-links a{color:#E9E9EE}
-    .nav.dark .nav-links a:hover{color:#fff}
-    .nav.dark .btn-ink{background:#fff;color:#0B0A0B}
-    .nav .logo,.nav .nav-links a,.nav .btn-ink{transition:color .35s var(--ease),background .35s var(--ease)}
+    .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;border-bottom:1px solid transparent;transition:background .35s var(--ease),border-color .35s var(--ease)}
+    .nav.scrolled{background:rgba(11,10,11,.72);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom-color:var(--line)}
     .nav .wrap{height:100%;display:flex;align-items:center;gap:36px}
-    .logo{
-      font-family:var(--display);font-variation-settings:"wdth" 118;
-      font-weight:700;font-size:20px;letter-spacing:-.02em;
-      text-decoration:none;color:var(--ink);margin-right:auto;
-      display:inline-flex;align-items:center;gap:8px;
-    }
+    .nav-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#B81F24,var(--red));transform:scaleX(0);transform-origin:0 50%}
+    .logo{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);margin-right:auto}
     .logo b{color:var(--red);font-weight:700}
     .nav-links{display:flex;gap:30px;list-style:none}
     .nav-links a{font-size:14.5px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:color .2s}
@@ -100,115 +87,71 @@
       display:inline-flex;align-items:center;justify-content:center;
       height:50px;padding:0 26px;border-radius:12px;
       font-family:var(--body);font-size:15px;font-weight:700;
-      text-decoration:none;white-space:nowrap;cursor:pointer;
-      border:1px solid transparent;
-      transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
+      text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid transparent;
+      transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
     }
-    .btn-ink{background:#fff;color:#0B0A0B;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+    .btn-ink{background:#fff;color:#0B0A0B}
     .btn-ink:hover{background:#ECE7E7;transform:translateY(-1px)}
-    .btn-red{background:#D62828;color:#fff;box-shadow:0 10px 30px -10px rgba(229,72,77,.7)}
+    .btn-red{background:var(--red-btn);color:#fff;box-shadow:0 10px 30px -10px rgba(229,72,77,.7)}
     .btn-red:hover{background:#E23434;transform:translateY(-1px)}
     .btn-line{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.02)}
     .btn-line:hover{border-color:#5A4E50;background:rgba(255,255,255,.05)}
     .btn-sm{height:40px;padding:0 18px;font-size:14px;border-radius:10px}
 
-    /* ───────── Hero ───────── */
-    .hero{
-      position:relative;
-      padding-top:calc(var(--nav-h) + clamp(48px,9vh,104px));
-      text-align:center;
-      isolation:isolate;
-    }
-    .hero::before{
-      /* brilho vermelho saindo de baixo, como na chamada final */
-      content:"";position:absolute;left:50%;bottom:-10%;width:min(1400px,160vw);height:75%;transform:translateX(-50%);
-      background:radial-gradient(closest-side,rgba(229,72,77,.32),rgba(229,72,77,.08) 55%,transparent);z-index:-1;pointer-events:none;
-    }
-    .hero-copy{max-width:980px;margin:0 auto}
-    h1{font-size:clamp(40px,5.6vw,84px);line-height:1.02;font-variation-settings:"wdth" 108 !important;max-width:13em;margin:0 auto}
-    .lede{font-size:clamp(17px,1.35vw,19.5px);color:var(--ink-2);margin:28px auto 0;max-width:36em;text-wrap:pretty}
-    .actions{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap;justify-content:center}
-    .hero-note{margin-top:20px;font-size:14px;color:var(--muted)}
-    /* lugar onde a fita aparece no topo (ela é desenhada no fundo fixo e depois acompanha a rolagem) */
-    .hero-slot{height:clamp(220px,27vw,380px);max-width:980px;margin:clamp(8px,2vw,24px) auto 0}
+    /* ───────── 1. Abertura: título + painel que sobe e se aproxima ───────── */
+    .intro-pin{position:relative;padding:calc(var(--nav-h) + clamp(48px,10vh,110px)) 0 clamp(64px,10vw,120px);text-align:center;isolation:isolate}
+    .intro-glow{position:absolute;left:50%;bottom:-25%;width:min(1500px,170vw);height:95%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(229,72,77,.30),rgba(229,72,77,.07) 55%,transparent);z-index:-1;pointer-events:none}
+    .intro-copy{position:relative;z-index:2;padding:0 var(--gutter)}
+    h1{font-size:clamp(42px,6.3vw,96px);line-height:1;max-width:12.6em;margin:22px auto 0;font-variation-settings:"wdth" 108}
+    h1 .k{background:linear-gradient(180deg,#FF7A73,#D62828);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);margin:26px auto 0;max-width:34em;text-wrap:pretty}
+    .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+    .hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
+    .device-stage{margin:clamp(48px,7vw,80px) auto 0;padding:0 var(--gutter);perspective:1600px}
+    .device-cap{margin-top:22px;font-size:14.5px;color:var(--ink-2);text-align:center}
+    .device-cap b{color:var(--ink)}
 
-    /* fundo fixo: linhas e fita em three.js, atrás de todo o conteúdo */
-    .bg-3d{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
-    .bg-3d.ready{opacity:1}
-    main,footer{position:relative;z-index:1}
-
-    .js .hero-copy > *{opacity:0;transform:translateY(12px);animation:rise 1s var(--ease) forwards}
-    .js .hero-copy > :nth-child(1){animation-delay:.15s}
-    .js .hero-copy > :nth-child(2){animation-delay:.3s}
-    .js .hero-copy > :nth-child(3){animation-delay:.42s}
-    .js .hero-copy > :nth-child(4){animation-delay:.5s}
+    .fx .intro{height:270vh}
+    .fx .intro-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-bottom:0}
+    .fx .intro-copy{will-change:transform,opacity;transform-origin:50% 35%}
+    .fx .device-stage{position:absolute;inset:0;margin:0;padding:0;z-index:3;pointer-events:none}
+    .fx .device{position:absolute;left:50%;top:0;width:min(1120px,calc(100vw - 2 * var(--gutter)));transform-origin:50% 0;will-change:transform}
+    .fx .device-cap{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(14px,3.4vh,34px);margin:0;opacity:0;z-index:4}
+    .fx h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i) * 55ms + .1s)}
+    .fx .intro-copy > :not(h1){opacity:0;transform:translateY(12px);animation:rise .9s var(--ease) forwards}
+    .fx .intro-copy > .eyebrow{animation-delay:.05s}
+    .fx .intro-copy > .lede{animation-delay:.55s}
+    .fx .intro-copy > .actions{animation-delay:.68s}
+    .fx .intro-copy > .hero-note{animation-delay:.78s}
     @keyframes rise{to{opacity:1;transform:none}}
 
-    /* ───────── Seções ───────── */
-    section{position:relative}
-    section[id]{scroll-margin-top:var(--nav-h)}
-    .sec{padding:clamp(96px,12vw,160px) 0}
-    h2{font-size:clamp(34px,4vw,56px);line-height:1.06}
-    .sec-lede{font-size:18px;color:var(--ink-2);margin-top:20px;max-width:34em;text-wrap:pretty}
-
-    /* ───────── Produto: painel em destaque ───────── */
-    .product{color:#fff;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(17,14,15,.55),rgba(17,14,15,.35))}
-    .product h2{color:#fff}
-    .product .sec-lede{color:#B9B9C2}
-    .product-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-    .product-head > div{max-width:640px}
-
-    .screen-wrap{
-      margin-top:clamp(48px,6vw,80px);
-      perspective:1800px;
-      perspective-origin:50% 0%;
-    }
+    /* painel do sistema (réplica da Gestão de Delivery) */
     .screen{
-      --tilt:0deg;--lift:0px;--sc:1;
-      transform:rotateX(var(--tilt)) translateY(var(--lift)) scale(var(--sc));
-      transform-origin:50% 0%;
-      will-change:transform;
-      border-radius:18px;
-      background:var(--app-bg);
-      border:1px solid #2E2729;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,.04) inset,
-        0 60px 120px -30px rgba(0,0,0,.9),
-        0 30px 80px -30px rgba(229,72,77,.30);
-      overflow:hidden;
-      font-family:var(--body);
-      color:var(--app-text);
+      border-radius:18px;background:var(--app-bg);border:1px solid #2E2729;
+      box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 60px 120px -30px rgba(0,0,0,.95),0 30px 90px -30px rgba(229,72,77,.32);
+      overflow:hidden;color:var(--app-text);text-align:left;font-size:12.5px;
     }
     .app-bar{display:flex;align-items:center;gap:22px;padding:14px 20px;border-bottom:1px solid var(--app-line);background:var(--app-1)}
-    .app-logo{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:700;font-size:15px;letter-spacing:-.01em}
+    .app-logo{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:700;font-size:15px}
     .app-logo b{color:#F05454;font-weight:700}
-    .app-title{font-size:13.5px;font-weight:700;color:var(--app-text);margin-left:-8px;padding-left:14px;border-left:1px solid var(--app-line)}
+    .app-title{font-size:13.5px;font-weight:700;margin-left:-8px;padding-left:14px;border-left:1px solid var(--app-line)}
     .app-tabs{display:flex;gap:4px}
     .app-tabs span{font-size:13px;color:var(--app-muted);padding:6px 12px;border-radius:8px}
     .app-tabs span.on{background:var(--app-2);color:var(--app-text);font-weight:600}
     .app-status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--app-muted)}
     .app-status i{width:7px;height:7px;border-radius:50%;background:var(--st-pronto);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-    .app-clock{font-variant-numeric:tabular-nums;color:var(--app-text);font-weight:600;font-size:13px}
-
+    .app-clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
     .app-filters{display:flex;gap:8px;padding:14px 20px;border-bottom:1px solid var(--app-line);flex-wrap:wrap}
     .chip{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--app-line);color:var(--app-muted);display:inline-flex;gap:7px}
-    .chip b{color:var(--app-text);font-weight:600;font-variant-numeric:tabular-nums}
+    .chip b{color:var(--app-text);font-weight:600}
     .chip.on{background:var(--app-text);color:var(--app-bg);border-color:var(--app-text)}
     .chip.on b{color:var(--app-bg)}
-
     .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px 20px 22px}
     .col-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--app-muted);margin-bottom:10px}
     .col-h i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-    .col-h b{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--app-text);font-weight:600}
-    .card{
-      background:var(--app-1);
-      border:1px solid var(--app-line);
-      border-left:3px solid var(--c);
-      border-radius:10px;
-      padding:11px 12px;
-      margin-bottom:10px;
-      font-size:12.5px;
-    }
+    .col-h b{margin-left:auto;color:var(--app-text);font-weight:600}
+    .card{background:var(--app-1);border:1px solid var(--app-line);border-left:3px solid var(--c);border-radius:10px;padding:11px 12px;margin-bottom:10px;transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
+    .card.hl{border-color:rgba(229,72,77,.7);box-shadow:0 0 0 3px rgba(229,72,77,.22),0 10px 30px -10px rgba(229,72,77,.6)}
     .card-top{display:flex;align-items:center;gap:8px}
     .card-top strong{font-size:13.5px;font-variant-numeric:tabular-nums}
     .badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--app-2);color:var(--app-muted)}
@@ -219,129 +162,264 @@
     .card-foot .late{color:var(--st-preparo);font-weight:600}
     .card-foot b{font-weight:600}
 
-    .product-points{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:clamp(24px,4vw,56px);
-      margin-top:clamp(56px,7vw,88px);
-      padding-top:32px;border-top:1px solid var(--line);
-    }
-    .product-points h3{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:20px;font-weight:600;letter-spacing:-.015em;color:#fff}
-    .product-points p{color:#A9A9B3;font-size:15.5px;margin-top:10px;text-wrap:pretty}
+    /* ───────── 2. Fluxo: frase que acende palavra por palavra ───────── */
+    .fluxo-pin{padding:clamp(96px,14vw,180px) 0}
+    .fluxo-text{font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:600;font-size:clamp(30px,4.7vw,68px);line-height:1.1;letter-spacing:-.022em;max-width:16.5em;margin-top:22px;text-wrap:balance}
+    .fluxo-text .k{color:var(--red)}
+    .fx .fluxo{height:240vh}
+    .fx .fluxo-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0}
+    .fx .fluxo-text{transform-origin:0 50%;will-change:transform}
+    .fx .fluxo-text .w{opacity:.14;transition:color .35s var(--ease)}
+    .fx .fluxo-text .k{color:inherit}
+    .fx .fluxo-text .k.lit{color:var(--red)}
 
-    /* ───────── Dono: lucro por prato ───────── */
-    .owner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,8vw,120px);align-items:center}
+    /* ───────── 3. Produto: áreas do sistema em trilho horizontal ───────── */
+    .mods-head{padding-top:clamp(96px,12vw,150px)}
+    .mods-track{display:flex;flex-direction:column;gap:20px;padding:44px var(--gutter) 40px;max-width:var(--wrap);margin:0 auto}
+    .mod{
+      background:linear-gradient(180deg,rgba(26,20,21,.96),rgba(16,12,13,.96));
+      border:1px solid var(--line-2);border-radius:24px;padding:clamp(22px,2.6vw,36px);
+      display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center;
+      box-shadow:0 40px 90px -40px rgba(0,0,0,.9);
+    }
+    .mod-n{font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.14em}
+    .mod h3{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.5vw,36px);line-height:1.08;margin-top:10px}
+    .mod p{color:var(--ink-2);font-size:15.5px;margin-top:12px;text-wrap:pretty}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none}
+    .tags li{font-size:12.5px;border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;color:var(--ink-2)}
+    .mods-bar{display:none}
+
+    .fx .mods-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+    .fx .mods-head{padding-top:calc(var(--nav-h) + clamp(16px,4.5vh,52px))}
+    .fx .mods-track{flex-direction:row;flex:1;align-items:center;gap:clamp(18px,2.4vw,32px);padding:12px 0 24px;max-width:none;margin:0;will-change:transform}
+    .fx .mod{flex:none;width:min(1000px,78vw);will-change:transform,opacity}
+    .fx .mods-bar{display:block;position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(18px,4vh,36px);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+    .fx .mods-bar i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+
+    /* réplicas pequenas dentro de cada área */
+    .mock{
+      --on:1;
+      position:relative;background:var(--app-bg);border:1px solid var(--app-line);border-radius:16px;overflow:hidden;
+      height:clamp(250px,29vw,350px);color:var(--app-text);font-size:12px;
+    }
+    .mk-bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--app-line);background:var(--app-1);font-size:12.5px}
+    .mk-bar b{font-weight:700}
+    .mk-bar span{color:var(--app-muted)}
+    .mk-bar em{margin-left:auto;font-style:normal;color:var(--app-muted);font-variant-numeric:tabular-nums}
+    /* delivery */
+    .mini-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+    .mini-board .col-h{font-size:11.5px;margin-bottom:8px}
+    .mini-board .card{padding:9px 10px;margin-bottom:8px;font-size:11.5px}
+    .mini-board .card-items{margin:4px 0 0}
+    .mini-board .card:nth-child(2){transform:translateY(calc((1 - var(--on)) * 26px));opacity:calc(.3 + .7 * var(--on))}
+    .mini-board .card:nth-child(3){transform:translateY(calc((1 - var(--on)) * 46px));opacity:calc(.2 + .8 * var(--on))}
+    /* mesas */
+    .tables{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:14px}
+    .t{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;height:clamp(46px,5.4vw,64px);border:1px dashed var(--app-line);border-radius:10px;color:var(--app-muted)}
+    .t b{font-size:13px;color:var(--app-text);font-variant-numeric:tabular-nums}
+    .t span{font-size:10.5px}
+    .t.busy{background:var(--app-2);border-style:solid}
+    .t.call{border:1px solid var(--red);background:rgba(229,72,77,.1);animation:chama 1.6s ease-in-out infinite}
+    .t.call span{color:#FF8A86;font-weight:600}
+    @keyframes chama{50%{box-shadow:0 0 0 6px rgba(229,72,77,.14)}}
+    .balcao{display:flex;gap:8px;padding:0 14px}
+    .balcao span{flex:1;border:1px solid var(--app-line);border-radius:10px;padding:8px 10px;color:var(--app-muted);font-size:11px}
+    .balcao b{display:block;color:var(--app-text);font-size:12px}
+    /* cozinha */
+    .tickets{display:flex;gap:12px;padding:18px 16px;align-items:flex-start;height:calc(100% - 42px)}
+    .tk{
+      --k:0;flex:1;background:#F4EEE9;color:#1B1515;border-radius:3px;padding:12px 12px 16px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.5;
+      box-shadow:0 18px 30px -16px rgba(0,0,0,.8);
+      transform:translateY(calc((1 - var(--on)) * (-60px - var(--k) * 40px)));
+      -webkit-mask:radial-gradient(4px at 50% 100%,#0000 98%,#000) 0 0/10px 100%;mask:radial-gradient(4px at 50% 100%,#0000 98%,#000) 0 0/10px 100%;
+    }
+    .tk small{display:block;font-weight:700;letter-spacing:.12em;font-size:10px;border-bottom:1px dashed #b9aca5;padding-bottom:6px;margin-bottom:6px}
+    .tk b{display:block;font-size:12px}
+    .tk em{display:block;font-style:normal;color:#6b5f5a;margin-top:6px}
+    /* caixa */
+    .cx{padding:14px 16px}
+    .cx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--app-line);font-size:12.5px}
+    .cx-row span{flex:1;color:var(--app-muted)}
+    .cx-row b{font-variant-numeric:tabular-nums;font-weight:600}
+    .cx-row i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+    .cx-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+    .cx-total span{color:var(--app-muted)}
+    .cx-total strong{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .nfce{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#5BE08F;background:rgba(34,197,94,.1);padding:4px 9px;border-radius:7px}
+    /* entrega */
+    .map{position:absolute;inset:42px 0 0 0}
+    .map svg{width:100%;height:100%}
+    .route{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--on))}
+    .rider{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;gap:10px;background:rgba(21,17,18,.92);border:1px solid var(--app-line);border-radius:12px;padding:10px 12px}
+    .rider i{width:30px;height:30px;border-radius:50%;background:#2a1f21;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;color:#FF8A86}
+    .rider div{flex:1;font-size:12px;line-height:1.35}
+    .rider div span{color:var(--app-muted)}
+    .rider b{font-variant-numeric:tabular-nums;color:#5BE08F;font-size:12px}
+
+    /* ───────── 4. IA: três níveis, um celular que troca de tela ───────── */
+    .ia-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+    .ia-pin{padding:clamp(96px,12vw,150px) 0}
+    .ia-steps{margin-top:34px;display:grid;gap:10px}
+    .ia-step{padding:18px 20px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(21,17,18,.7);transition:opacity .45s var(--ease),border-color .45s var(--ease),background .45s var(--ease)}
+    .ia-step .plan-tag{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+    .ia-step h3{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:600;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.015em;margin-top:4px}
+    .ia-step p{color:var(--ink-2);font-size:15px;margin-top:6px;text-wrap:pretty}
+    .ia-step .fill{height:2px;background:var(--line-2);border-radius:2px;margin-top:14px;overflow:hidden;display:none}
+    .ia-step .fill i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+    .ia-phone-wrap{display:none}
+
+    .fx .ia{height:340vh}
+    .fx .ia-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 8px) 0 0}
+    .fx .ia-step{opacity:.4}
+    .fx .ia-step.on{opacity:1;border-color:rgba(229,72,77,.5);background:linear-gradient(180deg,rgba(229,72,77,.10),rgba(21,17,18,.75))}
+    .fx .ia-step .fill{display:block}
+    .fx .ia h2{font-size:clamp(32px,3.6vw,54px)}
+    .fx .ia-step p{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .5s var(--ease),opacity .4s var(--ease),margin-top .5s var(--ease)}
+    .fx .ia-step.on p{max-height:6em;opacity:1;margin-top:6px}
+    .fx .ia-phone-wrap{display:flex;justify-content:center;perspective:1400px}
+
+    .phone-fit{--f:1;position:relative}
     .phone{
-      width:min(100%,360px);
-      margin:0 auto;
-      aspect-ratio:9/18.5;
-      border-radius:46px;
-      background:#0B0A0A;
-      padding:12px;
-      box-shadow:0 0 0 1px #2A2426,0 0 0 7px #1C1718,0 0 0 8px #3A3133;
-      position:relative;
+      position:absolute;left:0;top:0;width:330px;height:680px;transform-origin:0 0;
+      border-radius:52px;background:#0B0A0A;padding:12px;
+      box-shadow:0 0 0 1px #2A2426,0 0 0 7px #1C1718,0 0 0 8px #3A3133,0 50px 120px -30px rgba(0,0,0,.95),0 30px 140px -40px rgba(229,72,77,.45);
     }
-    #gestao{overflow:hidden;overflow:clip}
-    .phone-wrap{position:relative;perspective:1400px;isolation:isolate}
-    .phone-wrap::before{content:"";position:absolute;left:-10%;right:-10%;top:12%;bottom:12%;background:radial-gradient(closest-side,rgba(229,72,77,.16),transparent);z-index:-1;pointer-events:none}
-    .phone-screen{
-      height:100%;border-radius:35px;overflow:hidden;
-      background:#120D0E;color:#F6EEEB;
-      padding:46px 18px 18px;
-      display:flex;flex-direction:column;gap:14px;
-      font-size:13px;
+    .phone-3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+    .phone::before{content:"";position:absolute;top:22px;left:50%;width:96px;height:27px;margin-left:-48px;border-radius:20px;background:#0B0A0A;z-index:5}
+    .phone-screen{position:relative;height:100%;border-radius:40px;overflow:hidden;background:#0F0C0D}
+    .scr{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform,opacity;transform-origin:50% 40%}
+    .scr-head{display:flex;align-items:center;gap:10px;padding:54px 16px 12px;background:#161112;border-bottom:1px solid #2A2123}
+    .scr-head i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;background:#3A1A1C;color:#FF9A95;flex:none}
+    .scr-head div{line-height:1.25;font-size:13.5px}
+    .scr-head b{display:block;font-weight:700}
+    .scr-head span{font-size:11.5px;color:#9C8E8E}
+    .chat{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px;font-size:12.8px;line-height:1.42;background:radial-gradient(120% 60% at 50% 0%,#1A1314,#0F0C0D)}
+    .b-in,.b-out{max-width:84%;padding:8px 11px;border-radius:14px}
+    .b-in{align-self:flex-start;background:#221A1C;border-top-left-radius:4px}
+    .b-out{align-self:flex-end;background:#5A1A1D;border-top-right-radius:4px}
+    .b-out.ai::after{content:"IA";display:inline-block;margin-left:6px;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#FFB3AF;vertical-align:1px}
+    .b-link{align-self:flex-end;max-width:84%;background:#1B1516;border:1px solid #3A2A2C;border-radius:12px;padding:9px 11px;font-size:12px}
+    .b-link b{display:block;color:#FF8A86}
+    .b-link span{color:#9C8E8E}
+    .b-sys{align-self:center;font-size:11.5px;color:#5BE08F;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:999px;padding:5px 11px}
+    .b-sys.warn{color:#FFB65C;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25)}
+    .wave{display:flex;align-items:center;gap:2px;height:20px;margin-bottom:4px}
+    .wave i{width:3px;border-radius:2px;background:#FF9A95;height:calc(var(--h) * 1px)}
+    .wave em{font-style:normal;font-size:11px;color:#E9C9C6;margin-left:6px}
+    .sug{align-self:flex-end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .sug span{font-size:11px;border:1px solid #3A2A2C;border-radius:999px;padding:4px 9px;color:#E9DCD9}
+    .scr-card{margin:14px 12px 0;background:#1A1315;border:1px solid #33272A;border-radius:16px;padding:14px}
+    .scr-card small{display:block;color:#AB9C99;font-size:11.5px}
+    .scr-card p{font-size:13px;margin-top:6px;line-height:1.45}
+
+    /* ───────── 5. Gestão: painel que começa no zoom e se abre ───────── */
+    .gest-pin{padding:clamp(96px,12vw,150px) 0 40px}
+    .gest-head{text-align:center;padding:0 var(--gutter)}
+    .gest-head .sec-lede{margin-left:auto;margin-right:auto}
+    .dash-zone{padding:0 var(--gutter)}
+    .dash{
+      position:relative;width:min(1080px,100%);margin:clamp(32px,4vw,48px) auto 0;
+      background:linear-gradient(180deg,#171213,#0F0C0D);border:1px solid var(--line-2);border-radius:24px;
+      padding:clamp(16px,2.2vw,28px);box-shadow:0 50px 120px -50px rgba(0,0,0,.95),0 40px 140px -60px rgba(229,72,77,.4);
     }
-    .phone::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#0B0A0A;z-index:2}
-    .ph-head{display:flex;justify-content:space-between;align-items:center}
-    .ph-head b{font-size:16px;font-weight:700}
-    .ph-head span{font-size:12px;color:#AB9C99}
-    .ph-kpi{background:#1A1315;border:1px solid #33272A;border-radius:16px;padding:14px}
-    .ph-kpi small{display:block;color:#AB9C99;font-size:12px}
-    .ph-kpi strong{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-    .ph-kpi em{font-style:normal;color:#4CC38A;font-size:12px;font-weight:600;margin-left:6px}
-    .ph-kpi svg{width:100%;height:38px;margin-top:6px}
-    .ph-list{background:#1A1315;border:1px solid #33272A;border-radius:16px;padding:6px 14px}
-    .ph-list h4{font-size:12.5px;color:#AB9C99;font-weight:600;padding:8px 0 4px}
-    .ph-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #2A2022}
-    .ph-row:first-of-type{border-top:0}
-    .ph-row span{flex:1}
-    .ph-row b{font-variant-numeric:tabular-nums;font-weight:700}
-    .ph-row.low b{color:#F0B35A}
-    .ph-bar{width:54px;height:4px;border-radius:4px;background:#2D2224;overflow:hidden}
-    .ph-bar i{display:block;height:100%;width:var(--w);background:#E5484D;border-radius:4px}
-    .ph-row.low .ph-bar i{background:#F0B35A}
-    .ph-ask{margin-top:auto;background:#1A1315;border:1px solid #33272A;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-    .ph-q{align-self:flex-end;background:#3A1A1C;border:1px solid #57262A;padding:7px 11px;border-radius:12px 12px 4px 12px;font-size:12.5px}
-    .ph-a{background:#231A1C;padding:8px 11px;border-radius:12px 12px 12px 4px;font-size:12.5px;color:#E9DCD9;line-height:1.45}
+    .dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .dash-top b{font-size:15px}
+    .dash-top span{font-size:12.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:4px 11px}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+    .kpi{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .kpi small{display:block;color:var(--muted);font-size:12.5px}
+    .kpi strong{display:block;font-family:var(--display);font-variation-settings:"wdth" 108;font-weight:600;font-size:clamp(22px,2.3vw,32px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
+    .kpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+    .kpi em.up{color:#4CC38A}
+    .kpi.hl{border-color:rgba(229,72,77,.6);background:linear-gradient(180deg,rgba(229,72,77,.16),rgba(229,72,77,.04))}
+    .kpi.hl strong{color:#fff}
+    .dash-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:12px}
+    .panel{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .panel h4{font-size:12.5px;color:var(--muted);font-weight:600}
+    .days{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:12px}
+    .days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+    .days i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#FF6A64,#A51D22);height:var(--h);transform-origin:50% 100%}
+    .days span{font-size:11px;color:var(--muted)}
+    .mg-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+    .mg-row:first-of-type{border-top:0}
+    .mg-row span{flex:1}
+    .mg-bar{width:min(110px,30%);height:5px;border-radius:5px;background:#2D2224;overflow:hidden}
+    .mg-bar i{display:block;height:100%;width:var(--w);background:var(--red);border-radius:5px;transform-origin:0 50%}
+    .mg-row.low .mg-bar i{background:#F0B35A}
+    .mg-row b{width:38px;text-align:right;font-variant-numeric:tabular-nums}
+    .mg-row.low b{color:#F0B35A}
+    .dash-ia{margin-top:12px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);background:rgba(229,72,77,.06);border:1px solid rgba(229,72,77,.25);border-radius:14px;padding:12px 14px}
+    .dash-ia b{color:#FF8A86;font-size:11px;letter-spacing:.1em;border:1px solid rgba(229,72,77,.45);border-radius:6px;padding:1px 6px;flex:none;margin-top:2px}
+    .facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);padding-top:clamp(56px,7vw,96px)}
+    .facts3 h3{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:20px;font-weight:600;letter-spacing:-.015em;padding-bottom:12px;border-bottom:2px solid var(--red)}
+    .facts3 p{color:var(--ink-2);font-size:15.5px;margin-top:12px;text-wrap:pretty}
 
-    .owner-copy .sec-lede + .sec-lede{margin-top:14px}
-    .facts{margin-top:36px;border-top:1px solid var(--line)}
-    .fact{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-    .fact b{min-width:150px;font-weight:700}
-    .fact span{color:var(--ink-2)}
+    .fx .gest{height:270vh}
+    .fx .gest-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--nav-h) + 12px) 0 20px}
+    .fx .gest-head{will-change:transform,opacity}
+    .fx .dash{transform-origin:0 0;will-change:transform;margin-top:clamp(20px,3vh,36px)}
+    .gest-after{padding-bottom:clamp(40px,6vw,80px)}
 
-    /* ───────── Recursos ───────── */
-    .features{background:linear-gradient(180deg,rgba(17,14,15,.55),rgba(17,14,15,.35));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .feat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,72px)}
-    .feat h3{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:19px;font-weight:600;letter-spacing:-.015em;padding-bottom:14px;border-bottom:2px solid var(--red)}
-    .feat ul{list-style:none;margin-top:6px}
-    .feat li{font-size:15px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line)}
+    /* ───────── 6. Tudo incluído: faixas que andam com a rolagem ───────── */
+    .mq{padding:clamp(80px,10vw,130px) 0 clamp(40px,6vw,80px);overflow:hidden}
+    .mq .wrap{margin-bottom:clamp(32px,4vw,48px)}
+    .mq-row{display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--gutter);max-width:var(--wrap);margin:10px auto 0}
+    .mq-in{display:contents}
+    .mq-in span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line-2);border-radius:999px;font-size:clamp(14.5px,1.3vw,18px);font-weight:600;background:rgba(21,17,18,.75);white-space:nowrap}
+    .mq-in span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+    .mq-in > .dup{display:contents}
+    .fx .mq-row{flex-wrap:nowrap;max-width:none;padding:0;margin-top:12px;overflow:visible}
+    .fx .mq-in{display:flex;gap:12px;padding-right:12px;will-change:transform}
+    .fx .mq-in > .dup{display:flex;gap:12px}
 
-    /* ───────── Planos ───────── */
-    .plans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,72px)}
-    .plan{border:1px solid var(--line);border-radius:18px;padding:28px 24px 26px;display:flex;flex-direction:column;background:var(--card)}
-    .plan.dark{background:linear-gradient(180deg,#22151700,#2215174d),#1A1314;color:#fff;border-color:rgba(229,72,77,.45);box-shadow:0 30px 80px -40px rgba(229,72,77,.45)}
-    .plan h3{font-family:var(--display);font-variation-settings:"wdth" 115;font-size:24px;font-weight:600;letter-spacing:-.02em}
-    .plan .for{font-size:14.5px;color:var(--muted);margin-top:6px;min-height:3.2em}
-    .plan.dark .for{color:#A9A9B3}
-    .plan ul{list-style:none;margin-top:20px;flex:1}
-    .plan li{font-size:14.5px;padding:8px 0 8px 24px;position:relative;border-top:1px solid var(--line)}
-    .plan.dark li{border-top-color:#3A2A2C}
-    .plan li::before{
-      content:"";position:absolute;left:2px;top:15px;width:11px;height:6px;
-      border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg);
-    }
-    .plan li.base{color:var(--muted)}
-    .plan.dark li.base{color:#A9A9B3}
-    .plan li.base::before{border-color:var(--muted)}
+    /* ───────── 7. Planos ───────── */
+    .plans{padding:clamp(96px,12vw,150px) 0}
+    .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px);align-items:stretch}
+    .plan{position:relative;border:1px solid var(--line-2);border-radius:24px;padding:28px 26px 26px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(26,20,21,.95),rgba(16,12,13,.95))}
+    .plan h3{font-family:var(--display);font-variation-settings:"wdth" 115;font-size:30px;font-weight:600;letter-spacing:-.02em}
+    .plan .for{font-size:14.5px;color:var(--muted);margin-top:4px}
+    .plan-ai{margin-top:18px;border:1px solid var(--line-2);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.03)}
+    .plan-ai b{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700}
+    .plan-ai b svg{width:18px;height:18px;flex:none}
+    .plan-ai p{font-size:13.8px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+    .plan ul{list-style:none;margin-top:18px;flex:1}
+    .plan li{font-size:14.5px;padding:6px 0 6px 18px;position:relative;line-height:1.45}
+    .plan li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--muted)}
     .plan .btn{margin-top:22px;width:100%}
+    .plan.adv{background:linear-gradient(165deg,#C0262B 0%,#8E171C 55%,#6A1115 100%);border-color:transparent;box-shadow:0 40px 100px -40px rgba(229,72,77,.65)}
+    .plan.adv .for{color:rgba(255,255,255,.75)}
+    .plan.adv .plan-ai{background:#fff;color:#1B1515;border-color:#fff}
+    .plan.adv .plan-ai b{color:#A51D22}
+    .plan.adv .plan-ai p{color:#3C2E2F}
+    .plan.adv li::before{background:#fff}
+    .plan.adv .btn{background:#fff;color:#8E171C;box-shadow:none}
+    .plan.exe{border-color:rgba(229,72,77,.65)}
+    .plan.exe .plan-ai{background:rgba(229,72,77,.08);border-color:rgba(229,72,77,.35)}
+    .plan.exe .plan-ai b{color:#FF8A86}
+    .plan.exe li::before{background:var(--red)}
+    .plan .plan-ai b{color:var(--ink)}
+    .multi{margin-top:16px;display:flex;align-items:center;gap:20px 32px;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:20px;padding:22px 26px;background:rgba(21,17,18,.8)}
+    .multi strong{font-family:var(--display);font-variation-settings:"wdth" 112;font-size:22px;font-weight:600;letter-spacing:-.015em}
+    .multi p{flex:1;min-width:240px;color:var(--ink-2);font-size:15px}
+    .multi p b{color:var(--ink)}
 
-    /* ───────── Chamada final ───────── */
-    .final{background:transparent;border-top:1px solid var(--line);color:#fff;text-align:center;overflow:hidden;isolation:isolate}
-    .final::before{
-      content:"";position:absolute;left:50%;top:100%;width:1200px;height:800px;margin:-420px 0 0 -600px;
-      background:radial-gradient(closest-side,rgba(214,40,40,.35),transparent);z-index:-1;
-    }
-    .final h2{color:#fff;font-size:clamp(38px,5vw,72px);max-width:15em;margin:0 auto}
-    .final p{color:#B9B9C2;font-size:18px;max-width:30em;margin:22px auto 0}
-    .final .actions{justify-content:center}
-    .final .btn-line{background:transparent;color:#fff;border-color:#3A3A42}
-    .final .btn-line:hover{border-color:#5A5A64}
+    /* elementos que entram com a rolagem (vão e voltam com ela) */
+    [data-rv]{--p:1}
+    .fx [data-rv]{will-change:transform,opacity}
+    .fx [data-rv="up"]{transform:translateY(calc((1 - var(--p)) * 48px));opacity:var(--p)}
+    .fx [data-rv="zoom"]{transform:scale(calc(1.16 - .16 * var(--p)));opacity:var(--p);transform-origin:0 60%}
+    .fx [data-rv="stand"]{transform:perspective(1100px) translateY(calc((1 - var(--p)) * 70px)) rotateX(calc((1 - var(--p)) * 40deg));transform-origin:50% 100%;opacity:calc(var(--p) * var(--p))}
 
-    footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:30px 0;font-size:14px}
-    footer .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-    footer .logo{color:#fff;font-size:17px}
-    footer a.back{color:#B9B9C2;text-decoration:none;margin-left:auto}
-    footer a.back:hover{color:#fff}
-
-
-    /* ───────── 3D preso à rolagem ───────── */
-    [data-3d]{--p:1}
-    .js [data-3d]{will-change:transform,opacity}
-    .js .phone[data-3d]{
-      transform:translateY(calc((1 - var(--p)) * 90px)) rotateY(calc((1 - var(--p)) * -34deg)) rotateX(calc((1 - var(--p)) * 16deg)) rotateZ(calc((1 - var(--p)) * -5deg));
-      opacity:calc(.25 + .75 * var(--p));
-    }
-    .js .feat[data-3d],.js .plan[data-3d]{
-      transform:perspective(1100px) translateY(calc((1 - var(--p)) * 70px)) rotateX(calc((1 - var(--p)) * 42deg));
-      transform-origin:50% 100%;
-      opacity:calc(var(--p) * var(--p));
-    }
-    /* calendário (Cal.com) */
+    /* ───────── 8. Agendar ───────── */
+    .final{padding:clamp(110px,13vw,170px) 0 clamp(90px,10vw,130px);text-align:center;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
+    .final::before{content:"";position:absolute;left:50%;top:100%;width:1300px;height:900px;margin:-460px 0 0 -650px;background:radial-gradient(closest-side,rgba(229,72,77,.32),transparent);z-index:-1}
+    .final h2{font-size:clamp(36px,5vw,72px);max-width:14em;margin-left:auto;margin-right:auto}
+    .final p{color:var(--ink-2);font-size:18px;max-width:32em;margin:20px auto 0}
     .cal-box{
       position:relative;max-width:1000px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;
       border:1px solid var(--line-2);border-radius:20px;overflow:hidden;
-      background:rgba(17,14,15,.82);
-      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      background:rgba(17,14,15,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
       box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 30px 120px -50px rgba(229,72,77,.4);
     }
     .cal-inline{width:100%;min-height:0}
@@ -352,35 +430,28 @@
     .cal-wait span{color:var(--ink-2);font-size:15.5px}
     .cal-wait .btn{margin-top:18px}
 
+    footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:30px 0;font-size:14px}
+    footer .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    footer .logo{font-size:17px;margin-right:0}
+    footer a.back{color:var(--ink-2);text-decoration:none;margin-left:auto}
+    footer a.back:hover{color:#fff}
+
     /* ───────── Pedido que acompanha a rolagem ───────── */
     .tracker{
-      position:fixed;right:24px;bottom:24px;z-index:40;
-      width:268px;
-      background:rgba(24,19,20,.88);
-      -webkit-backdrop-filter:saturate(160%) blur(14px);
-      backdrop-filter:saturate(160%) blur(14px);
-      border:1px solid var(--line-2);
-      border-radius:16px;
-      padding:12px 14px 13px;
-      box-shadow:0 24px 50px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;
-      color:var(--ink);
-      font-size:12.5px;
-      opacity:0;transform:translateY(16px);
-      transition:opacity .5s var(--ease),transform .5s var(--ease);
-      pointer-events:none;
+      position:fixed;right:24px;bottom:24px;z-index:40;width:268px;
+      background:rgba(24,19,20,.88);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+      border:1px solid var(--line-2);border-radius:16px;padding:12px 14px 13px;
+      box-shadow:0 24px 50px -20px rgba(0,0,0,.8);color:var(--ink);font-size:12.5px;
+      opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none;
     }
     .tracker.show{opacity:1;transform:none}
     .tracker.bump{animation:bump .5s var(--ease)}
     @keyframes bump{40%{transform:translateY(-5px)}}
     .tk-head{display:flex;align-items:center;gap:8px}
     .tk-head strong{font-weight:700;font-variant-numeric:tabular-nums}
-    .tk-head span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
-    .tk-status{
-      --c:var(--st-recebido);
-      display:flex;align-items:center;gap:8px;margin-top:8px;
-      font-weight:700;font-size:14px;
-    }
-    .tk-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transition:background .4s,box-shadow .4s}
+    .tk-head span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+    .tk-status{--c:var(--st-recebido);display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:14px}
+    .tk-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transition:background .4s}
     .tk-text{color:var(--ink-2);margin-top:2px;min-height:2.9em;line-height:1.45}
     .tk-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
     .tk-bar i{height:4px;border-radius:4px;background:var(--line-2);transition:background .45s var(--ease)}
@@ -391,20 +462,36 @@
     /* ───────── Responsivo ───────── */
     @media (max-width:1080px){
       .nav-links{display:none}
-      .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .board{grid-template-columns:repeat(2,minmax(0,1fr))}
       .board > div:nth-child(n+3){display:none}
+      .plans-grid{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
+      .multi{max-width:640px;margin-left:auto;margin-right:auto}
     }
     @media (max-width:860px){
       body{font-size:16px}
-      .hero{padding-top:calc(var(--nav-h) + 40px)}
-      .hero-slot{height:56vw;max-height:380px}
-      .owner-grid{grid-template-columns:1fr}
-      .owner-grid .phone-wrap{order:2}
-      .product-points{grid-template-columns:1fr;gap:28px}
       .app-tabs{display:none}
       .app-status span{display:none}
+      .mod{grid-template-columns:1fr;gap:18px}
+      .mock{order:-1;height:210px}
+      .fx .mod{width:86vw;padding:18px}
+      .fx .mods-head .sec-lede{display:none}
+      .mod p{font-size:14.5px}
+      .ia-grid{grid-template-columns:1fr}
+      .fx .ia-pin{align-items:flex-start;padding-top:calc(var(--nav-h) + 18px)}
+      .fx .ia-grid{gap:14px}
+      .fx .ia-head .sec-lede{display:none}
+      .fx .ia h2{font-size:clamp(26px,7vw,34px)}
+      .fx .ia-steps{margin-top:14px;grid-template-columns:repeat(3,1fr);gap:6px}
+      .fx .ia-step{padding:9px 10px 8px;border-radius:12px}
+      .fx .ia-step h3{font-size:13px}
+      .fx .ia-step p{display:none}
+      .fx .ia-step .plan-tag{font-size:9.5px;letter-spacing:.08em}
+      .fx .ia-step .fill{margin-top:8px}
+      .fx .ia-now{display:block}
+      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .dash-row{grid-template-columns:1fr}
+      .dash-row .panel.days-panel{display:none}
+      .facts3{grid-template-columns:1fr;gap:28px}
       /* card do pedido vira uma barra compacta no pé da tela */
       .tracker{left:12px;right:12px;bottom:12px;width:auto;max-width:520px;margin:0 auto;padding:10px 14px 11px;border-radius:14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
       .tk-head{display:contents}
@@ -415,38 +502,29 @@
       .tk-text{display:none}
       .tk-bar{grid-column:1 / -1;grid-row:2;margin-top:8px}
     }
+    .ia-now{display:none;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-top:10px;min-height:4.5em}
     @media (max-width:600px){
-      .nav .btn-sm{height:36px;padding:0 14px;font-size:13px}
-      h1{font-size:clamp(34px,10.2vw,44px)}
+      h1{font-size:clamp(36px,10.4vw,46px)}
       h2,.final h2{font-size:clamp(30px,8.6vw,40px)}
-      .lede{margin-top:20px}
-      .actions{margin-top:30px}
-      .sec{padding:84px 0}
-      .sec-lede{font-size:16.5px}
-      .phone{width:min(84%,320px)}
-      .cal-box{border-radius:16px}
-      .cal-box.on .cal-inline{min-height:560px}
+      .nav .btn-sm{height:36px;padding:0 14px;font-size:13px}
       .actions .btn{width:100%}
-      .feat-grid{grid-template-columns:1fr 1fr}
-      .plans-grid{grid-template-columns:1fr}
-      .plan .for{min-height:0}
       .board{grid-template-columns:1fr;padding:14px}
       .board > div:nth-child(n+2){display:none}
       .app-filters{padding:12px 14px}
-      .app-bar{padding:12px 14px}
-      .fact{flex-direction:column;gap:2px}
-      .fact b{min-width:0}
+      .app-bar{padding:12px 14px;gap:14px}
+      .tables{gap:7px;padding:12px}
+      .tickets{gap:8px;padding:14px 10px}
+      .tk{padding:10px 8px 14px;font-size:10px}
+      .kpi strong{font-size:22px}
+      .days{height:90px}
+      .cal-box{border-radius:16px}
+      .cal-box.on .cal-inline{min-height:560px}
+      .multi{padding:20px}
       footer a.back{margin-left:0}
     }
-    @media (max-width:420px){
-      .feat-grid{grid-template-columns:1fr}
-    }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      .js .hero-copy > *{animation:none;opacity:1;transform:none}
-      .screen,[data-3d]{transform:none !important;opacity:1 !important}
-      .tracker,.tracker.bump{transition:none;animation:none}
-      .tk-swap{transition:none}
+    @media (max-width:860px) and (max-height:700px){
+      .fx .mods-head h2{font-size:26px}
+      .mock{height:170px}
     }
   </style>
 </head>
@@ -456,49 +534,37 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="FluxOn, início">
-      <span>Flux<b>On</b></span>
-    </a>
+    <a class="logo" href="#topo" aria-label="FluxOn, início">Flux<b>On</b></a>
     <ul class="nav-links">
       <li><a href="#produto">Produto</a></li>
+      <li><a href="#ia">IA</a></li>
       <li><a href="#gestao">Gestão</a></li>
-      <li><a href="#recursos">Recursos</a></li>
       <li><a href="#planos">Planos</a></li>
     </ul>
     <a class="btn btn-ink btn-sm" href="#agendar">Agendar demonstração</a>
   </div>
+  <i class="nav-progress" id="nav-progress" aria-hidden="true"></i>
 </header>
 
-<main id="topo">
+<main>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1 class="display">Gestão de restaurante com precisão de grande rede.</h1>
-        <p class="lede">Delivery, mesas, balcão, cozinha e caixa num sistema só. Entregas rastreadas, caixa fechado com nota e o lucro de cada prato à vista.</p>
+  <!-- 1. ABERTURA -->
+  <section class="intro" id="topo">
+    <div class="intro-pin">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <div class="intro-copy">
+        <span class="eyebrow">Sistema de gestão para restaurantes</span>
+        <h1 class="display" id="h1">Opere como uma grande rede, <span class="k">desde o primeiro dia.</span></h1>
+        <p class="lede">Delivery, mesas, balcão, cozinha, caixa e inteligência artificial num sistema só. Do primeiro pedido ao lucro de cada prato.</p>
         <div class="actions">
           <a class="btn btn-red" href="#agendar">Agendar demonstração</a>
           <a class="btn btn-line" href="#produto">Ver o sistema</a>
         </div>
-        <p class="hero-note">Apresentação com o sistema completo funcionando, do pedido ao caixa.</p>
-      </div>
-      <div class="hero-slot" id="hero-slot" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <!-- PRODUTO: o painel de pedidos -->
-  <section class="product sec" id="produto">
-    <div class="wrap">
-      <div class="product-head">
-        <div>
-          <h2 class="display">Um sistema. Tudo o que você precisa.</h2>
-          <p class="sec-lede">Delivery, mesas, balcão, cozinha e caixa no mesmo sistema. Cada área tem a sua tela, e todas conversam entre si: o pedido que entra numa aparece na cozinha, no caixa e nos números do dia.</p>
-        </div>
+        <p class="hero-note">Apresentação com o sistema completo funcionando.</p>
       </div>
 
-      <div class="screen-wrap">
-        <div class="screen" id="screen" role="img" aria-label="Tela de Gestão de Delivery do FluxOn com pedidos recebidos, em preparo, prontos e a caminho">
+      <div class="device-stage">
+        <div class="device screen" id="device" role="img" aria-label="Tela de Gestão de Delivery do FluxOn com pedidos recebidos, em preparo, prontos e a caminho">
           <div class="app-bar">
             <span class="app-logo">Flux<b>On</b></span>
             <span class="app-title">Gestão de Delivery</span>
@@ -515,7 +581,7 @@
           <div class="board">
             <div style="--c:var(--st-recebido)">
               <div class="col-h"><i></i>Recebidos<b>3</b></div>
-              <div class="card"><div class="card-top"><strong>1051</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">2 Smash duplo, 1 Batata rústica</div><div class="card-foot"><span>agora</span><b>R$ 86,00</b></div></div>
+              <div class="card" id="card-1051"><div class="card-top"><strong>1051</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">2 Smash duplo, 1 Batata rústica</div><div class="card-foot"><span>agora</span><b>R$ 86,00</b></div></div>
               <div class="card"><div class="card-top"><strong>1050</strong><span class="badge">Cardápio</span></div><div class="card-items">1 Costela no pão, 2 Refrigerante</div><div class="card-foot"><span>1 min</span><b>R$ 74,00</b></div></div>
               <div class="card"><div class="card-top"><strong>1049</strong><span class="badge">Retirada</span></div><div class="card-items">3 Pastel de carne</div><div class="card-foot"><span>2 min</span><b>R$ 36,00</b></div></div>
             </div>
@@ -537,154 +603,358 @@
             </div>
           </div>
         </div>
+        <p class="device-cap"><b>Gestão de Delivery.</b> Cada pedido andando de etapa em etapa, em tempo real.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="product-points">
-        <div>
-          <h3>Delivery com tela própria</h3>
-          <p>Os pedidos do WhatsApp, atendidos pela IA, e do cardápio online entram na Gestão de Delivery e andam de etapa em etapa até a entrega.</p>
+  <!-- 2. FLUXO -->
+  <section class="fluxo" id="fluxo">
+    <div class="fluxo-pin">
+      <div class="wrap">
+        <span class="eyebrow">Do pedido ao lucro</span>
+        <p class="fluxo-text" id="fluxo-text">O pedido chega pelo <b class="k">WhatsApp.</b> A cozinha recebe na <b class="k">estação certa.</b> O entregador sai com a <b class="k">rota.</b> O caixa fecha com <b class="k">nota.</b> E você vê quanto <b class="k">ganhou.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUTO -->
+  <section class="mods" id="produto">
+    <div class="mods-pin">
+      <div class="wrap mods-head">
+        <span class="eyebrow">Produto</span>
+        <h2 class="display">Um sistema. Tudo o que você precisa.</h2>
+        <p class="sec-lede">Cada área tem a sua tela, e todas conversam entre si: o pedido que entra numa aparece na cozinha, no caixa e nos números do dia.</p>
+      </div>
+      <div class="mods-track" id="track">
+
+        <article class="mod">
+          <div>
+            <span class="mod-n">01 · DELIVERY</span>
+            <h3>Delivery com tela própria</h3>
+            <p>Os pedidos do WhatsApp e do cardápio online entram na Gestão de Delivery e andam de etapa em etapa até a entrega.</p>
+            <ul class="tags"><li>Cardápio online próprio</li><li>WhatsApp com IA</li><li>Pedidos agendados</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mk-bar"><b>Gestão de Delivery</b><span>Ativos</span><em>20:14</em></div>
+            <div class="mini-board">
+              <div style="--c:var(--st-recebido)"><div class="col-h"><i></i>Recebidos</div>
+                <div class="card"><div class="card-top"><strong>1051</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">2 Smash duplo</div></div>
+                <div class="card"><div class="card-top"><strong>1050</strong><span class="badge">Cardápio</span></div><div class="card-items">1 Costela no pão</div></div>
+                <div class="card"><div class="card-top"><strong>1049</strong><span class="badge">Retirada</span></div><div class="card-items">3 Pastel</div></div>
+              </div>
+              <div style="--c:var(--st-preparo)"><div class="col-h"><i></i>Em preparo</div>
+                <div class="card"><div class="card-top"><strong>1048</strong></div><div class="card-items">2 Pizza</div></div>
+                <div class="card"><div class="card-top"><strong>1046</strong></div><div class="card-items">1 Combo família</div></div>
+              </div>
+              <div style="--c:var(--st-caminho)"><div class="col-h"><i></i>A caminho</div>
+                <div class="card"><div class="card-top"><strong>1041</strong></div><div class="card-items">Rafael, 6 min</div></div>
+                <div class="card"><div class="card-top"><strong>1040</strong></div><div class="card-items">Bruna, 11 min</div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div>
+            <span class="mod-n">02 · MESAS E BALCÃO</span>
+            <h3>Salão e balcão juntos</h3>
+            <p>Na área Mesas ficam o salão e o balcão. O cliente pede pelo QR Code na mesa, chama o garçom pelo celular e a comanda fecha no caixa.</p>
+            <ul class="tags"><li>Cardápio QR</li><li>Comandas</li><li>Reservas</li><li>Rodízio</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mk-bar"><b>Mesas</b><span>Salão · Balcão</span><em>9 de 12 ocupadas</em></div>
+            <div class="tables">
+              <i class="t busy"><b>01</b><span>R$ 142</span></i><i class="t busy"><b>02</b><span>R$ 88</span></i><i class="t call"><b>03</b><span>chamou</span></i><i class="t"><b>04</b><span>livre</span></i>
+              <i class="t busy"><b>05</b><span>R$ 216</span></i><i class="t busy"><b>06</b><span>R$ 64</span></i><i class="t busy"><b>07</b><span>R$ 74</span></i><i class="t"><b>08</b><span>livre</span></i>
+              <i class="t busy"><b>09</b><span>R$ 39</span></i><i class="t call"><b>10</b><span>chamou</span></i><i class="t busy"><b>11</b><span>R$ 120</span></i><i class="t"><b>12</b><span>reservada</span></i>
+            </div>
+            <div class="balcao"><span><b>Balcão · Comanda 18</b>R$ 42,00</span><span><b>Balcão · Comanda 19</b>aberta</span></div>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div>
+            <span class="mod-n">03 · COZINHA</span>
+            <h3>Cada item na estação certa</h3>
+            <p>A impressão sai separada por estação, venha o pedido de onde vier. A chapa recebe o lanche, a fritadeira a batata, o bar a bebida.</p>
+            <ul class="tags"><li>Impressão automática</li><li>Por estação</li><li>Tempo de cada etapa</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mk-bar"><b>Impressão</b><span>Pedido 1051</span><em>20:14</em></div>
+            <div class="tickets">
+              <div class="tk" style="--k:0"><small>CHAPA</small><b>Pedido 1051</b>2x Smash duplo<br>sem cebola (1)<em>WhatsApp · 20:14</em></div>
+              <div class="tk" style="--k:1"><small>FRITADEIRA</small><b>Pedido 1051</b>1x Batata rústica<em>WhatsApp · 20:14</em></div>
+              <div class="tk" style="--k:2"><small>BAR</small><b>Pedido 1051</b>2x Refrigerante lata<em>WhatsApp · 20:14</em></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div>
+            <span class="mod-n">04 · CAIXA</span>
+            <h3>Tudo fecha no mesmo caixa</h3>
+            <p>Pix e maquininha integrados, caixa por turno e nota fiscal emitida na hora. Toda venda, de qualquer área, fecha no mesmo lugar.</p>
+            <ul class="tags"><li>Caixa e PDV</li><li>Pix</li><li>Maquininha</li><li>NFC-e</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mk-bar"><b>Caixa</b><span>Turno da noite</span><em>aberto 18:00</em></div>
+            <div class="cx">
+              <div class="cx-row" style="--c:#22C55E"><i></i><span>Pix</span><b>R$ 3.210,00</b></div>
+              <div class="cx-row" style="--c:#38BDF8"><i></i><span>Cartão na maquininha</span><b>R$ 4.180,00</b></div>
+              <div class="cx-row" style="--c:#F59E0B"><i></i><span>Dinheiro</span><b>R$ 1.030,00</b></div>
+              <div class="cx-total"><span>Total do turno</span><strong>R$ 8.420,00</strong></div>
+              <span class="nfce">✓ 96 notas emitidas no turno</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="mod">
+          <div>
+            <span class="mod-n">05 · ENTREGA</span>
+            <h3>Da cozinha até a porta</h3>
+            <p>O entregador recebe o pedido no app dele, e o cliente acompanha a entrega por um link. No Advanced, você vê os entregadores no mapa.</p>
+            <ul class="tags"><li>App dos entregadores</li><li>Rastreio</li><li>Mapa ao vivo</li></ul>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mk-bar"><b>Entregas</b><span>2 a caminho</span><em>20:14</em></div>
+            <div class="map">
+              <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+                <g stroke="#221A1C" stroke-width="10" fill="none">
+                  <path d="M-10 60 H410"/><path d="M-10 150 H410"/><path d="M-10 230 H410"/>
+                  <path d="M70 -10 V270"/><path d="M190 -10 V270"/><path d="M310 -10 V270"/>
+                </g>
+                <path id="rota" class="route" pathLength="1" d="M70 230 V150 H190 V60 H310" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="70" cy="230" r="8" fill="#151112" stroke="#9C8E8E" stroke-width="3"/>
+                <circle cx="310" cy="60" r="9" fill="#E5484D"/>
+                <circle r="7" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></circle>
+              </svg>
+            </div>
+            <div class="rider"><i>R</i><div>Rafael · Pedido 1041<br><span>chega em 6 min</span></div><b>Pix pago</b></div>
+          </div>
+        </article>
+
+      </div>
+      <div class="mods-bar" aria-hidden="true"><i id="mods-bar"></i></div>
+    </div>
+  </section>
+
+  <!-- 4. IA -->
+  <section class="ia" id="ia">
+    <div class="ia-pin">
+      <div class="wrap ia-grid">
+        <div class="ia-head">
+          <span class="eyebrow">Inteligência artificial</span>
+          <h2 class="display">Uma IA para cada momento do restaurante.</h2>
+          <p class="sec-lede">Cada plano soma uma camada de IA, do atendimento no WhatsApp até as respostas sobre o seu lucro.</p>
+          <div class="ia-steps">
+            <div class="ia-step">
+              <span class="plan-tag">Essential</span>
+              <h3>IA básica no WhatsApp</h3>
+              <p>Recebe o cliente, manda o cardápio e chama um atendente quando ele quer pedir pela conversa.</p>
+              <div class="fill"><i></i></div>
+            </div>
+            <div class="ia-step">
+              <span class="plan-tag">Advanced</span>
+              <h3>IA completa no WhatsApp 24h</h3>
+              <p>Treinada no cardápio do restaurante: tira dúvidas, monta o pedido e lança direto no sistema, sem ninguém digitar.</p>
+              <div class="fill"><i></i></div>
+            </div>
+            <div class="ia-step">
+              <span class="plan-tag">Executive</span>
+              <h3>IA do dono</h3>
+              <p>Um assistente que lê os números do restaurante e responde o que você perguntar, por texto ou áudio.</p>
+              <div class="fill"><i></i></div>
+            </div>
+          </div>
+          <p class="ia-now" id="ia-now" aria-hidden="true"></p>
         </div>
-        <div>
-          <h3>Mesas e balcão juntos</h3>
-          <p>Na área Mesas ficam o salão e o balcão. O cliente pede pelo QR Code na mesa, chama o garçom pelo celular e a comanda fecha no caixa.</p>
-        </div>
-        <div>
-          <h3>Cozinha e caixa no centro</h3>
-          <p>Venha de onde vier, cada item sai impresso na estação certa da cozinha, e toda venda fecha no caixa do turno, com NFC-e.</p>
+
+        <div class="ia-phone-wrap" aria-hidden="true">
+          <div class="phone-fit" id="phone-fit">
+            <div class="phone-3d" id="phone-3d">
+              <div class="phone" id="phone">
+                <div class="phone-screen">
+
+                  <div class="scr">
+                    <div class="scr-head"><i>SH</i><div><b>Smash House</b><span>online · atendimento automático</span></div></div>
+                    <div class="chat">
+                      <div class="b-in" data-b>Boa noite! Vocês estão abertos?</div>
+                      <div class="b-out ai" data-b>Boa noite! Estamos sim, até as 23h. O cardápio completo está aqui:</div>
+                      <div class="b-link" data-b><b>Cardápio · Smash House</b><span>Peça pelo link e pague no Pix</span></div>
+                      <div class="b-in" data-b>Prefiro pedir por aqui</div>
+                      <div class="b-out ai" data-b>Claro! Já chamei um atendente, ele te responde em instantes.</div>
+                      <div class="b-sys warn" data-b>Atendente chamado na conversa</div>
+                    </div>
+                  </div>
+
+                  <div class="scr">
+                    <div class="scr-head"><i>SH</i><div><b>Smash House</b><span>online · 24 horas</span></div></div>
+                    <div class="chat">
+                      <div class="b-in" data-b>Quero 2 smash duplo e uma batata. A batata é grande?</div>
+                      <div class="b-out ai" data-b>A Batata rústica serve bem duas pessoas. Anotei: 2 Smash duplo e 1 Batata rústica, R$ 86,00. Entrego no mesmo endereço da última vez?</div>
+                      <div class="b-in" data-b>Isso, pago no Pix</div>
+                      <div class="b-out ai" data-b>Pedido confirmado! O Pix está logo abaixo e o pedido já foi para a cozinha.</div>
+                      <div class="b-sys" data-b>✓ Pedido 1051 lançado no sistema</div>
+                    </div>
+                  </div>
+
+                  <div class="scr">
+                    <div class="scr-head"><i>IA</i><div><b>IA do dono</b><span>FluxOn · app do dono</span></div></div>
+                    <div class="chat">
+                      <div class="b-in" data-b><div class="wave"><i style="--h:8"></i><i style="--h:14"></i><i style="--h:18"></i><i style="--h:10"></i><i style="--h:16"></i><i style="--h:20"></i><i style="--h:12"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><em>0:04</em></div>Quanto eu lucrei essa semana?</div>
+                      <div class="b-out" data-b>R$ 10.270 de lucro líquido, margem de 21%. Foi 12% melhor que a semana passada.</div>
+                      <div class="b-out" data-b>Atenção ao milkshake: a margem caiu de 55% para 42% porque o sorvete subiu 18% na última compra.</div>
+                      <div class="sug" data-b><span>Ver margem por prato</span><span>Comparar com o mês</span></div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DONO -->
-  <section class="sec" id="gestao">
-    <div class="wrap owner-grid">
-      <div class="phone-wrap">
-      <div class="phone" data-3d aria-label="App do dono mostrando faturamento e margem por prato" role="img">
-        <div class="phone-screen">
-          <div class="ph-head"><b>Hoje</b><span>Sexta, 20:14</span></div>
-          <div class="ph-kpi">
-            <small>Faturamento</small>
-            <strong>R$ 8.420</strong><em>+12%</em>
-            <svg viewBox="0 0 200 38" preserveAspectRatio="none"><path d="M0 32 C 20 30, 30 26, 45 27 S 70 18, 85 20 S 110 12, 125 14 S 150 6, 165 8 S 190 3, 200 2" fill="none" stroke="#E5484D" stroke-width="2"/><path d="M0 32 C 20 30, 30 26, 45 27 S 70 18, 85 20 S 110 12, 125 14 S 150 6, 165 8 S 190 3, 200 2 V38 H0Z" fill="rgba(229,72,77,.14)"/></svg>
-          </div>
-          <div class="ph-list">
-            <h4>Margem por prato</h4>
-            <div class="ph-row"><span>Batata rústica</span><div class="ph-bar"><i style="--w:79%"></i></div><b>79%</b></div>
-            <div class="ph-row"><span>Smash duplo</span><div class="ph-bar"><i style="--w:66%"></i></div><b>66%</b></div>
-            <div class="ph-row"><span>Costela no pão</span><div class="ph-bar"><i style="--w:54%"></i></div><b>54%</b></div>
-            <div class="ph-row low"><span>Milkshake</span><div class="ph-bar"><i style="--w:42%"></i></div><b>42%</b></div>
-          </div>
-          <div class="ph-ask">
-            <div class="ph-q">Por que o milkshake caiu?</div>
-            <div class="ph-a">O sorvete subiu 18% nas duas últimas compras. A margem foi de 55% para 42%.</div>
-          </div>
-        </div>
-      </div>
-      </div>
-
-      <div class="owner-copy">
+  <!-- 5. GESTÃO -->
+  <section class="gest" id="gestao">
+    <div class="gest-pin">
+      <div class="gest-head" id="gest-head">
+        <span class="eyebrow">Gestão</span>
         <h2 class="display">Você sabe quanto vendeu. Agora vai saber quanto ganhou.</h2>
-        <p class="sec-lede">O app do dono mostra o dia em tempo real e o custo de cada prato, calculado pela ficha técnica a partir dos insumos que você compra.</p>
-        <p class="sec-lede">Quando surgir uma dúvida, pergunte por texto ou áudio. A IA responde com os números do seu restaurante.</p>
-        <div class="facts">
-          <div class="fact"><b>Ficha técnica</b><span>Custo e margem de cada prato, atualizados a cada compra.</span></div>
-          <div class="fact"><b>Notas de compra</b><span>Entram por foto ou XML e alimentam o estoque.</span></div>
-          <div class="fact"><b>Financeiro</b><span>Despesas, faturamento e resultado do mês num lugar só.</span></div>
+      </div>
+      <div class="dash-zone">
+        <div class="dash" id="dash" role="img" aria-label="Painel do dono com faturamento, custo da mercadoria, despesas, lucro líquido, lucro por dia e margem por prato">
+          <div class="dash-top"><b>Resultado da semana</b><span>9 a 15 de dezembro</span></div>
+          <div class="kpis">
+            <div class="kpi"><small>Faturamento</small><strong data-num="48920" data-fmt="brl">R$ 48.920</strong><em class="up">+12% na semana</em></div>
+            <div class="kpi"><small>Custo da mercadoria</small><strong data-num="31" data-fmt="pct">31%</strong><em>pelas fichas técnicas</em></div>
+            <div class="kpi"><small>Despesas e impostos</small><strong data-num="23485" data-fmt="brl">R$ 23.485</strong><em>fixas e variáveis</em></div>
+            <div class="kpi hl" id="kpi-lucro"><small>Lucro líquido</small><strong data-num="10270" data-fmt="brl">R$ 10.270</strong><em class="up">margem de 21%</em></div>
+          </div>
+          <div class="dash-row">
+            <div class="panel days-panel">
+              <h4>Lucro por dia</h4>
+              <div class="days">
+                <div><i style="--h:38%"></i><span>Seg</span></div><div><i style="--h:30%"></i><span>Ter</span></div><div><i style="--h:46%"></i><span>Qua</span></div><div><i style="--h:55%"></i><span>Qui</span></div><div><i style="--h:88%"></i><span>Sex</span></div><div><i style="--h:100%"></i><span>Sáb</span></div><div><i style="--h:72%"></i><span>Dom</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>Margem por prato</h4>
+              <div class="mg-row"><span>Batata rústica</span><div class="mg-bar"><i style="--w:79%"></i></div><b>79%</b></div>
+              <div class="mg-row"><span>Smash duplo</span><div class="mg-bar"><i style="--w:66%"></i></div><b>66%</b></div>
+              <div class="mg-row"><span>Costela no pão</span><div class="mg-bar"><i style="--w:54%"></i></div><b>54%</b></div>
+              <div class="mg-row low"><span>Milkshake</span><div class="mg-bar"><i style="--w:42%"></i></div><b>42%</b></div>
+            </div>
+          </div>
+          <div class="dash-ia"><b>IA</b><span>O milkshake perdeu margem: o sorvete subiu 18% nas duas últimas compras.</span></div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- RECURSOS -->
-  <section class="features sec" id="recursos">
-    <div class="wrap">
-      <h2 class="display">Tudo o que o restaurante usa, no mesmo sistema.</h2>
-      <p class="sec-lede">Sem juntar aplicativos de empresas diferentes. Cada parte conversa com as outras.</p>
-      <div class="feat-grid">
-        <div class="feat" data-3d>
-          <h3>Salão</h3>
-          <ul><li>Cardápio QR na mesa</li><li>Chamada de garçom</li><li>Comandas e mesas juntas</li><li>Reservas</li><li>Rodízio</li></ul>
-        </div>
-        <div class="feat" data-3d>
-          <h3>Delivery</h3>
-          <ul><li>Cardápio online com seu domínio</li><li>Pedidos no WhatsApp com IA</li><li>App do entregador</li><li>Rastreio para o cliente</li><li>Pedidos agendados</li></ul>
-        </div>
-        <div class="feat" data-3d>
-          <h3>Caixa</h3>
-          <ul><li>Pix integrado</li><li>Maquininha integrada</li><li>Caixa por turno</li><li>NFC-e</li><li>Impressão por estação</li></ul>
-        </div>
-        <div class="feat" data-3d>
-          <h3>Clientes</h3>
-          <ul><li>Programa de fidelidade</li><li>Cupons e promoções</li><li>Vale-presente</li><li>Avaliação pós-pedido</li><li>Recuperação de carrinho</li></ul>
-        </div>
-        <div class="feat" data-3d>
-          <h3>Gestão</h3>
-          <ul><li>Estoque</li><li>Ficha técnica e margem</li><li>Despesas e financeiro</li><li>Chat com IA</li><li>Várias unidades</li></ul>
-        </div>
-      </div>
+  <div class="wrap gest-after">
+    <div class="facts3">
+      <div data-rv="up"><h3>Ficha técnica</h3><p>Custo e margem de cada prato, calculados a partir dos insumos e atualizados a cada compra.</p></div>
+      <div data-rv="up"><h3>Notas de compra</h3><p>Entram por foto ou XML, a IA lê os itens e o estoque se atualiza sozinho.</p></div>
+      <div data-rv="up"><h3>Financeiro</h3><p>Despesas, impostos, faturamento e o lucro real do mês num lugar só, com o retorno do investimento.</p></div>
     </div>
+  </div>
+
+  <!-- 6. TUDO INCLUÍDO -->
+  <section class="mq" id="recursos">
+    <div class="wrap">
+      <span class="eyebrow">Recursos</span>
+      <h2 class="display" data-rv="zoom">E tudo o que o restaurante usa no dia a dia.</h2>
+    </div>
+    <div class="mq-row"><div class="mq-in">
+      <span>Cardápio QR na mesa</span><span>Chamada de garçom</span><span>Comandas</span><span>Reservas</span><span>Rodízio</span><span>Cardápio online próprio</span><span>Pedidos no WhatsApp com IA</span><span>Agendamento de pedidos</span><span>App dos entregadores</span><span>Rastreio no mapa</span><span>Pix integrado</span><span>Maquininha integrada</span><span>Caixa por turno</span><span>NFC-e</span><span>Impressão por estação</span>
+    </div></div>
+    <div class="mq-row"><div class="mq-in">
+      <span>Fidelidade com pontos e selos</span><span>Cupons e promoções</span><span>Vale-presente</span><span>CRM de clientes</span><span>Avaliações dos clientes</span><span>Central do cliente</span><span>Recuperação de carrinho</span><span>Controle de estoque</span><span>Fichas técnicas</span><span>Despesas e lucro real</span><span>Relatórios completos</span><span>Campanhas de marketing</span><span>Vale-funcionário</span><span>Painel de ROI</span><span>Multiunidade</span>
+    </div></div>
   </section>
 
-  <!-- PLANOS -->
-  <section class="sec" id="planos">
+  <!-- 7. PLANOS -->
+  <section class="plans" id="planos">
     <div class="wrap">
-      <h2 class="display">Comece pelo essencial. Cresça no seu ritmo.</h2>
-      <p class="sec-lede">Todos os planos rodam o mesmo sistema. Cada um soma recursos ao anterior.</p>
+      <span class="eyebrow">Planos</span>
+      <h2 class="display" data-rv="zoom">Comece pelo essencial. Cresça no seu ritmo.</h2>
+      <p class="sec-lede">Cada plano inclui tudo do anterior.</p>
       <div class="plans-grid">
-        <div class="plan" data-3d>
+        <div class="plan" data-rv="stand">
           <h3>Essential</h3>
-          <p class="for">A operação inteira rodando, do pedido ao caixa.</p>
+          <p class="for">Tudo para operar delivery e salão.</p>
+          <div class="plan-ai">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>IA básica no WhatsApp</b>
+            <p>Recebe o cliente, manda para o cardápio e chama um atendente quando ele quer pedir pela conversa.</p>
+          </div>
           <ul>
-            <li>Delivery com Pix e rastreio</li>
-            <li>Cardápio QR, reservas e rodízio</li>
-            <li>Impressão por estação</li>
-            <li>Caixa por turno e NFC-e</li>
-            <li>App do entregador</li>
+            <li>Delivery com app de pedidos próprio e Pix</li>
+            <li>Pedidos em Kanban e acompanhamento por etapas</li>
+            <li>Salão: mesas, QR Code, comandas, reservas e rodízio</li>
+            <li>Caixa e PDV</li>
+            <li>Cardápio personalizado</li>
+            <li>Impressão automática dos pedidos</li>
+            <li>App dos entregadores</li>
+            <li>Nota fiscal (opcional)</li>
+            <li>Avaliações dos clientes</li>
+            <li>Central do cliente</li>
+            <li>App do dono: painel de resultados e sugestões da semana com IA</li>
           </ul>
           <a class="btn btn-line" href="#agendar">Agendar demonstração</a>
         </div>
-        <div class="plan" data-3d>
+        <div class="plan adv" data-rv="stand">
           <h3>Advanced</h3>
-          <p class="for">Para vender mais para quem já é cliente.</p>
+          <p class="for">Tudo do Essential, mais:</p>
+          <div class="plan-ai">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>IA completa no WhatsApp 24h</b>
+            <p>Treinada no cardápio do restaurante: tira dúvidas, monta o pedido e lança direto no sistema, sem ninguém digitar.</p>
+          </div>
           <ul>
-            <li class="base">Tudo do Essential</li>
-            <li>Pedidos no WhatsApp com IA</li>
-            <li>Fidelidade e vale-presente</li>
-            <li>Recuperação de carrinho</li>
-            <li>Estoque</li>
+            <li>Rastreio do entregador no mapa</li>
+            <li>Fidelidade com pontos e selos</li>
+            <li>CRM de clientes</li>
+            <li>Vale-presente</li>
+            <li>Agendamento de pedidos</li>
+            <li>Cardápio com IA</li>
+            <li>Controle de estoque</li>
+            <li>Recuperação de carrinho abandonado</li>
           </ul>
-          <a class="btn btn-line" href="#agendar">Agendar demonstração</a>
+          <a class="btn" href="#agendar">Agendar demonstração</a>
         </div>
-        <div class="plan dark" data-3d>
+        <div class="plan exe" data-rv="stand">
           <h3>Executive</h3>
-          <p class="for">Para decidir com os números na mão.</p>
+          <p class="for">Tudo do Advanced, mais:</p>
+          <div class="plan-ai">
+            <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>IA do dono</b>
+            <p>Um assistente que lê os números do restaurante e responde o que você perguntar.</p>
+          </div>
           <ul>
-            <li class="base">Tudo do Advanced</li>
-            <li>Ficha técnica e margem por prato</li>
-            <li>Financeiro e despesas</li>
-            <li>Relatórios e campanhas</li>
-            <li>Chat com IA sobre o negócio</li>
+            <li>Relatórios completos</li>
+            <li>Custos: fichas técnicas, compras, despesas e lucro real</li>
+            <li>Campanhas de marketing</li>
+            <li>IA do dono: pergunte sobre o negócio por texto ou áudio</li>
+            <li>Vale-funcionário</li>
+            <li>Painel de retorno do investimento (ROI)</li>
           </ul>
           <a class="btn btn-red" href="#agendar">Agendar demonstração</a>
         </div>
-        <div class="plan" data-3d>
-          <h3>Custom</h3>
-          <p class="for">Para redes com mais de uma unidade.</p>
-          <ul>
-            <li class="base">Tudo do Executive</li>
-            <li>Todas as unidades num painel</li>
-          </ul>
-          <a class="btn btn-line" href="#agendar">Falar com a gente</a>
-        </div>
+      </div>
+      <div class="multi" data-rv="up">
+        <strong>Multiunidade</strong>
+        <p>Tudo do Executive em <b>multiunidade</b>: várias lojas e franquias em um painel só.</p>
+        <a class="btn btn-line" href="#agendar">Falar com a gente</a>
       </div>
     </div>
   </section>
 
-  <!-- CHAMADA FINAL -->
-  <section class="final sec" id="agendar">
+  <!-- 8. AGENDAR -->
+  <section class="final" id="agendar">
     <div class="wrap">
-      <h2 class="display">Opere como uma grande rede, desde o primeiro dia.</h2>
+      <span class="eyebrow">Demonstração</span>
+      <h2 class="display" data-rv="zoom">Pronto para operar como uma grande rede?</h2>
       <p>Numa apresentação rápida, você vê o fluxo completo, do pedido ao caixa, e tira todas as dúvidas.</p>
       <div class="cal-box" id="cal-box">
         <div class="cal-inline" id="cal-inline"></div>
@@ -699,7 +969,6 @@
 
 </main>
 
-
 <aside class="tracker" id="tracker" aria-hidden="true">
   <div class="tk-head"><strong>Pedido 1051</strong><span id="tk-hora">19:31</span></div>
   <div class="tk-swap" id="tk-swap">
@@ -711,117 +980,256 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo"><span>Flux<b>On</b></span></span>
+    <span class="logo">Flux<b>On</b></span>
     <span>© 2026 Evorise</span>
     <a class="back" href="/">Um produto Evorise</a>
   </div>
 </footer>
 
 <script>
+  // Rolagem: cada cena lê o quanto já foi rolada (0 a 1) e se desenha a partir disso.
+  // Tudo é preso à posição da rolagem, então ao subir a página cada efeito volta ao estado anterior.
   (function () {
-    var nav = document.getElementById('nav');
-    var escuros = [].slice.call(document.querySelectorAll('.product, .final, footer'));
-    var screen = document.getElementById('screen');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var pend = false;
+    var d = document, root = d.documentElement;
+    var FX = root.classList.contains('fx');
+    function $(s, c) { return (c || d).querySelector(s); }
+    function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
+    function clamp(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function sm(a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+    function f(n, k) { return n.toFixed(k == null ? 3 : k); }
+    function prog(el) { var r = el.getBoundingClientRect(); return { r: r, p: clamp(-r.top / Math.max(1, r.height - vh)), vis: r.bottom > 0 && r.top < vh }; }
 
-    function tick() {
-      pend = false;
-      nav.classList.toggle('scrolled', window.scrollY > 16);
-      // barra escura quando passa sobre as seções escuras
-      var meio = nav.offsetHeight / 2, escuro = false;
-      escuros.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top <= meio && r.bottom >= meio) escuro = true; });
-      nav.classList.toggle('dark', escuro);
-      if (reduce.matches) return;
-      var vh = window.innerHeight, y = window.scrollY;
-      // painel do produto: começa inclinado e se endireita conforme entra na tela
-      var p = clamp((vh - (screenTop - y)) / (vh * 0.75));
-      var e = 1 - Math.pow(1 - p, 3);
-      screen.style.setProperty('--tilt', (26 * (1 - e)).toFixed(2) + 'deg');
-      screen.style.setProperty('--lift', (60 * (1 - e)).toFixed(1) + 'px');
-      screen.style.setProperty('--sc', (0.9 + 0.1 * e).toFixed(4));
-      // 3D preso à rolagem: cada peça gira até ficar de frente enquanto sobe pela tela
-      for (var i = 0; i < pecas.length; i++) {
-        var pc = pecas[i];
-        var q = clamp((vh * 0.98 - (pc.top - y)) / (vh * pc.span) - pc.atraso);
-        var v = (1 - Math.pow(1 - q, 3)).toFixed(4);
-        if (v !== pc.v) { pc.v = v; pc.el.style.setProperty('--p', v); }
-      }
+    var vw = innerWidth, vh = innerHeight, Y = scrollY;
+    var nav = $('#nav'), bar = $('#nav-progress');
+
+    // separa um texto em palavras (mantém as palavras destacadas com a classe k)
+    function split(el) {
+      var out = [], frag = d.createDocumentFragment();
+      [].slice.call(el.childNodes).forEach(function (n) {
+        var key = n.nodeType === 1;
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+          var s = d.createElement('span'); s.className = 'w' + (key ? ' k' : ''); s.textContent = part;
+          frag.appendChild(s); out.push(s);
+        });
+      });
+      el.textContent = ''; el.appendChild(frag); return out;
     }
 
-    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-    // posição na página sem contar transformações (o próprio giro não pode mexer na medida)
+    // ── 1. Abertura
+    var intro = $('#topo'), copy = $('.intro-copy'), device = $('#device'), cap = $('.device-cap'), c1051 = $('#card-1051');
+    var devH = 0, copyB = 0;
+    if (FX) split($('#h1')).forEach(function (w, i) { w.style.setProperty('--i', i); });
+    function mIntro() { device.style.transform = 'translate(-50%,0)'; devH = device.offsetHeight; copyB = copy.offsetTop + copy.offsetHeight; }
+    function rIntro() {
+      var g = prog(intro); if (!g.vis) return; var p = g.p;
+      var a = sm(0, 0.4, p);
+      copy.style.opacity = f(1 - a);
+      copy.style.transform = 'translateY(' + f(-a * vh * 0.1, 1) + 'px) scale(' + f(1 - a * 0.12, 4) + ')';
+      var navH = nav.offsetHeight, small = vw < 700;
+      var s1 = Math.min(1, (vh - navH - (small ? 40 : 96)) / devH), s0 = small ? s1 * 0.94 : s1 * 0.78;
+      var b = ease(clamp(p / 0.6));
+      var t0 = Math.max(vh * 0.8, copyB + 32), t1 = navH + (vh - navH - devH * s1) / 2 - (small ? 0 : 20);
+      device.style.transform = 'translate(-50%,' + f(lerp(t0, t1, b), 1) + 'px) rotateX(' + f(lerp(28, 0, b), 2) + 'deg) scale(' + f(lerp(s0, s1, b), 4) + ')';
+      var c = sm(0.62, 0.76, p);
+      cap.style.opacity = f(c); cap.style.transform = 'translateY(' + f((1 - c) * 12, 1) + 'px)';
+      c1051.classList.toggle('hl', p > 0.68);
+    }
+
+    // ── 2. Fluxo
+    var fl = $('#fluxo'), flText = $('#fluxo-text'), words = FX ? split(flText) : [];
+    function rFluxo() {
+      var g = prog(fl); if (!g.vis) return; var p = g.p, n = words.length, pos = sm(0.06, 0.84, p) * (n + 1);
+      for (var i = 0; i < n; i++) {
+        var o = clamp(pos - i), w = words[i], v = f(0.14 + 0.86 * o, 2);
+        if (w._o !== v) { w._o = v; w.style.opacity = v; }
+        w.classList.toggle('lit', o > 0.5);
+      }
+      var z = sm(0, 0.14, p), out = sm(0.9, 1, p);
+      flText.style.transform = 'scale(' + f(lerp(0.9, 1, z) * lerp(1, 1.05, out), 4) + ')';
+      flText.style.opacity = f(lerp(0.35, 1, z) * (1 - out * 0.7));
+    }
+
+    // ── 3. Produto: trilho horizontal; o card do centro fica de frente, os outros giram e se afastam
+    var mods = $('#produto'), track = $('#track'), cards = $$('.mod'), mbar = $('#mods-bar'), mocks = cards.map(function (c) { return $('.mock', c); });
+    var travel = 0, cardW = 0, gap = 0, pad = 0;
+    function mMods() {
+      track.style.transform = 'none';
+      cardW = cards[0].offsetWidth; gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+      pad = (vw - cardW) / 2;
+      track.style.paddingLeft = pad + 'px'; track.style.paddingRight = pad + 'px';
+      travel = (cards.length - 1) * (cardW + gap);
+      mods.style.height = (travel + vh * 1.25) + 'px';
+    }
+    function rMods() {
+      var g = prog(mods); if (!g.vis) return; var p = g.p;
+      var x = -travel * sm(0.06, 0.94, p);
+      track.style.transform = 'translate3d(' + f(x, 1) + 'px,0,0)';
+      cards.forEach(function (c, i) {
+        var dd = (pad + i * (cardW + gap) + cardW / 2 + x - vw / 2) / (cardW + gap), ad = Math.min(Math.abs(dd), 1);
+        c.style.transform = 'perspective(1600px) rotateY(' + f(-dd * 14, 2) + 'deg) scale(' + f(1 - ad * 0.14, 4) + ')';
+        c.style.opacity = f(1 - ad * 0.55);
+        mocks[i].style.setProperty('--on', f(clamp(1 - Math.abs(dd) * 1.6)));
+      });
+      mbar.style.transform = 'scaleX(' + f(p, 4) + ')';
+    }
+
+    // ── 4. IA: o celular troca de tela conforme a rolagem; as mensagens aparecem uma a uma
+    var ia = $('#ia'), scr = $$('.scr'), steps = $$('.ia-step'), fills = steps.map(function (s) { return $('.fill i', s); });
+    var bubbles = scr.map(function (s) { return $$('[data-b]', s); });
+    var phone3d = $('#phone-3d'), phone = $('#phone'), fit = $('#phone-fit'), iaNow = $('#ia-now');
+    var stepText = steps.map(function (s) { return $('p', s).textContent; }), lastStep = -1;
+    function mIa() {
+      var small = vw <= 860;
+      var avail = small ? Math.min(560, vh - nav.offsetHeight - (vh < 780 ? 310 : 270)) : Math.min(700, vh - nav.offsetHeight - 70);
+      var k = clamp(avail / 680, 0.42, 1);
+      fit.style.width = (330 * k) + 'px'; fit.style.height = (680 * k) + 'px';
+      phone.style.transform = 'scale(' + k + ')';
+    }
+    function rIa() {
+      var g = prog(ia); if (!g.vis) return; var p = g.p, P = sm(0.03, 0.95, p) * 3;
+      scr.forEach(function (s, i) {
+        var x = P - i;
+        var op = (i === 0 ? 1 : sm(-0.08, 0.06, x)) * (i === 2 ? 1 : 1 - sm(0.9, 1.04, x));
+        var sc = x < 0.5 ? (i === 0 ? 1 : lerp(0.86, 1, sm(-0.08, 0.2, x))) : lerp(1, 1.12, sm(0.9, 1.04, x));
+        s.style.opacity = f(op); s.style.transform = 'scale(' + f(sc, 4) + ')';
+        s.style.visibility = op < 0.01 ? 'hidden' : 'visible';
+        bubbles[i].forEach(function (b, j) {
+          var t = i === 0 ? sm(-0.06 + j * 0.15, 0.04 + j * 0.15, x) : sm(0.02 + j * 0.13, 0.12 + j * 0.13, x);
+          b.style.opacity = f(t); b.style.transform = 'translateY(' + f((1 - t) * 14, 1) + 'px) scale(' + f(0.96 + 0.04 * t, 4) + ')';
+        });
+      });
+      var a = Math.min(2, Math.floor(P));
+      steps.forEach(function (s, i) { s.classList.toggle('on', i === a); fills[i].style.transform = 'scaleX(' + f(clamp(P - i), 4) + ')'; });
+      if (a !== lastStep) { lastStep = a; iaNow.textContent = stepText[a]; }
+      phone3d.style.transform = 'rotateY(' + f(lerp(-20, 14, p), 2) + 'deg) rotateX(' + f(lerp(10, -6, p), 2) + 'deg) scale(' + f(lerp(0.84, 1, sm(0, 0.12, p)), 4) + ')';
+    }
+
+    // ── 5. Gestão: começa com zoom no lucro e se abre no painel inteiro
+    var gs = $('#gestao'), dash = $('#dash'), ghead = $('#gest-head'), kpiL = $('#kpi-lucro');
+    var nums = $$('[data-num]', dash), mgb = $$('.mg-bar i', dash), dayb = $$('.days i', dash);
+    var G = { ox: 0, oy: 0, dl: 0, dt: 0, dw: 0, s1: 1, off: 0 };
+    function mGest() {
+      dash.style.transform = 'none';
+      var navH = nav.offsetHeight, dh = dash.offsetHeight;
+      G.s1 = Math.min(1, (vh - navH - ghead.offsetHeight - 70) / dh);
+      G.ox = kpiL.offsetLeft + kpiL.offsetWidth / 2; G.oy = kpiL.offsetTop + kpiL.offsetHeight / 2;
+      var r = dash.getBoundingClientRect(), pr = dash.closest('.gest-pin').getBoundingClientRect();
+      G.dl = r.left - pr.left; G.dt = r.top - pr.top; G.dw = dash.offsetWidth;
+      // centraliza na vertical o bloco título + painel já reduzido
+      G.off = Math.max(0, (vh - (G.dt + dh * G.s1)) - (ghead.getBoundingClientRect().top - pr.top - navH)) / 2;
+    }
+    function fmt(v, k) { return k === 'pct' ? Math.round(v) + '%' : 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+    function rGest() {
+      var g = prog(gs); if (!g.vis) return; var p = g.p;
+      var z = sm(0.04, 0.55, p), Z0 = vw < 700 ? 1.8 : 2.3;
+      var s0 = Z0 * G.s1, sc = lerp(s0, G.s1, z);
+      var tx0 = vw / 2 - G.dl - G.ox * s0, ty0 = vh * 0.52 - G.dt - G.oy * s0;
+      var tx1 = (G.dw - G.dw * G.s1) / 2, ty1 = G.off;
+      dash.style.transform = 'translate(' + f(lerp(tx0, tx1, z), 1) + 'px,' + f(lerp(ty0, ty1, z), 1) + 'px) scale(' + f(sc, 4) + ')';
+      var h = sm(0.42, 0.6, p);
+      ghead.style.opacity = f(h); ghead.style.transform = 'translateY(' + f(G.off + (1 - h) * 30, 1) + 'px) scale(' + f(lerp(1.08, 1, h), 4) + ')';
+      var c = sm(0.02, 0.5, p);
+      nums.forEach(function (el) { el.textContent = fmt(+el.dataset.num * c, el.dataset.fmt); });
+      var m = sm(0.36, 0.72, p);
+      mgb.forEach(function (el) { el.style.transform = 'scaleX(' + f(m, 4) + ')'; });
+      dayb.forEach(function (el, i) { el.style.transform = 'scaleY(' + f(sm(0.3 + i * 0.04, 0.55 + i * 0.04, p), 4) + ')'; });
+    }
+
+    // ── 6. Faixas de recursos: andam sozinhas e aceleram com a rolagem, na direção dela
+    var rows = $$('.mq-in'), mq = $('#recursos'), mqOn = false, mqX = [0, 0], mqW = [0, 0];
+    function mMq() { rows.forEach(function (r, i) { var dup = r.lastElementChild; mqW[i] = dup.offsetLeft - r.firstElementChild.offsetLeft; }); }
+
+    // ── elementos que entram com a rolagem (com atraso entre os que ficam lado a lado)
+    var rv = $$('[data-rv]').map(function (el) { return { el: el, top: 0, at: 0, v: '' }; });
     function topo(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
-    var screenTop = 0, pecas = [].slice.call(document.querySelectorAll('[data-3d]')).map(function (el) {
-      return { el: el, top: 0, atraso: 0, span: el.classList.contains('phone') ? 0.8 : 0.6, v: '' };
-    });
-    function medir() {
-      screenTop = topo(screen);
-      // peças lado a lado entram uma depois da outra; empilhadas (celular) entram pela própria posição
+    function mRv() {
       var linhas = {};
-      pecas.forEach(function (pc) {
-        pc.top = topo(pc.el);
-        var k = Math.round(pc.top / 8);
-        linhas[k] = (linhas[k] || 0) + 1;
-        pc.atraso = (linhas[k] - 1) * 0.1;
+      rv.forEach(function (o) { o.top = topo(o.el); var k = Math.round(o.top / 8); linhas[k] = (linhas[k] || 0) + 1; o.at = (linhas[k] - 1) * 0.1; });
+    }
+    function rRv() {
+      rv.forEach(function (o) {
+        var q = clamp((vh * 0.98 - (o.top - Y)) / (vh * 0.55) - o.at), v = f(ease(q), 4);
+        if (v !== o.v) { o.v = v; o.el.style.setProperty('--p', v); }
       });
     }
-    // Pedido que acompanha a rolagem: cada seção leva o pedido para a etapa seguinte
-    var tracker = document.getElementById('tracker');
-    var tkSwap = document.getElementById('tk-swap');
-    var tkStatus = document.getElementById('tk-status');
-    var tkText = document.getElementById('tk-text');
-    var tkHora = document.getElementById('tk-hora');
-    var tkBars = [].slice.call(tracker.querySelectorAll('.tk-bar i'));
-    var etapas = [
-      { id: 'topo',     status: 'Recebido',   cor: 'var(--st-recebido)', hora: '19:31', texto: 'Chegou pelo WhatsApp. A IA montou o pedido e confirmou com o cliente.' },
-      { id: 'produto',  status: 'Em preparo', cor: 'var(--st-preparo)',  hora: '19:34', texto: 'Smash na chapa, batata na fritadeira. Cada estação recebeu a sua parte.' },
-      { id: 'gestao',   status: 'Pronto',     cor: 'var(--st-pronto)',   hora: '19:46', texto: 'Tudo pronto e conferido. O entregador já foi avisado.' },
-      { id: 'recursos', status: 'A caminho',  cor: 'var(--st-caminho)',  hora: '19:48', texto: 'Rafael está a caminho. O cliente acompanha pelo link.' },
-      { id: 'planos',   status: 'Entregue',   cor: 'var(--red)',         hora: '20:04', texto: 'Entregue. Pix recebido, NFC-e emitida, venda no caixa do turno.' }
-    ];
-    var secoes = etapas.map(function (e) { return document.getElementById(e.id); });
-    var final = document.getElementById('agendar');
-    var etapa = 0, troca = null;
 
+    // ── pedido que acompanha a rolagem
+    var tracker = $('#tracker'), tkSwap = $('#tk-swap'), tkStatus = $('#tk-status'), tkText = $('#tk-text'), tkHora = $('#tk-hora');
+    var tkBars = $$('.tk-bar i', tracker);
+    var etapas = [
+      { id: 'topo', status: 'Recebido', cor: 'var(--st-recebido)', hora: '19:31', texto: 'Chegou pelo WhatsApp. A IA montou o pedido e confirmou com o cliente.' },
+      { id: 'produto', status: 'Em preparo', cor: 'var(--st-preparo)', hora: '19:34', texto: 'Smash na chapa, batata na fritadeira. Cada estação recebeu a sua parte.' },
+      { id: 'ia', status: 'Pronto', cor: 'var(--st-pronto)', hora: '19:46', texto: 'Tudo pronto e conferido. O entregador já foi avisado.' },
+      { id: 'gestao', status: 'A caminho', cor: 'var(--st-caminho)', hora: '19:48', texto: 'Rafael está a caminho. O cliente acompanha pelo link.' },
+      { id: 'planos', status: 'Entregue', cor: 'var(--red)', hora: '20:04', texto: 'Entregue. Pix recebido, nota emitida, venda no caixa do turno.' }
+    ];
+    var secoes = etapas.map(function (e) { return d.getElementById(e.id); }), fim = $('#agendar'), etapa = 0, troca = null, pronto = false;
     function aplicar(i) {
-      etapa = i;
-      var e = etapas[i];
+      etapa = i; var e = etapas[i];
       tkBars.forEach(function (b, k) { b.classList.toggle('on', k <= i); });
       tkStatus.style.setProperty('--c', e.cor);
-      if (reduce.matches) {
-        tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora;
-        return;
-      }
-      tkSwap.classList.add('out');
-      clearTimeout(troca);
-      troca = setTimeout(function () {
-        tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora;
-        tkSwap.classList.remove('out');
-      }, 220);
+      if (!FX) { tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora; return; }
+      tkSwap.classList.add('out'); clearTimeout(troca);
+      troca = setTimeout(function () { tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora; tkSwap.classList.remove('out'); }, 220);
       tracker.classList.remove('bump'); void tracker.offsetWidth; tracker.classList.add('bump');
     }
-
-    function acompanhar() {
-      var linha = window.innerHeight * 0.55;
-      var i = 0;
-      secoes.forEach(function (sec, k) { if (sec && sec.getBoundingClientRect().top <= linha) i = k; });
+    function rTracker() {
+      var linha = vh * 0.55, i = 0;
+      secoes.forEach(function (s, k) { if (s.getBoundingClientRect().top <= linha) i = k; });
       if (i !== etapa) aplicar(i);
-      // some na chamada final, para não disputar atenção com o botão
-      var fim = final.getBoundingClientRect().top < window.innerHeight * 0.7;
-      // no celular ele só aparece depois que a pessoa começa a descer, para não cobrir o topo
-      var cedo = window.innerWidth <= 860 && window.scrollY < window.innerHeight * 0.3;
-      tracker.classList.toggle('show', !fim && !cedo && document.documentElement.dataset.pronto === '1');
+      var acabou = fim.getBoundingClientRect().top < vh * 0.7;
+      var cedo = vw <= 860 && Y < vh * 0.3;
+      tracker.classList.toggle('show', pronto && !acabou && !cedo);
     }
-    setTimeout(function () { document.documentElement.dataset.pronto = '1'; acompanhar(); }, 1400);
+    setTimeout(function () { pronto = true; dirty = true; }, 1400);
 
-    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { tick(); acompanhar(); }); } }, { passive: true });
-    window.addEventListener('resize', acompanhar);
-    window.addEventListener('resize', function () { medir(); tick(); });
-    window.addEventListener('load', function () { medir(); tick(); });
-    if (document.fonts) document.fonts.ready.then(function () { medir(); tick(); });
+    // ── medidas e laço
+    function medir() {
+      vw = innerWidth; vh = innerHeight;
+      if (FX) { mIntro(); mMods(); mIa(); mGest(); mMq(); }
+      mRv(); dirty = true;
+    }
+    function render() {
+      nav.classList.toggle('scrolled', Y > 16);
+      bar.style.transform = 'scaleX(' + f(clamp(Y / Math.max(1, root.scrollHeight - vh)), 4) + ')';
+      if (FX) { rIntro(); rFluxo(); rMods(); rIa(); rGest(); rRv(); }
+      rTracker();
+    }
+
+    if (FX) {
+      // faixas: duplica o conteúdo para o laço infinito
+      rows.forEach(function (r) { var dup = d.createElement('div'); dup.className = 'dup'; dup.setAttribute('aria-hidden', 'true'); dup.innerHTML = r.innerHTML; r.appendChild(dup); });
+      new IntersectionObserver(function (es) { mqOn = es[0].isIntersecting; }).observe(mq);
+      // ao clicar num link interno, os efeitos acompanham a rolagem suave
+    }
+
+    var dirty = true, lastY = Y, vel = 0, last = performance.now();
+    addEventListener('scroll', function () { Y = scrollY; dirty = true; }, { passive: true });
+    addEventListener('resize', medir);
+    addEventListener('load', medir);
+    if (d.fonts) d.fonts.ready.then(medir);
     medir();
-    tick();
+
+    function loop(now) {
+      var dt = Math.min((now - last) / 1000, 0.05); last = now;
+      var dy = Y - lastY; lastY = Y;
+      vel = lerp(vel, dy / Math.max(dt, 0.001), 0.15);
+      if (dirty) { dirty = false; render(); }
+      if (FX && mqOn) {
+        rows.forEach(function (r, i) {
+          var dir = i === 0 ? 1 : -1, w = mqW[i] || 1;
+          mqX[i] += dir * (38 * dt + vel * dt * 0.55);
+          mqX[i] = ((mqX[i] % w) + w) % w;
+          r.style.transform = 'translate3d(' + f(-mqX[i], 1) + 'px,0,0)';
+        });
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   })();
 </script>
 
@@ -835,81 +1243,43 @@
     var box = document.getElementById('cal-box');
     var link = CAL_LINK.replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
     if (!box || !link) return;
-
+    var io = null;
     function carregar() {
+      if (box.classList.contains('on')) return;
       (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
       Cal('init', 'demo', { origin: 'https://app.cal.com' });
       Cal.ns.demo('inline', { elementOrSelector: '#cal-inline', calLink: link, config: { layout: 'month_view', theme: 'dark' } });
       Cal.ns.demo('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#E5484D' } } });
       box.classList.add('on');
     }
-
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); carregar(); } }, { rootMargin: '900px 0px' });
+      io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); carregar(); } }, { rootMargin: '900px 0px' });
       io.observe(box);
     } else carregar();
     // quem clica em "Agendar demonstração" já encontra o calendário carregando
-    document.querySelectorAll('a[href="#agendar"]').forEach(function (a) { a.addEventListener('click', function () { if (io) io.disconnect(); if (!box.classList.contains('on')) carregar(); }); });
+    document.querySelectorAll('a[href="#agendar"]').forEach(function (a) { a.addEventListener('click', function () { if (io) io.disconnect(); carregar(); }); });
   })();
 </script>
 
 <script type="module">
-  // Fundo fixo em three.js, atrás de todo o conteúdo:
-  // 1) Linhas: dois feixes de fios (CatmullRomCurve3 centrípeta em tubos finos, brilho aditivo), um de
-  //    cada lado. Os pulsos de luz andam na direção da rolagem: desce a página, eles descem; sobe, eles sobem.
-  // 2) Fita: faixa contínua em forma de infinito, gerada sobre os quadros de Frenet (900 segmentos) com a
-  //    torção correndo ao longo dela. No topo ela fica embaixo do título; ao rolar, desce junto com a
-  //    página, girando, e se recolhe para a lateral. Some quando chega o calendário.
+  // Fundo fixo em three.js: dois feixes de fios vermelhos (CatmullRomCurve3 centrípeta em tubos finos,
+  // brilho aditivo), um de cada lado. Os pulsos de luz andam na direção da rolagem: desce a página,
+  // eles descem; sobe, eles sobem. A ondulação acontece na GPU, então nada é recriado a cada quadro.
   // Se o WebGL ou o CDN falharem, a página segue normal, só sem o fundo.
   const canvas = document.querySelector('.bg-3d');
-  const slot = document.getElementById('hero-slot');
-  const finalSec = document.getElementById('agendar');
-
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm');
-
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
     const scene = new THREE.Scene();
-    const FOV = 30;
-    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     camera.position.set(0, 0, 10.5);
-    const tanHalf = Math.tan((FOV / 2) * Math.PI / 180);
+    const tanHalf = Math.tan(15 * Math.PI / 180);
 
-    // Estúdio de luz para os reflexos da fita
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const studio = new THREE.Scene();
-    studio.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x5c5c62, side: THREE.BackSide })));
-    const panel = (w, h, x, y, z, k) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
-      m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
-    };
-    panel(14, 5, 0, 12, 2, 6);
-    panel(5, 12, -13, 2, 4, 3.2);
-    panel(4, 10, 13, -1, 2, 2.2);
-    panel(10, 3, 0, -4, 13, 1.4);
-    scene.environment = pmrem.fromScene(studio, 0.035).texture;
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
-    key.position.set(3, 5, 6);
-    scene.add(key);
-
-    // ───────── Linhas ─────────
-    const shared = {
-      uTime: { value: 0 },   // ondulação
-      uFlow: { value: 0 },   // posição dos pulsos: cresce ao descer, diminui ao subir
-      uDraw: { value: 0 },   // fios se desenhando de cima para baixo na entrada
-      uFade: { value: 1 },
-    };
-    const strandVS = /* glsl */`
-      uniform float uTime;
-      uniform float uPhase;
-      uniform float uAmp;
-      varying vec2 vUv;
-      varying float vFacing;
+    const shared = { uTime: { value: 0 }, uFlow: { value: 0 }, uDraw: { value: 0 }, uFade: { value: 1 } };
+    const vs = /* glsl */`
+      uniform float uTime; uniform float uPhase; uniform float uAmp;
+      varying vec2 vUv; varying float vFacing;
       void main() {
         vUv = uv;
         vec3 p = position;
@@ -919,54 +1289,32 @@
         vec3 n = normalize(normalMatrix * normal);
         vFacing = abs(dot(n, normalize(-mv.xyz)));
         gl_Position = projectionMatrix * mv;
-      }
-    `;
-    const strandFS = /* glsl */`
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform float uFlow;
-      uniform float uSpeed;
-      uniform float uOffset;
-      uniform float uOpacity;
-      uniform float uDraw;
-      uniform float uFade;
-      varying vec2 vUv;
-      varying float vFacing;
+      }`;
+    const fs = /* glsl */`
+      uniform vec3 uColorA; uniform vec3 uColorB;
+      uniform float uFlow; uniform float uSpeed; uniform float uOffset; uniform float uOpacity; uniform float uDraw; uniform float uFade;
+      varying vec2 vUv; varying float vFacing;
       void main() {
         float ends = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.88, vUv.x);
         float draw = smoothstep(uDraw, uDraw - 0.12, vUv.x);
-        // dois pulsos por fio; vUv.x vai de cima (0) para baixo (1)
-        float d = abs(fract(vUv.x * 2.0 - uFlow * uSpeed + uOffset) - 0.5);
+        float d = abs(fract(vUv.x * 2.0 - uFlow * uSpeed + uOffset) - 0.5); // vUv.x: 0 em cima, 1 embaixo
         float pulse = smoothstep(0.075, 0.0, d);
-        vec3 col = mix(uColorA, uColorB, vUv.x);
-        col += vec3(0.75, 0.42, 0.38) * pulse;
+        vec3 col = mix(uColorA, uColorB, vUv.x) + vec3(0.75, 0.42, 0.38) * pulse;
         float body = 0.35 + 0.65 * vFacing;
-        float alpha = (0.22 + 0.78 * pulse) * body * ends * draw * uOpacity * uFade;
-        gl_FragColor = vec4(col * body, alpha);
-      }
-    `;
+        gl_FragColor = vec4(col * body, (0.2 + 0.8 * pulse) * body * ends * draw * uOpacity * uFade);
+      }`;
     const deep = new THREE.Color('#5A0E12'), red = new THREE.Color('#D62828'), light = new THREE.Color('#FF8A7A');
-    const STRANDS = 9;
-    function makeBundle(mirror) {
+    function bundle(mirror) {
       const g = new THREE.Group();
-      for (let k = 0; k < STRANDS; k++) {
-        const s = k / (STRANDS - 1);
-        const pts = [];
-        const N = 14;
-        for (let i = 0; i <= N; i++) {
-          const t = i / N * 2 - 1;
-          pts.push(new THREE.Vector3(
-            Math.sin(t * 2.2 + s * 0.8) * 1.0 - t * 0.9 + (s - 0.5) * 0.9,
-            -t * 4.8,
-            Math.cos(t * 1.7 + s * 1.4) * 1.2 + (s - 0.5) * 0.6
-          ));
+      for (let k = 0; k < 9; k++) {
+        const s = k / 8, pts = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14 * 2 - 1;
+          pts.push(new THREE.Vector3(Math.sin(t * 2.2 + s * 0.8) * 1.0 - t * 0.9 + (s - 0.5) * 0.9, -t * 4.8, Math.cos(t * 1.7 + s * 1.4) * 1.2 + (s - 0.5) * 0.6));
         }
-        const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-        const radius = 0.010 + 0.018 * Math.sin(s * Math.PI);
-        const geometry = new THREE.TubeGeometry(curve, 360, radius, 10, false);
-        const material = new THREE.ShaderMaterial({
-          vertexShader: strandVS, fragmentShader: strandFS,
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 360, 0.010 + 0.018 * Math.sin(s * Math.PI), 10, false);
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: vs, fragmentShader: fs, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
           uniforms: {
             ...shared,
             uPhase: { value: s * 1.8 + (mirror ? 2.1 : 0) },
@@ -978,166 +1326,65 @@
             uOpacity: { value: 0.5 + 0.5 * Math.sin(s * Math.PI) },
           },
         });
-        g.add(new THREE.Mesh(geometry, material));
+        g.add(new THREE.Mesh(geo, mat));
       }
-      if (mirror) g.scale.x = -1;
       scene.add(g);
       return g;
     }
-    const bundleR = makeBundle(false);
-    const bundleL = makeBundle(true);
+    const R = bundle(false), L = bundle(true);
 
-    // ───────── Fita ─────────
-    const guide = [];
-    for (let i = 0; i < 24; i++) {
-      const t = i / 24 * Math.PI * 2;
-      guide.push(new THREE.Vector3(2.35 * Math.sin(t), 1.05 * Math.sin(2 * t), 1.15 * Math.cos(t)));
-    }
-    const curve = new THREE.CatmullRomCurve3(guide, true, 'centripetal');
-    const SEG = 900;
-    const frames = curve.computeFrenetFrames(SEG, true);
-    const rpts = curve.getSpacedPoints(SEG);
-    const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array((SEG + 1) * 6), nor = new Float32Array((SEG + 1) * 6), uv = new Float32Array((SEG + 1) * 4);
-    const idx = [];
-    for (let i = 0; i < SEG; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, c, b, b, c, d); }
-    for (let i = 0; i <= SEG; i++) { uv[i * 4] = i / SEG; uv[i * 4 + 2] = i / SEG; uv[i * 4 + 3] = 1; }
-    geo.setIndex(idx);
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    const dir = new THREE.Vector3(), nrm = new THREE.Vector3(), T = new THREE.Vector3();
-    function buildRibbon(time) {
-      for (let i = 0; i <= SEG; i++) {
-        const k = i % SEG, u = i / SEG;
-        const N = frames.normals[k], B = frames.binormals[k];
-        T.copy(frames.tangents[k]);
-        const ang = u * Math.PI * 4 + time * 0.55;
-        const w = 0.3 + 0.08 * Math.sin(u * Math.PI * 6 - time * 0.8);
-        dir.copy(N).multiplyScalar(Math.cos(ang)).addScaledVector(B, Math.sin(ang));
-        nrm.copy(T).cross(dir).normalize();
-        const p = rpts[k], o = i * 6;
-        pos[o] = p.x - dir.x * w; pos[o + 1] = p.y - dir.y * w; pos[o + 2] = p.z - dir.z * w;
-        pos[o + 3] = p.x + dir.x * w; pos[o + 4] = p.y + dir.y * w; pos[o + 5] = p.z + dir.z * w;
-        nor[o] = nor[o + 3] = nrm.x; nor[o + 1] = nor[o + 4] = nrm.y; nor[o + 2] = nor[o + 5] = nrm.z;
-      }
-      geo.attributes.position.needsUpdate = true;
-      geo.attributes.normal.needsUpdate = true;
-      geo.computeBoundingSphere();
-    }
-    const ribbonMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#D62828'), roughness: 0.32, metalness: 0,
-      clearcoat: 1, clearcoatRoughness: 0.12,
-      sheen: 0.6, sheenColor: new THREE.Color('#FF8A7A'), sheenRoughness: 0.4,
-      side: THREE.DoubleSide, envMapIntensity: 1.1, transparent: true,
-    });
-    const ribbon = new THREE.Group();
-    ribbon.add(new THREE.Mesh(geo, ribbonMat));
-    scene.add(ribbon);
-    buildRibbon(0);
-
-    // ───────── Medidas ─────────
-    let W = 1, H = 1, hh = 1, hw = 1, mobile = false;
-    let slotDocY = 0, slotX = 0, slotW = 1, slotH = 1;
+    let W = 1, H = 1, hw = 1, mobile = false;
     function measure() {
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      if (!W || !H) return;
+      W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
       mobile = W < 768;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
       renderer.setSize(W, H, false);
-      camera.aspect = W / H;
-      camera.updateProjectionMatrix();
-      hh = camera.position.z * tanHalf;      // meia altura visível no plano z = 0
-      hw = hh * camera.aspect;
-      const r = slot.getBoundingClientRect();
-      slotDocY = r.top + window.scrollY + r.height / 2;
-      slotX = r.left + r.width / 2; slotW = r.width; slotH = r.height;
-      bundleR.position.x = hw * (mobile ? 1.02 : 0.74);
-      bundleL.position.x = -hw * (mobile ? 1.02 : 0.74);
+      camera.aspect = W / H; camera.updateProjectionMatrix();
+      hw = camera.position.z * tanHalf * camera.aspect;
       const bs = mobile ? 0.55 : 1;
-      bundleR.scale.set(bs, 1, bs); bundleL.scale.set(-bs, 1, bs);
+      R.position.x = hw * (mobile ? 1.02 : 0.76); L.position.x = -R.position.x;
+      R.scale.set(bs, 1, bs); L.scale.set(-bs, 1, bs);
     }
     new ResizeObserver(measure).observe(canvas);
-    window.addEventListener('load', measure);
-    if (document.fonts) document.fonts.ready.then(measure);
     measure();
 
-    // ───────── Rolagem e mouse ─────────
-    let y = window.scrollY, lastY = y, vel = 0;
+    let y = window.scrollY, lastY = y, vel = 0, sy = y;
     window.addEventListener('scroll', () => { y = window.scrollY; if (reduce.matches) still(); }, { passive: true });
     const mouse = { x: 0, y: 0 };
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      mouse.x = e.clientX / window.innerWidth - 0.5;
-      mouse.y = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-
+    window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX / window.innerWidth - 0.5; mouse.y = e.clientY / window.innerHeight - 0.5; }, { passive: true });
     const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const lerp = (a, b, t) => a + (b - a) * t;
-    const ease = (x) => x * x * (3 - 2 * x);
-    const toWorld = (px, py) => [(px / W * 2 - 1) * hw, -(py / H * 2 - 1) * hh];
 
-    let sy = y, elapsed = 0, intro = 0, drawT = 0, flow = 0;
-    function pose(t) {
+    function pose() {
       const max = Math.max(1, document.documentElement.scrollHeight - H);
-      const pageP = clamp(sy / max);
-      // 0 no topo → 1 depois de rolar ~85% da tela: a fita sai de baixo do título e vai para a lateral
-      const k = ease(clamp(sy / (H * 0.85)));
-      // perto do calendário, a fita se recolhe
-      const fr = finalSec.getBoundingClientRect();
-      const endK = ease(clamp((H * 0.95 - fr.top) / (H * 0.55)));
-
-      // posição no topo: o centro do espaço reservado embaixo do título (posição da página parada no topo)
-      const [ax, ay] = toWorld(slotX, slotDocY);
-      const fit = Math.min((slotW / W * 2 * hw) / 6.6, (slotH / H * 2 * hh) / 4.0);
-      // posição de acompanhante: na lateral direita, à meia altura
-      const cx = hw * (mobile ? 0.78 : 0.86), cy = -hh * (mobile ? 0.12 : 0.04);
-      const cs = fit * (mobile ? 0.6 : 0.55);
-
-      const e = 1 - Math.pow(1 - intro, 4);
-      ribbon.position.set(lerp(ax, cx, k), lerp(ay, cy, k) + Math.sin(t * 0.6) * 0.05, 0);
-      ribbon.scale.setScalar(lerp(fit, cs, k) * (0.82 + 0.18 * e) * (1 - endK * 0.35));
-      ribbon.rotation.x = 0.32 + mouse.y * 0.18 + k * 0.25;
-      ribbon.rotation.y = -0.9 * (1 - e) + t * 0.12 + mouse.x * 0.3 + pageP * Math.PI * 2.2;
-      ribbon.rotation.z = -0.12 + Math.sin(t * 0.3) * 0.04 - k * 0.35;
-      ribbonMat.opacity = lerp(1, mobile ? 0.24 : 0.42, k) * (1 - endK);
-      ribbon.visible = ribbonMat.opacity > 0.01;
-
-      // linhas: um pouco mais discretas depois do topo, para não disputar com o texto
-      shared.uFade.value = lerp(mobile ? 0.75 : 1, mobile ? 0.4 : 0.55, k);
-      bundleR.rotation.y = 0.25 + pageP * 0.6 + mouse.x * 0.1;
-      bundleL.rotation.y = -0.25 - pageP * 0.6 + mouse.x * 0.1;
-      bundleR.rotation.x = bundleL.rotation.x = mouse.y * 0.06;
+      const pageP = clamp(sy / max), k = clamp(sy / (H * 0.85));
+      shared.uFade.value = lerp(mobile ? 0.75 : 1, mobile ? 0.4 : 0.55, k * k * (3 - 2 * k));
+      R.rotation.y = 0.25 + pageP * 0.6 + mouse.x * 0.1;
+      L.rotation.y = -0.25 - pageP * 0.6 + mouse.x * 0.1;
+      R.rotation.x = L.rotation.x = mouse.y * 0.06;
     }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timer = new THREE.Timer();
-    let running = false;
+    let running = false, flow = 0, elapsed = 0, drawT = 0;
     function frame(ts) {
       if (!running) return;
       timer.update(ts);
       const dt = Math.min(timer.getDelta(), 0.05);
       const dy = y - lastY; lastY = y;
       sy = lerp(sy, y, 0.12);
-      // pulsos: deriva lenta para baixo + o movimento da rolagem (com sinal: subir a página faz subir)
       vel = lerp(vel, dy / Math.max(dt, 0.001), 0.12);
-      flow += dt * 0.35 + (vel * dt) / Math.max(H, 1) * 2.4;
+      flow += dt * 0.35 + (vel * dt) / Math.max(H, 1) * 2.4; // desce a página: pulsos descem; sobe: sobem
       shared.uFlow.value = flow;
       elapsed += dt * (1 + Math.min(Math.abs(vel) / 900, 2));
       shared.uTime.value = elapsed;
-      intro = Math.min(1, intro + dt / 1.8);
       drawT = Math.min(1, drawT + dt / 1.8);
       shared.uDraw.value = 1.15 * (1 - Math.pow(1 - drawT, 3));
-      if (ribbon.visible || intro < 1) buildRibbon(elapsed);
-      pose(elapsed);
+      pose();
       renderer.render(scene, camera);
       requestAnimationFrame(frame);
     }
-    function still() {
-      intro = 1; sy = y; shared.uDraw.value = 1.15; shared.uTime.value = 4; shared.uFlow.value = 1;
-      buildRibbon(1.2); pose(1.2);
-      renderer.render(scene, camera);
-    }
+    function still() { sy = y; shared.uDraw.value = 1.15; shared.uTime.value = 4; shared.uFlow.value = 1; pose(); renderer.render(scene, camera); }
     function update() {
       if (reduce.matches) { running = false; still(); return; }
       if (!document.hidden && !running) { running = true; timer.reset(); requestAnimationFrame(frame); }
