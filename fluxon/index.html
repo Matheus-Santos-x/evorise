@@ -98,8 +98,8 @@
     .btn-line:hover{border-color:#5A4E50;background:rgba(255,255,255,.05)}
     .btn-sm{height:40px;padding:0 18px;font-size:14px;border-radius:10px}
 
-    /* ───────── 1. Abertura: título + painel que sobe e se aproxima ───────── */
-    .intro-pin{position:relative;padding:calc(var(--nav-h) + clamp(48px,10vh,110px)) 0 clamp(64px,10vw,120px);text-align:center;isolation:isolate}
+    /* ───────── 1. Abertura: o título ocupando a tela ───────── */
+    .intro-pin{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + clamp(32px,6vh,72px)) 0 clamp(56px,9vh,96px);text-align:center;isolation:isolate;overflow:hidden;overflow:clip}
     .intro-glow{position:absolute;left:50%;bottom:-25%;width:min(1500px,170vw);height:95%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(229,72,77,.30),rgba(229,72,77,.07) 55%,transparent);z-index:-1;pointer-events:none}
     .intro-copy{position:relative;z-index:2;padding:0 var(--gutter)}
     h1{font-size:clamp(42px,6.3vw,96px);line-height:1;max-width:12.6em;margin:22px auto 0;font-variation-settings:"wdth" 108}
@@ -107,16 +107,6 @@
     .lede{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);margin:26px auto 0;max-width:34em;text-wrap:pretty}
     .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
     .hero-note{margin-top:18px;font-size:14px;color:var(--muted)}
-    .device-stage{margin:clamp(48px,7vw,80px) auto 0;padding:0 var(--gutter);perspective:1600px}
-    .device-cap{margin-top:22px;font-size:14.5px;color:var(--ink-2);text-align:center}
-    .device-cap b{color:var(--ink)}
-
-    .fx .intro{height:270vh}
-    .fx .intro-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-bottom:0}
-    .fx .intro-copy{will-change:transform,opacity;transform-origin:50% 35%}
-    .fx .device-stage{position:absolute;inset:0;margin:0;padding:0;z-index:3;pointer-events:none}
-    .fx .device{position:absolute;left:50%;top:0;width:min(1120px,calc(100vw - 2 * var(--gutter)));transform-origin:50% 0;will-change:transform}
-    .fx .device-cap{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(14px,3.4vh,34px);margin:0;opacity:0;z-index:4}
     .fx h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i) * 55ms + .1s)}
     .fx .intro-copy > :not(h1){opacity:0;transform:translateY(12px);animation:rise .9s var(--ease) forwards}
     .fx .intro-copy > .eyebrow{animation-delay:.05s}
@@ -125,33 +115,10 @@
     .fx .intro-copy > .hero-note{animation-delay:.78s}
     @keyframes rise{to{opacity:1;transform:none}}
 
-    /* painel do sistema (réplica da Gestão de Delivery) */
-    .screen{
-      border-radius:18px;background:var(--app-bg);border:1px solid #2E2729;
-      box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 60px 120px -30px rgba(0,0,0,.95),0 30px 90px -30px rgba(229,72,77,.32);
-      overflow:hidden;color:var(--app-text);text-align:left;font-size:12.5px;
-    }
-    .app-bar{display:flex;align-items:center;gap:22px;padding:14px 20px;border-bottom:1px solid var(--app-line);background:var(--app-1)}
-    .app-logo{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:700;font-size:15px}
-    .app-logo b{color:#F05454;font-weight:700}
-    .app-title{font-size:13.5px;font-weight:700;margin-left:-8px;padding-left:14px;border-left:1px solid var(--app-line)}
-    .app-tabs{display:flex;gap:4px}
-    .app-tabs span{font-size:13px;color:var(--app-muted);padding:6px 12px;border-radius:8px}
-    .app-tabs span.on{background:var(--app-2);color:var(--app-text);font-weight:600}
-    .app-status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--app-muted)}
-    .app-status i{width:7px;height:7px;border-radius:50%;background:var(--st-pronto);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-    .app-clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
-    .app-filters{display:flex;gap:8px;padding:14px 20px;border-bottom:1px solid var(--app-line);flex-wrap:wrap}
-    .chip{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--app-line);color:var(--app-muted);display:inline-flex;gap:7px}
-    .chip b{color:var(--app-text);font-weight:600}
-    .chip.on{background:var(--app-text);color:var(--app-bg);border-color:var(--app-text)}
-    .chip.on b{color:var(--app-bg)}
-    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px 20px 22px}
     .col-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--app-muted);margin-bottom:10px}
     .col-h i{width:8px;height:8px;border-radius:50%;background:var(--c)}
     .col-h b{margin-left:auto;color:var(--app-text);font-weight:600}
     .card{background:var(--app-1);border:1px solid var(--app-line);border-left:3px solid var(--c);border-radius:10px;padding:11px 12px;margin-bottom:10px;transition:box-shadow .5s var(--ease),border-color .5s var(--ease)}
-    .card.hl{border-color:rgba(229,72,77,.7);box-shadow:0 0 0 3px rgba(229,72,77,.22),0 10px 30px -10px rgba(229,72,77,.6)}
     .card-top{display:flex;align-items:center;gap:8px}
     .card-top strong{font-size:13.5px;font-variant-numeric:tabular-nums}
     .badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--app-2);color:var(--app-muted)}
@@ -313,7 +280,7 @@
     .scr-card small{display:block;color:#AB9C99;font-size:11.5px}
     .scr-card p{font-size:13px;margin-top:6px;line-height:1.45}
 
-    /* ───────── 5. Gestão: painel que começa no zoom e se abre ───────── */
+    /* ───────── 5. Gestão: o título aparece e o painel se monta peça por peça ───────── */
     .gest-pin{padding:clamp(96px,12vw,150px) 0 40px}
     .gest-head{text-align:center;padding:0 var(--gutter)}
     .gest-head .sec-lede{margin-left:auto;margin-right:auto}
@@ -355,10 +322,13 @@
     .facts3 h3{font-family:var(--display);font-variation-settings:"wdth" 110;font-size:20px;font-weight:600;letter-spacing:-.015em;padding-bottom:12px;border-bottom:2px solid var(--red)}
     .facts3 p{color:var(--ink-2);font-size:15.5px;margin-top:12px;text-wrap:pretty}
 
-    .fx .gest{height:270vh}
+    .fx .gest{height:250vh}
     .fx .gest-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--nav-h) + 12px) 0 20px}
     .fx .gest-head{will-change:transform,opacity}
-    .fx .dash{transform-origin:0 0;will-change:transform;margin-top:clamp(20px,3vh,36px)}
+    .fx .dash{transform-origin:50% 0;will-change:transform,opacity;margin-top:clamp(20px,3vh,36px)}
+    .fx .dash .pc{will-change:transform,opacity}
+    .kpi.hl{transition:box-shadow .6s var(--ease)}
+    .kpi.hl.done{box-shadow:0 0 0 1px rgba(229,72,77,.35),0 18px 50px -18px rgba(229,72,77,.75)}
     .gest-after{padding-bottom:clamp(40px,6vw,80px)}
 
     /* ───────── 6. Tudo incluído: faixas que andam com a rolagem ───────── */
@@ -440,15 +410,11 @@
     /* ───────── Responsivo ───────── */
     @media (max-width:1080px){
       .nav-links{display:none}
-      .board{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .board > div:nth-child(n+3){display:none}
       .plans-grid{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
       .multi{max-width:640px;margin-left:auto;margin-right:auto}
     }
     @media (max-width:860px){
       body{font-size:16px}
-      .app-tabs{display:none}
-      .app-status span{display:none}
       .mod{grid-template-columns:1fr;gap:18px}
       .mock{order:-1;height:210px}
       .fx .mod{width:86vw;padding:18px}
@@ -469,6 +435,11 @@
       .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
       .dash-row{grid-template-columns:1fr}
       .dash-row .panel.days-panel{display:none}
+      .fx .gest h2{font-size:clamp(26px,7.6vw,34px)}
+      .kpi{padding:10px 12px;border-radius:13px}
+      .kpi small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .kpi em{font-size:11px}
+      .dash{padding:14px;border-radius:18px}
       .facts3{grid-template-columns:1fr;gap:28px}
     }
     .ia-now{display:none;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-top:10px;min-height:4.5em}
@@ -477,10 +448,6 @@
       h2,.final h2{font-size:clamp(30px,8.6vw,40px)}
       .nav .btn-sm{height:36px;padding:0 14px;font-size:13px}
       .actions .btn{width:100%}
-      .board{grid-template-columns:1fr;padding:14px}
-      .board > div:nth-child(n+2){display:none}
-      .app-filters{padding:12px 14px}
-      .app-bar{padding:12px 14px;gap:14px}
       .tables{gap:7px;padding:12px}
       .tickets{gap:8px;padding:14px 10px}
       .tk{padding:10px 8px 14px;font-size:10px}
@@ -532,48 +499,6 @@
         <p class="hero-note">Apresentação com o sistema completo funcionando.</p>
       </div>
 
-      <div class="device-stage">
-        <div class="device screen" id="device" role="img" aria-label="Tela de Gestão de Delivery do FluxOn com pedidos recebidos, em preparo, prontos e a caminho">
-          <div class="app-bar">
-            <span class="app-logo">Flux<b>On</b></span>
-            <span class="app-title">Gestão de Delivery</span>
-            <div class="app-tabs"><span class="on">Ativos</span><span>Finalizados</span><span>Cancelados</span></div>
-            <div class="app-status"><i></i><span>Caixa aberto, turno da noite</span></div>
-            <span class="app-clock">20:14</span>
-          </div>
-          <div class="app-filters">
-            <span class="chip on">Todos <b>11</b></span>
-            <span class="chip">WhatsApp <b>6</b></span>
-            <span class="chip">Cardápio online <b>4</b></span>
-            <span class="chip">Retirada <b>1</b></span>
-          </div>
-          <div class="board">
-            <div style="--c:var(--st-recebido)">
-              <div class="col-h"><i></i>Recebidos<b>3</b></div>
-              <div class="card" id="card-1051"><div class="card-top"><strong>1051</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">2 Smash duplo, 1 Batata rústica</div><div class="card-foot"><span>agora</span><b>R$ 86,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1050</strong><span class="badge">Cardápio</span></div><div class="card-items">1 Costela no pão, 2 Refrigerante</div><div class="card-foot"><span>1 min</span><b>R$ 74,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1049</strong><span class="badge">Retirada</span></div><div class="card-items">3 Pastel de carne</div><div class="card-foot"><span>2 min</span><b>R$ 36,00</b></div></div>
-            </div>
-            <div style="--c:var(--st-preparo)">
-              <div class="col-h"><i></i>Em preparo<b>4</b></div>
-              <div class="card"><div class="card-top"><strong>1048</strong><span class="badge">Cardápio</span></div><div class="card-items">2 Pizza margherita</div><div class="card-foot"><span>6 min</span><b>R$ 118,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1046</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">1 Combo família</div><div class="card-foot"><span class="late">14 min</span><b>R$ 139,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1045</strong><span class="badge">Cardápio</span></div><div class="card-items">2 Smash duplo, 2 Refrigerante</div><div class="card-foot"><span>9 min</span><b>R$ 84,00</b></div></div>
-            </div>
-            <div style="--c:var(--st-pronto)">
-              <div class="col-h"><i></i>Prontos<b>2</b></div>
-              <div class="card"><div class="card-top"><strong>1044</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">1 Salada caesar, 1 Suco</div><div class="card-foot"><span>aguardando entregador</span><b>R$ 52,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1043</strong><span class="badge">Retirada</span></div><div class="card-items">1 Batata rústica</div><div class="card-foot"><span>cliente a caminho</span><b>R$ 22,00</b></div></div>
-            </div>
-            <div style="--c:var(--st-caminho)">
-              <div class="col-h"><i></i>A caminho<b>2</b></div>
-              <div class="card"><div class="card-top"><strong>1041</strong><span class="badge wa">WhatsApp</span></div><div class="card-items">Rafael, chega em 6 min</div><div class="card-foot"><span>Pix pago</span><b>R$ 96,00</b></div></div>
-              <div class="card"><div class="card-top"><strong>1040</strong><span class="badge">Cardápio</span></div><div class="card-items">Bruna, chega em 11 min</div><div class="card-foot"><span>pagar na entrega</span><b>R$ 64,00</b></div></div>
-            </div>
-          </div>
-        </div>
-        <p class="device-cap"><b>Gestão de Delivery.</b> Cada pedido andando de etapa em etapa, em tempo real.</p>
-      </div>
     </div>
   </section>
 
@@ -981,24 +906,7 @@
     }
 
     // ── 1. Abertura
-    var intro = $('#topo'), copy = $('.intro-copy'), device = $('#device'), cap = $('.device-cap'), c1051 = $('#card-1051');
-    var devH = 0, copyB = 0;
     if (FX) split($('#h1')).forEach(function (w, i) { w.style.setProperty('--i', i); });
-    function mIntro() { device.style.transform = 'translate(-50%,0)'; devH = device.offsetHeight; copyB = copy.offsetTop + copy.offsetHeight; }
-    function rIntro() {
-      var g = prog(intro); if (!g.vis) return; var p = g.p;
-      var a = sm(0, 0.4, p);
-      copy.style.opacity = f(1 - a);
-      copy.style.transform = 'translateY(' + f(-a * vh * 0.1, 1) + 'px) scale(' + f(1 - a * 0.12, 4) + ')';
-      var navH = nav.offsetHeight, small = vw < 700;
-      var s1 = Math.min(1, (vh - navH - (small ? 40 : 96)) / devH), s0 = small ? s1 * 0.94 : s1 * 0.78;
-      var b = ease(clamp(p / 0.6));
-      var t0 = Math.max(vh * 0.8, copyB + 32), t1 = navH + (vh - navH - devH * s1) / 2 - (small ? 0 : 20);
-      device.style.transform = 'translate(-50%,' + f(lerp(t0, t1, b), 1) + 'px) rotateX(' + f(lerp(28, 0, b), 2) + 'deg) scale(' + f(lerp(s0, s1, b), 4) + ')';
-      var c = sm(0.62, 0.76, p);
-      cap.style.opacity = f(c); cap.style.transform = 'translateY(' + f((1 - c) * 12, 1) + 'px)';
-      c1051.classList.toggle('hl', p > 0.68);
-    }
 
     // ── 2. Fluxo
     var fl = $('#fluxo'), flText = $('#fluxo-text'), words = FX ? split(flText) : [];
@@ -1069,35 +977,40 @@
       phone3d.style.transform = 'rotateY(' + f(lerp(-20, 14, p), 2) + 'deg) rotateX(' + f(lerp(10, -6, p), 2) + 'deg) scale(' + f(lerp(0.84, 1, sm(0, 0.12, p)), 4) + ')';
     }
 
-    // ── 5. Gestão: começa com zoom no lucro e se abre no painel inteiro
+    // ── 5. Gestão: o título aparece primeiro; depois o painel sobe e se monta, peça por peça
     var gs = $('#gestao'), dash = $('#dash'), ghead = $('#gest-head'), kpiL = $('#kpi-lucro');
     var nums = $$('[data-num]', dash), mgb = $$('.mg-bar i', dash), dayb = $$('.days i', dash);
-    var G = { ox: 0, oy: 0, dl: 0, dt: 0, dw: 0, s1: 1, off: 0 };
+    // peças do painel, na ordem em que entram
+    var pecasG = [$('.dash-top', dash)].concat($$('.kpi', dash), $$('.panel', dash), [$('.dash-ia', dash)]);
+    pecasG.forEach(function (el) { el.classList.add('pc'); });
+    var G = { s1: 1, off: 0 };
     function mGest() {
-      dash.style.transform = 'none';
+      dash.style.transform = 'none'; ghead.style.transform = 'none';
       var navH = nav.offsetHeight, dh = dash.offsetHeight;
       G.s1 = Math.min(1, (vh - navH - ghead.offsetHeight - 70) / dh);
-      G.ox = kpiL.offsetLeft + kpiL.offsetWidth / 2; G.oy = kpiL.offsetTop + kpiL.offsetHeight / 2;
       var r = dash.getBoundingClientRect(), pr = dash.closest('.gest-pin').getBoundingClientRect();
-      G.dl = r.left - pr.left; G.dt = r.top - pr.top; G.dw = dash.offsetWidth;
-      // centraliza na vertical o bloco título + painel já reduzido
-      G.off = Math.max(0, (vh - (G.dt + dh * G.s1)) - (ghead.getBoundingClientRect().top - pr.top - navH)) / 2;
+      // centraliza na vertical o bloco título + painel
+      G.off = Math.max(0, (vh - (r.top - pr.top + dh * G.s1)) - (ghead.getBoundingClientRect().top - pr.top - navH)) / 2;
     }
     function fmt(v, k) { return k === 'pct' ? Math.round(v) + '%' : 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
     function rGest() {
       var g = prog(gs); if (!g.vis) return; var p = g.p;
-      var z = sm(0.04, 0.55, p), Z0 = vw < 700 ? 1.8 : 2.3;
-      var s0 = Z0 * G.s1, sc = lerp(s0, G.s1, z);
-      var tx0 = vw / 2 - G.dl - G.ox * s0, ty0 = vh * 0.52 - G.dt - G.oy * s0;
-      var tx1 = (G.dw - G.dw * G.s1) / 2, ty1 = G.off;
-      dash.style.transform = 'translate(' + f(lerp(tx0, tx1, z), 1) + 'px,' + f(lerp(ty0, ty1, z), 1) + 'px) scale(' + f(sc, 4) + ')';
-      var h = sm(0.42, 0.6, p);
-      ghead.style.opacity = f(h); ghead.style.transform = 'translateY(' + f(G.off + (1 - h) * 30, 1) + 'px) scale(' + f(lerp(1.08, 1, h), 4) + ')';
-      var c = sm(0.02, 0.5, p);
+      var h = sm(0, 0.16, p);
+      ghead.style.opacity = f(h); ghead.style.transform = 'translateY(' + f(G.off + (1 - h) * 34, 1) + 'px) scale(' + f(lerp(1.06, 1, h), 4) + ')';
+      var e = sm(0.1, 0.34, p);
+      dash.style.opacity = f(e);
+      dash.style.transform = 'translateY(' + f(G.off + (1 - e) * 80, 1) + 'px) scale(' + f(G.s1 * lerp(0.92, 1, e), 4) + ')';
+      var n = pecasG.length;
+      pecasG.forEach(function (el, i) {
+        var a = 0.2 + i * (0.4 / n), t = sm(a, a + 0.12, p);
+        el.style.opacity = f(t); el.style.transform = 'translateY(' + f((1 - t) * 18, 1) + 'px)';
+      });
+      var c = sm(0.26, 0.6, p);
       nums.forEach(function (el) { el.textContent = fmt(+el.dataset.num * c, el.dataset.fmt); });
-      var m = sm(0.36, 0.72, p);
+      kpiL.classList.toggle('done', c > 0.99);
+      dayb.forEach(function (el, i) { el.style.transform = 'scaleY(' + f(sm(0.44 + i * 0.03, 0.6 + i * 0.03, p), 4) + ')'; });
+      var m = sm(0.5, 0.72, p);
       mgb.forEach(function (el) { el.style.transform = 'scaleX(' + f(m, 4) + ')'; });
-      dayb.forEach(function (el, i) { el.style.transform = 'scaleY(' + f(sm(0.3 + i * 0.04, 0.55 + i * 0.04, p), 4) + ')'; });
     }
 
     // ── 6. Faixas de recursos: andam sozinhas e aceleram com a rolagem, na direção dela
@@ -1122,13 +1035,13 @@
     // ── medidas e laço
     function medir() {
       vw = innerWidth; vh = innerHeight;
-      if (FX) { mIntro(); mMods(); mIa(); mGest(); mMq(); }
+      if (FX) { mMods(); mIa(); mGest(); mMq(); }
       mRv(); dirty = true;
     }
     function render() {
       nav.classList.toggle('scrolled', Y > 16);
       bar.style.transform = 'scaleX(' + f(clamp(Y / Math.max(1, root.scrollHeight - vh)), 4) + ')';
-      if (FX) { rIntro(); rFluxo(); rMods(); rIa(); rGest(); rRv(); }
+      if (FX) { rFluxo(); rMods(); rIa(); rGest(); rRv(); }
     }
 
     if (FX) {
