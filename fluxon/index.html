@@ -7,8 +7,8 @@
   <meta name="description" content="Sistema de gestão para restaurantes: delivery, mesas, balcão, cozinha, caixa e inteligência artificial num sistema só.">
   <meta name="theme-color" content="#0B0A0B">
   <script>
-    // js: o JavaScript rodou. fx: efeitos de rolagem ligados (desligados para quem pediu menos movimento)
-    (function (d) { d.classList.add('js'); if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('fx'); })(document.documentElement);
+    // js: o JavaScript rodou. fx: efeitos de rolagem ligados (em todo aparelho, inclusive com economia de bateria)
+    document.documentElement.classList.add('js', 'fx');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
       background:var(--paper);color:var(--ink);
       font-family:var(--body);font-size:17px;line-height:1.6;
       -webkit-font-smoothing:antialiased;
-      overflow-x:hidden;overflow-x:clip;
+      overflow-x:clip;
     }
     a{color:inherit}
     svg{display:block}
@@ -436,28 +436,6 @@
     footer a.back{color:var(--ink-2);text-decoration:none;margin-left:auto}
     footer a.back:hover{color:#fff}
 
-    /* ───────── Pedido que acompanha a rolagem ───────── */
-    .tracker{
-      position:fixed;right:24px;bottom:24px;z-index:40;width:268px;
-      background:rgba(24,19,20,.88);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
-      border:1px solid var(--line-2);border-radius:16px;padding:12px 14px 13px;
-      box-shadow:0 24px 50px -20px rgba(0,0,0,.8);color:var(--ink);font-size:12.5px;
-      opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none;
-    }
-    .tracker.show{opacity:1;transform:none}
-    .tracker.bump{animation:bump .5s var(--ease)}
-    @keyframes bump{40%{transform:translateY(-5px)}}
-    .tk-head{display:flex;align-items:center;gap:8px}
-    .tk-head strong{font-weight:700;font-variant-numeric:tabular-nums}
-    .tk-head span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-    .tk-status{--c:var(--st-recebido);display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:14px}
-    .tk-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transition:background .4s}
-    .tk-text{color:var(--ink-2);margin-top:2px;min-height:2.9em;line-height:1.45}
-    .tk-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
-    .tk-bar i{height:4px;border-radius:4px;background:var(--line-2);transition:background .45s var(--ease)}
-    .tk-bar i.on{background:var(--red)}
-    .tk-swap{transition:opacity .25s var(--ease)}
-    .tk-swap.out{opacity:0}
 
     /* ───────── Responsivo ───────── */
     @media (max-width:1080px){
@@ -492,15 +470,6 @@
       .dash-row{grid-template-columns:1fr}
       .dash-row .panel.days-panel{display:none}
       .facts3{grid-template-columns:1fr;gap:28px}
-      /* card do pedido vira uma barra compacta no pé da tela */
-      .tracker{left:12px;right:12px;bottom:12px;width:auto;max-width:520px;margin:0 auto;padding:10px 14px 11px;border-radius:14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
-      .tk-head{display:contents}
-      .tk-head strong{grid-column:1;grid-row:1;font-size:12.5px}
-      .tk-head span{grid-column:3;grid-row:1}
-      .tk-swap{grid-column:2;grid-row:1}
-      .tk-status{margin-top:0;font-size:13px}
-      .tk-text{display:none}
-      .tk-bar{grid-column:1 / -1;grid-row:2;margin-top:8px}
     }
     .ia-now{display:none;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-top:10px;min-height:4.5em}
     @media (max-width:600px){
@@ -969,14 +938,6 @@
 
 </main>
 
-<aside class="tracker" id="tracker" aria-hidden="true">
-  <div class="tk-head"><strong>Pedido 1051</strong><span id="tk-hora">19:31</span></div>
-  <div class="tk-swap" id="tk-swap">
-    <div class="tk-status" id="tk-status">Recebido</div>
-    <div class="tk-text" id="tk-text">Chegou pelo WhatsApp. A IA montou o pedido e confirmou com o cliente.</div>
-  </div>
-  <div class="tk-bar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-</aside>
 
 <footer>
   <div class="wrap">
@@ -1084,7 +1045,7 @@
     var stepText = steps.map(function (s) { return $('p', s).textContent; }), lastStep = -1;
     function mIa() {
       var small = vw <= 860;
-      var avail = small ? Math.min(560, vh - nav.offsetHeight - (vh < 780 ? 310 : 270)) : Math.min(700, vh - nav.offsetHeight - 70);
+      var avail = small ? Math.min(560, vh - nav.offsetHeight - (vh < 780 ? 280 : 250)) : Math.min(700, vh - nav.offsetHeight - 70);
       var k = clamp(avail / 680, 0.42, 1);
       fit.style.width = (330 * k) + 'px'; fit.style.height = (680 * k) + 'px';
       phone.style.transform = 'scale(' + k + ')';
@@ -1157,35 +1118,6 @@
       });
     }
 
-    // ── pedido que acompanha a rolagem
-    var tracker = $('#tracker'), tkSwap = $('#tk-swap'), tkStatus = $('#tk-status'), tkText = $('#tk-text'), tkHora = $('#tk-hora');
-    var tkBars = $$('.tk-bar i', tracker);
-    var etapas = [
-      { id: 'topo', status: 'Recebido', cor: 'var(--st-recebido)', hora: '19:31', texto: 'Chegou pelo WhatsApp. A IA montou o pedido e confirmou com o cliente.' },
-      { id: 'produto', status: 'Em preparo', cor: 'var(--st-preparo)', hora: '19:34', texto: 'Smash na chapa, batata na fritadeira. Cada estação recebeu a sua parte.' },
-      { id: 'ia', status: 'Pronto', cor: 'var(--st-pronto)', hora: '19:46', texto: 'Tudo pronto e conferido. O entregador já foi avisado.' },
-      { id: 'gestao', status: 'A caminho', cor: 'var(--st-caminho)', hora: '19:48', texto: 'Rafael está a caminho. O cliente acompanha pelo link.' },
-      { id: 'planos', status: 'Entregue', cor: 'var(--red)', hora: '20:04', texto: 'Entregue. Pix recebido, nota emitida, venda no caixa do turno.' }
-    ];
-    var secoes = etapas.map(function (e) { return d.getElementById(e.id); }), fim = $('#agendar'), etapa = 0, troca = null, pronto = false;
-    function aplicar(i) {
-      etapa = i; var e = etapas[i];
-      tkBars.forEach(function (b, k) { b.classList.toggle('on', k <= i); });
-      tkStatus.style.setProperty('--c', e.cor);
-      if (!FX) { tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora; return; }
-      tkSwap.classList.add('out'); clearTimeout(troca);
-      troca = setTimeout(function () { tkStatus.textContent = e.status; tkText.textContent = e.texto; tkHora.textContent = e.hora; tkSwap.classList.remove('out'); }, 220);
-      tracker.classList.remove('bump'); void tracker.offsetWidth; tracker.classList.add('bump');
-    }
-    function rTracker() {
-      var linha = vh * 0.55, i = 0;
-      secoes.forEach(function (s, k) { if (s.getBoundingClientRect().top <= linha) i = k; });
-      if (i !== etapa) aplicar(i);
-      var acabou = fim.getBoundingClientRect().top < vh * 0.7;
-      var cedo = vw <= 860 && Y < vh * 0.3;
-      tracker.classList.toggle('show', pronto && !acabou && !cedo);
-    }
-    setTimeout(function () { pronto = true; dirty = true; }, 1400);
 
     // ── medidas e laço
     function medir() {
@@ -1197,7 +1129,6 @@
       nav.classList.toggle('scrolled', Y > 16);
       bar.style.transform = 'scaleX(' + f(clamp(Y / Math.max(1, root.scrollHeight - vh)), 4) + ')';
       if (FX) { rIntro(); rFluxo(); rMods(); rIa(); rGest(); rRv(); }
-      rTracker();
     }
 
     if (FX) {
@@ -1209,7 +1140,13 @@
 
     var dirty = true, lastY = Y, vel = 0, last = performance.now();
     addEventListener('scroll', function () { Y = scrollY; dirty = true; }, { passive: true });
-    addEventListener('resize', medir);
+    var lastW = innerWidth, lastH = innerHeight;
+    addEventListener('resize', function () {
+      // no celular a barra de endereço aparece e some durante a rolagem: só a altura muda um pouco.
+      // Nesse caso não refaz as medidas (evita a página pular); só remede se mudar de verdade.
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) { vh = innerHeight; dirty = true; return; }
+      lastW = innerWidth; lastH = innerHeight; medir();
+    });
     addEventListener('load', medir);
     if (d.fonts) d.fonts.ready.then(medir);
     medir();
@@ -1341,15 +1278,15 @@
       renderer.setSize(W, H, false);
       camera.aspect = W / H; camera.updateProjectionMatrix();
       hw = camera.position.z * tanHalf * camera.aspect;
-      const bs = mobile ? 0.55 : 1;
-      R.position.x = hw * (mobile ? 1.02 : 0.76); L.position.x = -R.position.x;
+      const bs = mobile ? 0.72 : 1;
+      R.position.x = hw * (mobile ? 0.98 : 0.76); L.position.x = -R.position.x;
       R.scale.set(bs, 1, bs); L.scale.set(-bs, 1, bs);
     }
     new ResizeObserver(measure).observe(canvas);
     measure();
 
     let y = window.scrollY, lastY = y, vel = 0, sy = y;
-    window.addEventListener('scroll', () => { y = window.scrollY; if (reduce.matches) still(); }, { passive: true });
+    window.addEventListener('scroll', () => { y = window.scrollY; }, { passive: true });
     const mouse = { x: 0, y: 0 };
     window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX / window.innerWidth - 0.5; mouse.y = e.clientY / window.innerHeight - 0.5; }, { passive: true });
     const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -1358,15 +1295,16 @@
     function pose() {
       const max = Math.max(1, document.documentElement.scrollHeight - H);
       const pageP = clamp(sy / max), k = clamp(sy / (H * 0.85));
-      shared.uFade.value = lerp(mobile ? 0.75 : 1, mobile ? 0.4 : 0.55, k * k * (3 - 2 * k));
+      shared.uFade.value = lerp(mobile ? 0.95 : 1, mobile ? 0.6 : 0.55, k * k * (3 - 2 * k));
       R.rotation.y = 0.25 + pageP * 0.6 + mouse.x * 0.1;
       L.rotation.y = -0.25 - pageP * 0.6 + mouse.x * 0.1;
-      R.rotation.x = L.rotation.x = mouse.y * 0.06;
+      // os fios se inclinam com a velocidade da rolagem (no celular, com o dedo)
+      R.rotation.x = L.rotation.x = mouse.y * 0.06 + lean * 0.5;
+      R.rotation.z = -lean * 0.35; L.rotation.z = lean * 0.35;
     }
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timer = new THREE.Timer();
-    let running = false, flow = 0, elapsed = 0, drawT = 0;
+    let running = false, flow = 0, elapsed = 0, drawT = 0, lean = 0;
     function frame(ts) {
       if (!running) return;
       timer.update(ts);
@@ -1374,6 +1312,7 @@
       const dy = y - lastY; lastY = y;
       sy = lerp(sy, y, 0.12);
       vel = lerp(vel, dy / Math.max(dt, 0.001), 0.12);
+      lean = lerp(lean, Math.max(-1, Math.min(1, vel / 2600)), 0.08);
       flow += dt * 0.35 + (vel * dt) / Math.max(H, 1) * 2.4; // desce a página: pulsos descem; sobe: sobem
       shared.uFlow.value = flow;
       elapsed += dt * (1 + Math.min(Math.abs(vel) / 900, 2));
@@ -1384,14 +1323,11 @@
       renderer.render(scene, camera);
       requestAnimationFrame(frame);
     }
-    function still() { sy = y; shared.uDraw.value = 1.15; shared.uTime.value = 4; shared.uFlow.value = 1; pose(); renderer.render(scene, camera); }
     function update() {
-      if (reduce.matches) { running = false; still(); return; }
       if (!document.hidden && !running) { running = true; timer.reset(); requestAnimationFrame(frame); }
       else if (document.hidden) running = false;
     }
     document.addEventListener('visibilitychange', update);
-    reduce.addEventListener('change', update);
     update();
     requestAnimationFrame(() => canvas.classList.add('ready'));
   } catch (err) {
