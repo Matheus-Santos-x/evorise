@@ -1085,11 +1085,11 @@
 
 <script>
   // Calendário de agendamento (Cal.com), embutido no fim da página.
-  // Para ativar, coloque em CAL_LINK o link do evento, por exemplo 'evorise/demonstracao'
-  // (o que vem depois de cal.com/). Vazio, a página mostra o botão de contato no lugar.
+  // CAL_LINK é o evento (o que vem depois de cal.com/). Vazio, a página mostra o botão de contato no lugar.
   // O script do Cal.com só é carregado quando a pessoa chega perto do calendário.
+  // Se ele não carregar (sem internet, bloqueador), o botão de contato volta a aparecer.
   (function () {
-    var CAL_LINK = '';
+    var CAL_LINK = 'evorise-ai-ct3gkx/reuniao';
     var box = document.getElementById('cal-box');
     var link = CAL_LINK.replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
     if (!box || !link) return;
@@ -1097,10 +1097,16 @@
     function carregar() {
       if (box.classList.contains('on')) return;
       (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
-      Cal('init', 'demo', { origin: 'https://app.cal.com' });
-      Cal.ns.demo('inline', { elementOrSelector: '#cal-inline', calLink: link, config: { layout: 'month_view', theme: 'dark' } });
-      Cal.ns.demo('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#E5484D' } } });
+      Cal('init', 'reuniao', { origin: 'https://app.cal.com' });
+      Cal.config = Cal.config || {};
+      Cal.config.forwardQueryParams = true; // repassa parâmetros da URL (ex.: utm de campanha) para a reserva
+      Cal.ns.reuniao('inline', { elementOrSelector: '#cal-inline', calLink: link, config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'dark' } });
+      Cal.ns.reuniao('ui', { theme: 'dark', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { dark: { 'cal-brand': '#E5484D' } } });
       box.classList.add('on');
+      var t0 = Date.now(), checa = setInterval(function () {
+        if (document.querySelector('#cal-inline iframe')) { clearInterval(checa); return; }
+        if (Date.now() - t0 > 15000) { clearInterval(checa); box.classList.remove('on'); }
+      }, 1000);
     }
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); carregar(); } }, { rootMargin: '900px 0px' });
