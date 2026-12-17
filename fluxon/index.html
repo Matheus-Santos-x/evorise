@@ -1119,8 +1119,9 @@
 
 <script type="module">
   // Fundo fixo em three.js: dois feixes de fios vermelhos (CatmullRomCurve3 centrípeta em tubos finos,
-  // brilho aditivo), um de cada lado. Os pulsos de luz andam na direção da rolagem: desce a página,
-  // eles descem; sobe, eles sobem. A ondulação acontece na GPU, então nada é recriado a cada quadro.
+  // brilho aditivo), um de cada lado. Tudo corre num sentido só, sem ir e voltar: as ondas viajam
+  // ao longo dos fios de cima para baixo e os pulsos de luz descem sempre. Rolar a página (para cima
+  // ou para baixo) só acelera o fluxo, que volta sozinho ao ritmo normal. A ondulação acontece na GPU.
   // Se o WebGL ou o CDN falharem, a página segue normal, só sem o fundo.
   const canvas = document.querySelector('.bg-3d');
   try {
@@ -1132,15 +1133,17 @@
     camera.position.set(0, 0, 10.5);
     const tanHalf = Math.tan(15 * Math.PI / 180);
 
-    const shared = { uTime: { value: 0 }, uFlow: { value: 0 }, uDraw: { value: 0 }, uFade: { value: 1 } };
+    const shared = { uTravel: { value: 0 }, uFlow: { value: 0 }, uDraw: { value: 0 }, uFade: { value: 1 } };
     const vs = /* glsl */`
-      uniform float uTime; uniform float uPhase; uniform float uAmp;
+      uniform float uTravel; uniform float uPhase; uniform float uAmp;
       varying vec2 vUv; varying float vFacing;
       void main() {
         vUv = uv;
         vec3 p = position;
-        p.x += sin(p.y * 0.5 + uTime * 0.45 + uPhase) * uAmp;
-        p.z += cos(p.y * 0.37 + uTime * 0.32 + uPhase * 1.3) * uAmp * 0.9;
+        // onda que VIAJA ao longo do fio (comprimento menor que a tela: dá para ver a crista descendo),
+        // com uTravel só aumentando: nunca balança de volta
+        p.x += sin(p.y * 1.05 + uTravel + uPhase) * uAmp;
+        p.z += cos(p.y * 0.85 + uTravel * 0.81 + uPhase * 1.3) * uAmp * 0.9;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         vec3 n = normalize(normalMatrix * normal);
         vFacing = abs(dot(n, normalize(-mv.xyz)));
@@ -1174,7 +1177,7 @@
           uniforms: {
             ...shared,
             uPhase: { value: s * 1.8 + (mirror ? 2.1 : 0) },
-            uAmp: { value: 0.2 + 0.12 * Math.sin(s * Math.PI) },
+            uAmp: { value: 0.11 + 0.07 * Math.sin(s * Math.PI) },
             uColorA: { value: deep.clone().lerp(red, 0.35 + 0.55 * s) },
             uColorB: { value: red.clone().lerp(light, 0.25 + 0.45 * Math.sin(s * Math.PI)) },
             uSpeed: { value: 0.16 + 0.1 * ((k * 7) % 5) / 4 },
@@ -1210,32 +1213,36 @@
     window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX / window.innerWidth - 0.5; mouse.y = e.clientY / window.innerHeight - 0.5; }, { passive: true });
     const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (k, dt) => 1 - Math.exp(-k * dt);   // suavização por tempo (igual em 60 e 120 Hz)
+    const mouseS = { x: 0, y: 0 };
 
     function pose() {
       const max = Math.max(1, document.documentElement.scrollHeight - H);
       const pageP = clamp(sy / max), k = clamp(sy / (H * 0.85));
       shared.uFade.value = lerp(mobile ? 0.95 : 1, mobile ? 0.6 : 0.55, k * k * (3 - 2 * k));
-      R.rotation.y = 0.25 + pageP * 0.6 + mouse.x * 0.1;
-      L.rotation.y = -0.25 - pageP * 0.6 + mouse.x * 0.1;
-      // os fios se inclinam com a velocidade da rolagem (no celular, com o dedo)
-      R.rotation.x = L.rotation.x = mouse.y * 0.06 + lean * 0.5;
-      R.rotation.z = -lean * 0.35; L.rotation.z = lean * 0.35;
+      R.rotation.y = 0.25 + pageP * 0.6 + mouseS.x * 0.1;
+      L.rotation.y = -0.25 - pageP * 0.6 + mouseS.x * 0.1;
+      R.rotation.x = L.rotation.x = mouseS.y * 0.06;
     }
 
     const timer = new THREE.Timer();
-    let running = false, flow = 0, elapsed = 0, drawT = 0, lean = 0;
+    let running = false, flow = 0, travel = 0, drawT = 0, boost = 0;
     function frame(ts) {
       if (!running) return;
       timer.update(ts);
       const dt = Math.min(timer.getDelta(), 0.05);
       const dy = y - lastY; lastY = y;
-      sy = lerp(sy, y, 0.12);
-      vel = lerp(vel, dy / Math.max(dt, 0.001), 0.12);
-      lean = lerp(lean, Math.max(-1, Math.min(1, vel / 2600)), 0.08);
-      flow += dt * 0.35 + (vel * dt) / Math.max(H, 1) * 2.4; // desce a página: pulsos descem; sobe: sobem
+      sy = lerp(sy, y, ease(7, dt));
+      mouseS.x = lerp(mouseS.x, mouse.x, ease(3, dt)); mouseS.y = lerp(mouseS.y, mouse.y, ease(3, dt));
+      vel = lerp(vel, dy / Math.max(dt, 0.001), ease(8, dt));
+      // rolar (em qualquer sentido) acelera o fluxo; parado, volta sozinho ao ritmo normal.
+      // O sentido nunca inverte: é isso que dá a sensação de continuidade.
+      const alvo = Math.min(Math.abs(vel) / Math.max(H, 1), 3.5);
+      boost = lerp(boost, alvo, ease(alvo > boost ? 6 : 1.6, dt));
+      flow += dt * (0.35 + boost * 0.9);
       shared.uFlow.value = flow;
-      elapsed += dt * (1 + Math.min(Math.abs(vel) / 900, 2));
-      shared.uTime.value = elapsed;
+      travel += dt * (0.55 + boost * 1.4);
+      shared.uTravel.value = travel;
       drawT = Math.min(1, drawT + dt / 1.8);
       shared.uDraw.value = 1.15 * (1 - Math.pow(1 - drawT, 3));
       pose();
